@@ -1,0 +1,3419 @@
+fileFormatVersion: 2
+guid: 04660ed74385e42b89d6c3e74a093a2d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1823667288324384132
+    second: 5_primer_plano_0
+  - first:
+      213: -1958283655678477361
+    second: 5_primer_plano_1
+  - first:
+      213: 4917996334073805145
+    second: 5_primer_plano_2
+  - first:
+      213: -1760707991333114743
+    second: 5_primer_plano_3
+  - first:
+      213: 6854983173983352065
+    second: 5_primer_plano_4
+  - first:
+      213: 8395121356924837893
+    second: 5_primer_plano_5
+  - first:
+      213: 4549135236621723082
+    second: 5_primer_plano_6
+  - first:
+      213: 8275027200456520632
+    second: 5_primer_plano_7
+  - first:
+      213: 8916048974803688526
+    second: 5_primer_plano_8
+  - first:
+      213: -5159222056452004841
+    second: 5_primer_plano_9
+  - first:
+      213: 7969979817338741099
+    second: 5_primer_plano_10
+  - first:
+      213: -204234588527542338
+    second: 5_primer_plano_11
+  - first:
+      213: -6623945502526657154
+    second: 5_primer_plano_12
+  - first:
+      213: 1664318559437285269
+    second: 5_primer_plano_13
+  - first:
+      213: -3196377955687021891
+    second: 5_primer_plano_14
+  - first:
+      213: -8375398130637044482
+    second: 5_primer_plano_15
+  - first:
+      213: -2026823470763833322
+    second: 5_primer_plano_16
+  - first:
+      213: 4991871210861691068
+    second: 5_primer_plano_17
+  - first:
+      213: 4110684562023053098
+    second: 5_primer_plano_18
+  - first:
+      213: -7348542274644250955
+    second: 5_primer_plano_19
+  - first:
+      213: -2525882252878541617
+    second: 5_primer_plano_20
+  - first:
+      213: -869492731256855060
+    second: 5_primer_plano_21
+  - first:
+      213: -263872548799430948
+    second: 5_primer_plano_22
+  - first:
+      213: -5857789233884685150
+    second: 5_primer_plano_23
+  - first:
+      213: 4433980927729196551
+    second: 5_primer_plano_24
+  - first:
+      213: 771245477340904139
+    second: 5_primer_plano_25
+  - first:
+      213: -4548953409871382123
+    second: 5_primer_plano_26
+  - first:
+      213: -2850139347556956026
+    second: 5_primer_plano_27
+  - first:
+      213: 4788618981958993159
+    second: 5_primer_plano_28
+  - first:
+      213: 2344600541194096002
+    second: 5_primer_plano_29
+  - first:
+      213: 2331772139723100026
+    second: 5_primer_plano_30
+  - first:
+      213: -5088443987198168899
+    second: 5_primer_plano_31
+  - first:
+      213: -9051079699600504897
+    second: 5_primer_plano_32
+  - first:
+      213: 344696420970203284
+    second: 5_primer_plano_33
+  - first:
+      213: -995903328728198520
+    second: 5_primer_plano_34
+  - first:
+      213: -7757439482266733277
+    second: 5_primer_plano_35
+  - first:
+      213: 6861790919963250517
+    second: 5_primer_plano_36
+  - first:
+      213: -152470557882183364
+    second: 5_primer_plano_37
+  - first:
+      213: -7614530175609870982
+    second: 5_primer_plano_38
+  - first:
+      213: -8973901748619016269
+    second: 5_primer_plano_39
+  - first:
+      213: 4846492209084693181
+    second: 5_primer_plano_40
+  - first:
+      213: 3977579494968431819
+    second: 5_primer_plano_41
+  - first:
+      213: 3492740638433359406
+    second: 5_primer_plano_42
+  - first:
+      213: -8645827581457765350
+    second: 5_primer_plano_43
+  - first:
+      213: -5920926504306106779
+    second: 5_primer_plano_44
+  - first:
+      213: -2590689995842954880
+    second: 5_primer_plano_45
+  - first:
+      213: -1206699993028850199
+    second: 5_primer_plano_46
+  - first:
+      213: 6566346748319592295
+    second: 5_primer_plano_47
+  - first:
+      213: -6187734261923273390
+    second: 5_primer_plano_48
+  - first:
+      213: 1342432743845564401
+    second: 5_primer_plano_49
+  - first:
+      213: -7997734835867727262
+    second: 5_primer_plano_50
+  - first:
+      213: -8812300186798519863
+    second: 5_primer_plano_51
+  - first:
+      213: 893010070881305760
+    second: 5_primer_plano_52
+  - first:
+      213: -51838670915388353
+    second: 5_primer_plano_53
+  - first:
+      213: -1611363145406402681
+    second: 5_primer_plano_54
+  - first:
+      213: 8768661277393830588
+    second: 5_primer_plano_55
+  - first:
+      213: -9072811045317618659
+    second: 5_primer_plano_56
+  - first:
+      213: 6212081440185386931
+    second: 5_primer_plano_57
+  - first:
+      213: 7225776511878785462
+    second: 5_primer_plano_58
+  - first:
+      213: 3188753883648765096
+    second: 5_primer_plano_59
+  - first:
+      213: -6942963081944150193
+    second: 5_primer_plano_60
+  - first:
+      213: -6870698289994892880
+    second: 5_primer_plano_61
+  - first:
+      213: 1900410370833947781
+    second: 5_primer_plano_62
+  - first:
+      213: -1064671028393280189
+    second: 5_primer_plano_63
+  - first:
+      213: -2379421872249363203
+    second: 5_primer_plano_64
+  - first:
+      213: 3366022789598581910
+    second: 5_primer_plano_65
+  - first:
+      213: 5558708655233645420
+    second: 5_primer_plano_66
+  - first:
+      213: -7005486579758935342
+    second: 5_primer_plano_67
+  - first:
+      213: 7118970688640292704
+    second: 5_primer_plano_68
+  - first:
+      213: -3386623623857745305
+    second: 5_primer_plano_69
+  - first:
+      213: 2052699386502537252
+    second: 5_primer_plano_70
+  - first:
+      213: -4115039663231589846
+    second: 5_primer_plano_71
+  - first:
+      213: 8290549840100956191
+    second: 5_primer_plano_72
+  - first:
+      213: -107790101032689750
+    second: 5_primer_plano_73
+  - first:
+      213: 8830729496249563679
+    second: 5_primer_plano_74
+  - first:
+      213: -8568960408047505933
+    second: 5_primer_plano_75
+  - first:
+      213: 1903966474700253854
+    second: 5_primer_plano_76
+  - first:
+      213: -4233294994526532367
+    second: 5_primer_plano_77
+  - first:
+      213: 1552607262241046952
+    second: 5_primer_plano_78
+  - first:
+      213: -2087628298840790919
+    second: 5_primer_plano_79
+  - first:
+      213: -8975892441803301435
+    second: 5_primer_plano_80
+  - first:
+      213: -3835031427179462454
+    second: 5_primer_plano_81
+  - first:
+      213: -4896750444527234371
+    second: 5_primer_plano_82
+  - first:
+      213: 3376510070335179977
+    second: 5_primer_plano_83
+  - first:
+      213: -5141200941911166577
+    second: 5_primer_plano_84
+  - first:
+      213: 5882192876135277551
+    second: 5_primer_plano_85
+  - first:
+      213: -7769717584930592610
+    second: 5_primer_plano_86
+  - first:
+      213: 5673888853136387568
+    second: 5_primer_plano_87
+  - first:
+      213: 7149160625417573991
+    second: 5_primer_plano_88
+  - first:
+      213: -9121557395829707970
+    second: 5_primer_plano_89
+  - first:
+      213: -8980272444055708303
+    second: 5_primer_plano_90
+  - first:
+      213: 4246870402780188552
+    second: 5_primer_plano_91
+  - first:
+      213: -5617881712754198399
+    second: 5_primer_plano_92
+  - first:
+      213: 4640489100610598759
+    second: 5_primer_plano_93
+  - first:
+      213: -5667752385065315334
+    second: 5_primer_plano_94
+  - first:
+      213: -2383958486883536114
+    second: 5_primer_plano_95
+  - first:
+      213: 6934779861422794490
+    second: 5_primer_plano_96
+  - first:
+      213: 5750867832730457149
+    second: 5_primer_plano_97
+  - first:
+      213: 1765964598707118205
+    second: 5_primer_plano_98
+  - first:
+      213: 833481852624466344
+    second: 5_primer_plano_99
+  - first:
+      213: 2214376664414131266
+    second: 5_primer_plano_100
+  - first:
+      213: -2554826523648411615
+    second: 5_primer_plano_101
+  - first:
+      213: 1984938304249557902
+    second: 5_primer_plano_102
+  - first:
+      213: 2189659762196840938
+    second: 5_primer_plano_103
+  - first:
+      213: 3185987682531459803
+    second: 5_primer_plano_104
+  - first:
+      213: -4056482218443402479
+    second: 5_primer_plano_105
+  - first:
+      213: -3043491004803436648
+    second: 5_primer_plano_106
+  - first:
+      213: -4953629611634283286
+    second: 5_primer_plano_107
+  - first:
+      213: -7055459956156838727
+    second: 5_primer_plano_108
+  - first:
+      213: -3158976286248639023
+    second: 5_primer_plano_109
+  - first:
+      213: 6450214594493680395
+    second: 5_primer_plano_110
+  - first:
+      213: 1025413227551621620
+    second: 5_primer_plano_111
+  - first:
+      213: 5547218651538571851
+    second: 5_primer_plano_112
+  - first:
+      213: 6248768963019814768
+    second: 5_primer_plano_113
+  - first:
+      213: -1036774557922673820
+    second: 5_primer_plano_114
+  - first:
+      213: -3039266086482426896
+    second: 5_primer_plano_115
+  - first:
+      213: 820124108322652294
+    second: 5_primer_plano_116
+  - first:
+      213: 791678602384864281
+    second: 5_primer_plano_117
+  - first:
+      213: -3422794553055432987
+    second: 5_primer_plano_118
+  - first:
+      213: -808882926833846337
+    second: 5_primer_plano_119
+  - first:
+      213: -7483605886248780272
+    second: 5_primer_plano_120
+  - first:
+      213: 5952209347362749976
+    second: 5_primer_plano_121
+  - first:
+      213: 8028530337352403592
+    second: 5_primer_plano_122
+  - first:
+      213: 8889180434814172302
+    second: 5_primer_plano_123
+  - first:
+      213: 5022502581832011421
+    second: 5_primer_plano_124
+  - first:
+      213: 6618700717365239535
+    second: 5_primer_plano_125
+  - first:
+      213: -2080884998943489620
+    second: 5_primer_plano_126
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 5_primer_plano_0
+      rect:
+        serializedVersion: 2
+        x: 1259
+        y: 812
+        width: 98
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 485231d8cb7fe4910800000000000000
+      internalID: 1823667288324384132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_1
+      rect:
+        serializedVersion: 2
+        x: 1399
+        y: 812
+        width: 44
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcbb4ddf367c2d4e0800000000000000
+      internalID: -1958283655678477361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_2
+      rect:
+        serializedVersion: 2
+        x: 1529
+        y: 818
+        width: 56
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9597423fb9b304440800000000000000
+      internalID: 4917996334073805145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_3
+      rect:
+        serializedVersion: 2
+        x: 2599
+        y: 792
+        width: 98
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ce5671965b097e0800000000000000
+      internalID: -1760707991333114743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_4
+      rect:
+        serializedVersion: 2
+        x: 2779
+        y: 792
+        width: 44
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 105be82a0eac12f50800000000000000
+      internalID: 6854983173983352065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_5
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 834
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 500ecc51566718470800000000000000
+      internalID: 8395121356924837893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_6
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 828
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac5ec063566c12f30800000000000000
+      internalID: 4549135236621723082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_7
+      rect:
+        serializedVersion: 2
+        x: 2999
+        y: 798
+        width: 56
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b3f7e5556dc6d270800000000000000
+      internalID: 8275027200456520632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_8
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 822
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4cd827ad4b2cbb70800000000000000
+      internalID: 8916048974803688526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_9
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 816
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71461d7dfd2c668b0800000000000000
+      internalID: -5159222056452004841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_10
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 806
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b612287ca6e0b9e60800000000000000
+      internalID: 7969979817338741099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_11
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 810
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebfb7fb49b96a2df0800000000000000
+      internalID: -204234588527542338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_12
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 804
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7d2a5e19a40314a0800000000000000
+      internalID: -6623945502526657154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_13
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 800
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 597695079e8d81710800000000000000
+      internalID: 1664318559437285269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_14
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 794
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db2c2673f2f24a3d0800000000000000
+      internalID: -3196377955687021891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_15
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 798
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef488e266cb94cb80800000000000000
+      internalID: -8375398130637044482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_16
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 788
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61882babac64fd3e0800000000000000
+      internalID: -2026823470763833322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_17
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 792
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb009ef0b60b64540800000000000000
+      internalID: 4991871210861691068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_18
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 786
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a27f01f64d51c0930800000000000000
+      internalID: 4110684562023053098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_19
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 782
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5be63e64cbbb40a90800000000000000
+      internalID: -7348542274644250955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_20
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 776
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcc06b4497342fcd0800000000000000
+      internalID: -2525882252878541617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_21
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 780
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce5a6aab7f0fee3f0800000000000000
+      internalID: -869492731256855060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_22
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 770
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cde35de9059865cf0800000000000000
+      internalID: -263872548799430948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_23
+      rect:
+        serializedVersion: 2
+        x: 2119
+        y: 732
+        width: 98
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ac12394ab3f4bea0800000000000000
+      internalID: -5857789233884685150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_24
+      rect:
+        serializedVersion: 2
+        x: 2259
+        y: 732
+        width: 44
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ed72a592aa88d30800000000000000
+      internalID: 4433980927729196551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_25
+      rect:
+        serializedVersion: 2
+        x: 2379
+        y: 669
+        width: 116
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcaf787eca304ba00800000000000000
+      internalID: 771245477340904139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_26
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 774
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59970d0a9feded0c0800000000000000
+      internalID: -4548953409871382123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_27
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 768
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68801843d554278d0800000000000000
+      internalID: -2850139347556956026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_28
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 707
+        width: 722
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 705cb58c797947240800000000000000
+      internalID: 4788618981958993159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_29
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 753
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28d001e15c1b98020800000000000000
+      internalID: 2344600541194096002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_30
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 762
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7f0955286e1c5020800000000000000
+      internalID: 2331772139723100026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_31
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 756
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db0b49347273269b0800000000000000
+      internalID: -5088443987198168899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_32
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 750
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb70097c7fa146280800000000000000
+      internalID: -9051079699600504897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_33
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 744
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 498074f819b98c400800000000000000
+      internalID: 344696420970203284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_34
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 738
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 882d684f237dd22f0800000000000000
+      internalID: -995903328728198520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_35
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 732
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 325b6ec34e9085490800000000000000
+      internalID: -7757439482266733277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_36
+      rect:
+        serializedVersion: 2
+        x: 2286
+        y: 726
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55f09638c7af93f50800000000000000
+      internalID: 6861790919963250517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_37
+      rect:
+        serializedVersion: 2
+        x: 2286
+        y: 720
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c311abed5d052edf0800000000000000
+      internalID: -152470557882183364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_38
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 726
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a75e7471621c35690800000000000000
+      internalID: -7614530175609870982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_39
+      rect:
+        serializedVersion: 2
+        x: 2860
+        y: 720
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b78e48c7eb467380800000000000000
+      internalID: -8973901748619016269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_40
+      rect:
+        serializedVersion: 2
+        x: 2286
+        y: 714
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbaf0318cf2324340800000000000000
+      internalID: 4846492209084693181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_41
+      rect:
+        serializedVersion: 2
+        x: 2286
+        y: 708
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc4987ff973333730800000000000000
+      internalID: 3977579494968431819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_42
+      rect:
+        serializedVersion: 2
+        x: 2856
+        y: 703
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e263466fa15b87030800000000000000
+      internalID: 3492740638433359406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_43
+      rect:
+        serializedVersion: 2
+        x: 2282
+        y: 691
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1c6fe94f99d30880800000000000000
+      internalID: -8645827581457765350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_44
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 606
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56e93a9f6b4a4dda0800000000000000
+      internalID: -5920926504306106779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_45
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 600
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0895f92cc250c0cd0800000000000000
+      internalID: -2590689995842954880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_46
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 594
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ed8c0defb0f04fe0800000000000000
+      internalID: -1206699993028850199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_47
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 588
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76f61add399502b50800000000000000
+      internalID: 6566346748319592295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_48
+      rect:
+        serializedVersion: 2
+        x: 2559
+        y: 329
+        width: 1002
+        height: 272
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 255ac890970c02aa0800000000000000
+      internalID: -6187734261923273390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_49
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 582
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ff84cfc77741a210800000000000000
+      internalID: 1342432743845564401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_50
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 576
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26a46546a86520190800000000000000
+      internalID: -7997734835867727262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_51
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 570
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c904cf6bab64b580800000000000000
+      internalID: -8812300186798519863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_52
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 564
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a40ab79deb946c00800000000000000
+      internalID: 893010070881305760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_53
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 541
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3cb572e005d74ff0800000000000000
+      internalID: -51838670915388353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_54
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 558
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78f25e1b1c943a9e0800000000000000
+      internalID: -1611363145406402681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_55
+      rect:
+        serializedVersion: 2
+        x: 3599
+        y: 513
+        width: 98
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb248c239fa80b970800000000000000
+      internalID: 8768661277393830588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_56
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 555
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d145a919c66e61280800000000000000
+      internalID: -9072811045317618659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_57
+      rect:
+        serializedVersion: 2
+        x: 3789
+        y: 513
+        width: 44
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b70c06282fb53650800000000000000
+      internalID: 6212081440185386931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_58
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 555
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b965e8247d174460800000000000000
+      internalID: 7225776511878785462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_59
+      rect:
+        serializedVersion: 2
+        x: 4059
+        y: 519
+        width: 56
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ac280f23cab04c20800000000000000
+      internalID: 3188753883648765096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_60
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 549
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4f4114ccd3a5af90800000000000000
+      internalID: -6942963081944150193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_61
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 543
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b978f9ce4066a0a0800000000000000
+      internalID: -6870698289994892880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_62
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 549
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58c9609d92d9f5a10800000000000000
+      internalID: 1900410370833947781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_63
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 543
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34df7fd27578931f0800000000000000
+      internalID: -1064671028393280189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_64
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 537
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df428c5f9689afed0800000000000000
+      internalID: -2379421872249363203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_65
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 531
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69494e7a4e386be20800000000000000
+      internalID: 3366022789598581910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_66
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 537
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6b37151210842d40800000000000000
+      internalID: 5558708655233645420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_67
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 531
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d2d3b6821387ce90800000000000000
+      internalID: -7005486579758935342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_68
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 525
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06792d69f1aabc260800000000000000
+      internalID: 7118970688640292704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_69
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 519
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7625308d1cb4001d0800000000000000
+      internalID: -3386623623857745305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_70
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 525
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42065236737ac7c10800000000000000
+      internalID: 2052699386502537252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_71
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 519
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a22207c8a3174e6c0800000000000000
+      internalID: -4115039663231589846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_72
+      rect:
+        serializedVersion: 2
+        x: 2486
+        y: 506
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1893e38723fd0370800000000000000
+      internalID: 8290549840100956191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_73
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 513
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaf94a5697d018ef0800000000000000
+      internalID: -107790101032689750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_74
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 507
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1af48b80bd0d8a70800000000000000
+      internalID: 8830729496249563679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_75
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 513
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fd21ffb8efe41980800000000000000
+      internalID: -8568960408047505933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_76
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 507
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9ae2cccb6f3c6a10800000000000000
+      internalID: 1903966474700253854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_77
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 437
+        width: 481
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fc8ec5a1a05045c0800000000000000
+      internalID: -4233294994526532367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_78
+      rect:
+        serializedVersion: 2
+        x: 2486
+        y: 500
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a1c1953418fb8510800000000000000
+      internalID: 1552607262241046952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_79
+      rect:
+        serializedVersion: 2
+        x: 2486
+        y: 494
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 978aa887f114703e0800000000000000
+      internalID: -2087628298840790919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_80
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 501
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cd533861693f6380800000000000000
+      internalID: -8975892441803301435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_81
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 495
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac042806c3b37cac0800000000000000
+      internalID: -3835031427179462454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_82
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 501
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db2d7303a6f3b0cb0800000000000000
+      internalID: -4896750444527234371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_83
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 495
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cc8bdaf406cbde20800000000000000
+      internalID: 3376510070335179977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_84
+      rect:
+        serializedVersion: 2
+        x: 2486
+        y: 488
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f813b7a8bf8c6a8b0800000000000000
+      internalID: -5141200941911166577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_85
+      rect:
+        serializedVersion: 2
+        x: 2486
+        y: 482
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe36062714fb1a150800000000000000
+      internalID: 5882192876135277551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_86
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 489
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e982b11b50b6c2490800000000000000
+      internalID: -7769717584930592610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_87
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 483
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fd2e32b9d3bdbe40800000000000000
+      internalID: 5673888853136387568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_88
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 489
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 766593006bbe63360800000000000000
+      internalID: 7149160625417573991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_89
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 483
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3bab3760e7b96180800000000000000
+      internalID: -9121557395829707970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_90
+      rect:
+        serializedVersion: 2
+        x: 2486
+        y: 476
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17d94d9aac9af5380800000000000000
+      internalID: -8980272444055708303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_91
+      rect:
+        serializedVersion: 2
+        x: 2486
+        y: 470
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88f45d4612aefea30800000000000000
+      internalID: 4246870402780188552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_92
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 477
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1887f19d8564902b0800000000000000
+      internalID: -5617881712754198399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_93
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 471
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76777f92044566040800000000000000
+      internalID: 4640489100610598759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_94
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 477
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af31f4d1c391851b0800000000000000
+      internalID: -5667752385065315334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_95
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 471
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e03770e036a7aeed0800000000000000
+      internalID: -2383958486883536114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_96
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 465
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af663abba894d3060800000000000000
+      internalID: 6934779861422794490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_97
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 459
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d349e1013df2fcf40800000000000000
+      internalID: 5750867832730457149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_98
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 465
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d706adf2277f18810800000000000000
+      internalID: 1765964598707118205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_99
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 459
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a17a68345f119b00800000000000000
+      internalID: 833481852624466344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_100
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 453
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 244915118db0bbe10800000000000000
+      internalID: 2214376664414131266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_101
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 447
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128b03310de6b8cd0800000000000000
+      internalID: -2554826523648411615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_102
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 453
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e837cddfedaeb8b10800000000000000
+      internalID: 1984938304249557902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_103
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 447
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae185b0d3fb336e10800000000000000
+      internalID: 2189659762196840938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_104
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 441
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd2ce0ccae6e63c20800000000000000
+      internalID: 3185987682531459803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_105
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 435
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1131efb1aea74b7c0800000000000000
+      internalID: -4056482218443402479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_106
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 441
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89f28956e0953c5d0800000000000000
+      internalID: -3043491004803436648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_107
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 435
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aecaea91d1c214bb0800000000000000
+      internalID: -4953629611634283286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_108
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 429
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bc47422d88f51e90800000000000000
+      internalID: -7055459956156838727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_109
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 423
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d5644cfdcf0924d0800000000000000
+      internalID: -3158976286248639023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_110
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 429
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0b06ddbff3c38950800000000000000
+      internalID: 6450214594493680395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_111
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 423
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f18338c5effa3e00800000000000000
+      internalID: 1025413227551621620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_112
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 417
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b42c06029fdabfc40800000000000000
+      internalID: 5547218651538571851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_113
+      rect:
+        serializedVersion: 2
+        x: 3772
+        y: 411
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0773844b34618b650800000000000000
+      internalID: 6248768963019814768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_114
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 417
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46b3bda5803ac91f0800000000000000
+      internalID: -1036774557922673820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_115
+      rect:
+        serializedVersion: 2
+        x: 3940
+        y: 411
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f3c259d89b52d5d0800000000000000
+      internalID: -3039266086482426896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_116
+      rect:
+        serializedVersion: 2
+        x: 3768
+        y: 394
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6804e44088aa16b00800000000000000
+      internalID: 820124108322652294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_117
+      rect:
+        serializedVersion: 2
+        x: 3936
+        y: 394
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9147d6f8e7b9cfa00800000000000000
+      internalID: 791678602384864281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_118
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 302
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ee2dfd1d7acf70d0800000000000000
+      internalID: -3422794553055432987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_119
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 296
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb7b031834546c4f0800000000000000
+      internalID: -808882926833846337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_120
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 290
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01e7e17a814e42890800000000000000
+      internalID: -7483605886248780272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_121
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 284
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81ef0528dde7a9250800000000000000
+      internalID: 5952209347362749976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_122
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 278
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88a465a0ec11b6f60800000000000000
+      internalID: 8028530337352403592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_123
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 272
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8c73713286bc5b70800000000000000
+      internalID: 8889180434814172302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_124
+      rect:
+        serializedVersion: 2
+        x: 3559
+        y: 185
+        width: 1401
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9e4491ec7383b540800000000000000
+      internalID: 5022502581832011421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_125
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 79
+        width: 882
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fee9d2d2c395adb50800000000000000
+      internalID: 6618700717365239535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5_primer_plano_126
+      rect:
+        serializedVersion: 2
+        x: 2079
+        y: 0
+        width: 482
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca1c8835e163f13e0800000000000000
+      internalID: -2080884998943489620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      5_primer_plano_0: 1823667288324384132
+      5_primer_plano_1: -1958283655678477361
+      5_primer_plano_10: 7969979817338741099
+      5_primer_plano_100: 2214376664414131266
+      5_primer_plano_101: -2554826523648411615
+      5_primer_plano_102: 1984938304249557902
+      5_primer_plano_103: 2189659762196840938
+      5_primer_plano_104: 3185987682531459803
+      5_primer_plano_105: -4056482218443402479
+      5_primer_plano_106: -3043491004803436648
+      5_primer_plano_107: -4953629611634283286
+      5_primer_plano_108: -7055459956156838727
+      5_primer_plano_109: -3158976286248639023
+      5_primer_plano_11: -204234588527542338
+      5_primer_plano_110: 6450214594493680395
+      5_primer_plano_111: 1025413227551621620
+      5_primer_plano_112: 5547218651538571851
+      5_primer_plano_113: 6248768963019814768
+      5_primer_plano_114: -1036774557922673820
+      5_primer_plano_115: -3039266086482426896
+      5_primer_plano_116: 820124108322652294
+      5_primer_plano_117: 791678602384864281
+      5_primer_plano_118: -3422794553055432987
+      5_primer_plano_119: -808882926833846337
+      5_primer_plano_12: -6623945502526657154
+      5_primer_plano_120: -7483605886248780272
+      5_primer_plano_121: 5952209347362749976
+      5_primer_plano_122: 8028530337352403592
+      5_primer_plano_123: 8889180434814172302
+      5_primer_plano_124: 5022502581832011421
+      5_primer_plano_125: 6618700717365239535
+      5_primer_plano_126: -2080884998943489620
+      5_primer_plano_13: 1664318559437285269
+      5_primer_plano_14: -3196377955687021891
+      5_primer_plano_15: -8375398130637044482
+      5_primer_plano_16: -2026823470763833322
+      5_primer_plano_17: 4991871210861691068
+      5_primer_plano_18: 4110684562023053098
+      5_primer_plano_19: -7348542274644250955
+      5_primer_plano_2: 4917996334073805145
+      5_primer_plano_20: -2525882252878541617
+      5_primer_plano_21: -869492731256855060
+      5_primer_plano_22: -263872548799430948
+      5_primer_plano_23: -5857789233884685150
+      5_primer_plano_24: 4433980927729196551
+      5_primer_plano_25: 771245477340904139
+      5_primer_plano_26: -4548953409871382123
+      5_primer_plano_27: -2850139347556956026
+      5_primer_plano_28: 4788618981958993159
+      5_primer_plano_29: 2344600541194096002
+      5_primer_plano_3: -1760707991333114743
+      5_primer_plano_30: 2331772139723100026
+      5_primer_plano_31: -5088443987198168899
+      5_primer_plano_32: -9051079699600504897
+      5_primer_plano_33: 344696420970203284
+      5_primer_plano_34: -995903328728198520
+      5_primer_plano_35: -7757439482266733277
+      5_primer_plano_36: 6861790919963250517
+      5_primer_plano_37: -152470557882183364
+      5_primer_plano_38: -7614530175609870982
+      5_primer_plano_39: -8973901748619016269
+      5_primer_plano_4: 6854983173983352065
+      5_primer_plano_40: 4846492209084693181
+      5_primer_plano_41: 3977579494968431819
+      5_primer_plano_42: 3492740638433359406
+      5_primer_plano_43: -8645827581457765350
+      5_primer_plano_44: -5920926504306106779
+      5_primer_plano_45: -2590689995842954880
+      5_primer_plano_46: -1206699993028850199
+      5_primer_plano_47: 6566346748319592295
+      5_primer_plano_48: -6187734261923273390
+      5_primer_plano_49: 1342432743845564401
+      5_primer_plano_5: 8395121356924837893
+      5_primer_plano_50: -7997734835867727262
+      5_primer_plano_51: -8812300186798519863
+      5_primer_plano_52: 893010070881305760
+      5_primer_plano_53: -51838670915388353
+      5_primer_plano_54: -1611363145406402681
+      5_primer_plano_55: 8768661277393830588
+      5_primer_plano_56: -9072811045317618659
+      5_primer_plano_57: 6212081440185386931
+      5_primer_plano_58: 7225776511878785462
+      5_primer_plano_59: 3188753883648765096
+      5_primer_plano_6: 4549135236621723082
+      5_primer_plano_60: -6942963081944150193
+      5_primer_plano_61: -6870698289994892880
+      5_primer_plano_62: 1900410370833947781
+      5_primer_plano_63: -1064671028393280189
+      5_primer_plano_64: -2379421872249363203
+      5_primer_plano_65: 3366022789598581910
+      5_primer_plano_66: 5558708655233645420
+      5_primer_plano_67: -7005486579758935342
+      5_primer_plano_68: 7118970688640292704
+      5_primer_plano_69: -3386623623857745305
+      5_primer_plano_7: 8275027200456520632
+      5_primer_plano_70: 2052699386502537252
+      5_primer_plano_71: -4115039663231589846
+      5_primer_plano_72: 8290549840100956191
+      5_primer_plano_73: -107790101032689750
+      5_primer_plano_74: 8830729496249563679
+      5_primer_plano_75: -8568960408047505933
+      5_primer_plano_76: 1903966474700253854
+      5_primer_plano_77: -4233294994526532367
+      5_primer_plano_78: 1552607262241046952
+      5_primer_plano_79: -2087628298840790919
+      5_primer_plano_8: 8916048974803688526
+      5_primer_plano_80: -8975892441803301435
+      5_primer_plano_81: -3835031427179462454
+      5_primer_plano_82: -4896750444527234371
+      5_primer_plano_83: 3376510070335179977
+      5_primer_plano_84: -5141200941911166577
+      5_primer_plano_85: 5882192876135277551
+      5_primer_plano_86: -7769717584930592610
+      5_primer_plano_87: 5673888853136387568
+      5_primer_plano_88: 7149160625417573991
+      5_primer_plano_89: -9121557395829707970
+      5_primer_plano_9: -5159222056452004841
+      5_primer_plano_90: -8980272444055708303
+      5_primer_plano_91: 4246870402780188552
+      5_primer_plano_92: -5617881712754198399
+      5_primer_plano_93: 4640489100610598759
+      5_primer_plano_94: -5667752385065315334
+      5_primer_plano_95: -2383958486883536114
+      5_primer_plano_96: 6934779861422794490
+      5_primer_plano_97: 5750867832730457149
+      5_primer_plano_98: 1765964598707118205
+      5_primer_plano_99: 833481852624466344
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

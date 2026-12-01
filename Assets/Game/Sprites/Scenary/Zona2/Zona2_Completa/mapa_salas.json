@@ -1,0 +1,97 @@
+{
+ "nota": "Posición de cada sala dentro de Zona2_Completa (px, origen arriba a la izquierda). La salida de cada sala queda a la misma altura que la entrada de la siguiente.",
+ "ancho": 4960,
+ "alto": 1248,
+ "salas": [
+  {
+   "sala": "Sala1_MurallasCorruptas",
+   "x": 0,
+   "y": 0,
+   "ancho": 480,
+   "alto": 810,
+   "entrada_y_suelo": 778,
+   "salida_y_suelo": 120,
+   "conservada": false
+  },
+  {
+   "sala": "Sala2_PatioCondenados",
+   "x": 480,
+   "y": 0,
+   "ancho": 720,
+   "alto": 540,
+   "entrada_y_suelo": 120,
+   "salida_y_suelo": 508,
+   "conservada": false
+  },
+  {
+   "sala": "Sala3_OsarioCristal",
+   "x": 1200,
+   "y": 358,
+   "ancho": 480,
+   "alto": 810,
+   "entrada_y_suelo": 150,
+   "salida_y_suelo": 778,
+   "conservada": false
+  },
+  {
+   "sala": "Sala4_RefugioMercader",
+   "x": 1680,
+   "y": 898,
+   "ancho": 400,
+   "alto": 270,
+   "entrada_y_suelo": 238,
+   "salida_y_suelo": 238,
+   "conservada": true
+  },
+  {
+   "sala": "Sala5_PozoEspinas",
+   "x": 2080,
+   "y": 438,
+   "ancho": 480,
+   "alto": 810,
+   "entrada_y_suelo": 698,
+   "salida_y_suelo": 122,
+   "conservada": false
+  },
+  {
+   "sala": "Sala6_CapillaEsencia",
+   "x": 2560,
+   "y": 378,
+   "ancho": 600,
+   "alto": 540,
+   "entrada_y_suelo": 182,
+   "salida_y_suelo": 508,
+   "conservada": false
+  },
+  {
+   "sala": "Sala7_ForjaSangre",
+   "x": 3160,
+   "y": 648,
+   "ancho": 400,
+   "alto": 270,
+   "entrada_y_suelo": 238,
+   "salida_y_suelo": 238,
+   "conservada": true
+  },
+  {
+   "sala": "Sala8_TribunalInquisidor",
+   "x": 3560,
+   "y": 657,
+   "ancho": 600,
+   "alto": 405,
+   "entrada_y_suelo": 229,
+   "salida_y_suelo": 373,
+   "conservada": false
+  },
+  {
+   "sala": "Sala9_SalonTrono",
+   "x": 4160,
+   "y": 657,
+   "ancho": 800,
+   "alto": 405,
+   "entrada_y_suelo": 373,
+   "salida_y_suelo": 373,
+   "conservada": false
+  }
+ ]
+}
