@@ -1,0 +1,3783 @@
+fileFormatVersion: 2
+guid: e6611354effc74932acb750dfb59679a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8447525418858888045
+    second: 4_decoracion_0
+  - first:
+      213: -1628092480139592724
+    second: 4_decoracion_1
+  - first:
+      213: -6447086041413400934
+    second: 4_decoracion_2
+  - first:
+      213: -7305173382844990317
+    second: 4_decoracion_3
+  - first:
+      213: 6336586189732075654
+    second: 4_decoracion_4
+  - first:
+      213: -5813975430264162945
+    second: 4_decoracion_5
+  - first:
+      213: -2691321737923279269
+    second: 4_decoracion_6
+  - first:
+      213: 6194782382835348017
+    second: 4_decoracion_7
+  - first:
+      213: -4179307632975827052
+    second: 4_decoracion_8
+  - first:
+      213: -772843984304584980
+    second: 4_decoracion_9
+  - first:
+      213: -3215608199671627772
+    second: 4_decoracion_10
+  - first:
+      213: -8024810657040427623
+    second: 4_decoracion_11
+  - first:
+      213: 2993518210810754244
+    second: 4_decoracion_12
+  - first:
+      213: 3443954963183365426
+    second: 4_decoracion_13
+  - first:
+      213: -883404928884139743
+    second: 4_decoracion_14
+  - first:
+      213: 5885147389307035566
+    second: 4_decoracion_15
+  - first:
+      213: 2083521610871988731
+    second: 4_decoracion_16
+  - first:
+      213: 2212878699176148846
+    second: 4_decoracion_17
+  - first:
+      213: 926325490220387941
+    second: 4_decoracion_18
+  - first:
+      213: -4251034421393440301
+    second: 4_decoracion_19
+  - first:
+      213: -2329971767821273151
+    second: 4_decoracion_20
+  - first:
+      213: 7984574301009513331
+    second: 4_decoracion_21
+  - first:
+      213: 5286896931884694811
+    second: 4_decoracion_22
+  - first:
+      213: 5069626379127492488
+    second: 4_decoracion_23
+  - first:
+      213: -2511295287781716353
+    second: 4_decoracion_24
+  - first:
+      213: 6901381557175376845
+    second: 4_decoracion_25
+  - first:
+      213: -6293386112121900436
+    second: 4_decoracion_26
+  - first:
+      213: -5965777223362489348
+    second: 4_decoracion_27
+  - first:
+      213: 3215135987478067678
+    second: 4_decoracion_28
+  - first:
+      213: 5115694367350967672
+    second: 4_decoracion_29
+  - first:
+      213: 517538344871443082
+    second: 4_decoracion_30
+  - first:
+      213: -1351054018158915044
+    second: 4_decoracion_31
+  - first:
+      213: -37608548615849719
+    second: 4_decoracion_32
+  - first:
+      213: -1248527368660475631
+    second: 4_decoracion_33
+  - first:
+      213: -220105614527878621
+    second: 4_decoracion_34
+  - first:
+      213: -2075800068026576993
+    second: 4_decoracion_35
+  - first:
+      213: 991461539330844645
+    second: 4_decoracion_36
+  - first:
+      213: 1882663402823897832
+    second: 4_decoracion_37
+  - first:
+      213: 6640257837649531499
+    second: 4_decoracion_38
+  - first:
+      213: 5829453163088571840
+    second: 4_decoracion_39
+  - first:
+      213: 4201330430419011410
+    second: 4_decoracion_40
+  - first:
+      213: -7616152085536172702
+    second: 4_decoracion_41
+  - first:
+      213: 9209332758858125172
+    second: 4_decoracion_42
+  - first:
+      213: 4173890141515249605
+    second: 4_decoracion_43
+  - first:
+      213: -7056930829044669130
+    second: 4_decoracion_44
+  - first:
+      213: -298109137006090286
+    second: 4_decoracion_45
+  - first:
+      213: 5798008653161711296
+    second: 4_decoracion_46
+  - first:
+      213: 8637569336473189984
+    second: 4_decoracion_47
+  - first:
+      213: -4623064275699227193
+    second: 4_decoracion_48
+  - first:
+      213: 6233675706093927095
+    second: 4_decoracion_49
+  - first:
+      213: -4330998898696478703
+    second: 4_decoracion_50
+  - first:
+      213: -2771914381942871527
+    second: 4_decoracion_51
+  - first:
+      213: -229478518518060848
+    second: 4_decoracion_52
+  - first:
+      213: 144899993575050060
+    second: 4_decoracion_53
+  - first:
+      213: -5061842642746150474
+    second: 4_decoracion_54
+  - first:
+      213: -2270697753064409092
+    second: 4_decoracion_55
+  - first:
+      213: -8931191455574212822
+    second: 4_decoracion_56
+  - first:
+      213: 4432911703372903446
+    second: 4_decoracion_57
+  - first:
+      213: -3444046057142409003
+    second: 4_decoracion_58
+  - first:
+      213: -5397070017742955348
+    second: 4_decoracion_59
+  - first:
+      213: -4438256285629003575
+    second: 4_decoracion_60
+  - first:
+      213: -7180840949944009915
+    second: 4_decoracion_61
+  - first:
+      213: -3494388379669643631
+    second: 4_decoracion_62
+  - first:
+      213: 6700157114357504585
+    second: 4_decoracion_63
+  - first:
+      213: -1043681436088297070
+    second: 4_decoracion_64
+  - first:
+      213: -8937294549613512413
+    second: 4_decoracion_65
+  - first:
+      213: -1418387772608067431
+    second: 4_decoracion_66
+  - first:
+      213: -8879470113194827818
+    second: 4_decoracion_67
+  - first:
+      213: 1459495290212572074
+    second: 4_decoracion_68
+  - first:
+      213: -1015679442670965379
+    second: 4_decoracion_69
+  - first:
+      213: 2664250851095476937
+    second: 4_decoracion_70
+  - first:
+      213: -2328847490992704909
+    second: 4_decoracion_71
+  - first:
+      213: -9131472469801818473
+    second: 4_decoracion_72
+  - first:
+      213: 1101574290826773708
+    second: 4_decoracion_73
+  - first:
+      213: 761575708533856001
+    second: 4_decoracion_74
+  - first:
+      213: 949142376764877989
+    second: 4_decoracion_75
+  - first:
+      213: 5721855554091339433
+    second: 4_decoracion_76
+  - first:
+      213: -3876649932697590748
+    second: 4_decoracion_77
+  - first:
+      213: 5963717476245418428
+    second: 4_decoracion_78
+  - first:
+      213: 3258838570387677763
+    second: 4_decoracion_79
+  - first:
+      213: -3832889628804504884
+    second: 4_decoracion_80
+  - first:
+      213: -3678758336720027996
+    second: 4_decoracion_81
+  - first:
+      213: -6225076500558548786
+    second: 4_decoracion_82
+  - first:
+      213: 7331859566866080622
+    second: 4_decoracion_83
+  - first:
+      213: 7138640524152190761
+    second: 4_decoracion_84
+  - first:
+      213: 8532373465877543249
+    second: 4_decoracion_85
+  - first:
+      213: -3906652910726376885
+    second: 4_decoracion_86
+  - first:
+      213: -634823011128051605
+    second: 4_decoracion_87
+  - first:
+      213: 2580980588262263537
+    second: 4_decoracion_88
+  - first:
+      213: 491363462489812254
+    second: 4_decoracion_89
+  - first:
+      213: -432363308845931845
+    second: 4_decoracion_90
+  - first:
+      213: -375024024033648592
+    second: 4_decoracion_91
+  - first:
+      213: 5102307084820332937
+    second: 4_decoracion_92
+  - first:
+      213: -8186397873357949010
+    second: 4_decoracion_93
+  - first:
+      213: 7461815769071990354
+    second: 4_decoracion_94
+  - first:
+      213: -8533454757199687736
+    second: 4_decoracion_95
+  - first:
+      213: -2753269174015787570
+    second: 4_decoracion_96
+  - first:
+      213: -1107506461816838713
+    second: 4_decoracion_97
+  - first:
+      213: 1741877146262729687
+    second: 4_decoracion_98
+  - first:
+      213: -6341169999252940502
+    second: 4_decoracion_99
+  - first:
+      213: -227053229820487569
+    second: 4_decoracion_100
+  - first:
+      213: -7089230961353237312
+    second: 4_decoracion_101
+  - first:
+      213: 5172816351933363197
+    second: 4_decoracion_102
+  - first:
+      213: -9132477324415848122
+    second: 4_decoracion_103
+  - first:
+      213: -4436270514006005768
+    second: 4_decoracion_104
+  - first:
+      213: 6628958871388816071
+    second: 4_decoracion_105
+  - first:
+      213: 8708982955632057014
+    second: 4_decoracion_106
+  - first:
+      213: -7359963983035743385
+    second: 4_decoracion_107
+  - first:
+      213: -7579764791219806309
+    second: 4_decoracion_108
+  - first:
+      213: -4059009510796108384
+    second: 4_decoracion_109
+  - first:
+      213: -8121926866969508732
+    second: 4_decoracion_110
+  - first:
+      213: 7274706767826741410
+    second: 4_decoracion_111
+  - first:
+      213: -1834961951480401631
+    second: 4_decoracion_112
+  - first:
+      213: 4654009964144404380
+    second: 4_decoracion_113
+  - first:
+      213: -7172238570896126911
+    second: 4_decoracion_114
+  - first:
+      213: 7325985113464198654
+    second: 4_decoracion_115
+  - first:
+      213: -9160520005581092430
+    second: 4_decoracion_116
+  - first:
+      213: 1274740284443090623
+    second: 4_decoracion_117
+  - first:
+      213: -1637609266182170270
+    second: 4_decoracion_118
+  - first:
+      213: -4743833877763865788
+    second: 4_decoracion_119
+  - first:
+      213: -6194383942232048843
+    second: 4_decoracion_120
+  - first:
+      213: 6888800078584131458
+    second: 4_decoracion_121
+  - first:
+      213: -8295690237121472255
+    second: 4_decoracion_122
+  - first:
+      213: 6047464300284111203
+    second: 4_decoracion_123
+  - first:
+      213: -1945611782009406765
+    second: 4_decoracion_124
+  - first:
+      213: 1321954520438463037
+    second: 4_decoracion_125
+  - first:
+      213: -461821612501391529
+    second: 4_decoracion_126
+  - first:
+      213: 4260296391247220440
+    second: 4_decoracion_127
+  - first:
+      213: -1378410759886214507
+    second: 4_decoracion_128
+  - first:
+      213: -6158841917703107770
+    second: 4_decoracion_129
+  - first:
+      213: 8466595578627317806
+    second: 4_decoracion_130
+  - first:
+      213: 5297351331112715105
+    second: 4_decoracion_131
+  - first:
+      213: -5402355006564558984
+    second: 4_decoracion_132
+  - first:
+      213: -6998793439256374540
+    second: 4_decoracion_133
+  - first:
+      213: 7849458924798541113
+    second: 4_decoracion_134
+  - first:
+      213: -1510796560579724439
+    second: 4_decoracion_135
+  - first:
+      213: -3191887366782499552
+    second: 4_decoracion_136
+  - first:
+      213: -2877862834689319214
+    second: 4_decoracion_137
+  - first:
+      213: -2556380061521443979
+    second: 4_decoracion_138
+  - first:
+      213: -3464931538419976712
+    second: 4_decoracion_139
+  - first:
+      213: -972055983537132952
+    second: 4_decoracion_140
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 4_decoracion_0
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 1118
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39445d1736c54ca80800000000000000
+      internalID: -8447525418858888045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_1
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1090
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceb7bcbe38ad769e0800000000000000
+      internalID: -1628092480139592724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_2
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1084
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a96cc2947695786a0800000000000000
+      internalID: -6447086041413400934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_3
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 1090
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39cb2e4438fce9a90800000000000000
+      internalID: -7305173382844990317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_4
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 1084
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68850af119310f750800000000000000
+      internalID: 6336586189732075654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_5
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1078
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f757142662c905fa0800000000000000
+      internalID: -5813975430264162945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_6
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1072
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b56cbca732186aad0800000000000000
+      internalID: -2691321737923279269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_7
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 1078
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 132bfbd71c948f550800000000000000
+      internalID: 6194782382835348017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_8
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 1072
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49fa569c9dd1006c0800000000000000
+      internalID: -4179307632975827052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_9
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 1054
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce64ab0bd7e4645f0800000000000000
+      internalID: -772843984304584980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_10
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 1040
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4004db1216ddf53d0800000000000000
+      internalID: -3215608199671627772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_11
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1066
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9951655893522a090800000000000000
+      internalID: -8024810657040427623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_12
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1060
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c4b900d3fc1b8920800000000000000
+      internalID: 2993518210810754244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_13
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 1066
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23decfacac26bcf20800000000000000
+      internalID: 3443954963183365426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_14
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 1060
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 129180dc5e38db3f0800000000000000
+      internalID: -883404928884139743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_15
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1034
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaf9676ae5e3ca150800000000000000
+      internalID: 5885147389307035566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_16
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1054
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf1efd9bdd72aec10800000000000000
+      internalID: 2083521610871988731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_17
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1048
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6f3c6bd379b5be10800000000000000
+      internalID: 2212878699176148846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_18
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 1050
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56ec9fe1028fadc00800000000000000
+      internalID: 926325490220387941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_19
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1042
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d1c2e877ba4105c0800000000000000
+      internalID: -4251034421393440301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_20
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 1044
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c7f25a95074aafd0800000000000000
+      internalID: -2329971767821273151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_21
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 1038
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37b826ec508eece60800000000000000
+      internalID: 7984574301009513331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_22
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 1019
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1df6159fb4de5940800000000000000
+      internalID: 5286896931884694811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_23
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1036
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88f08dfe45eea5640800000000000000
+      internalID: 5069626379127492488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_24
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 1032
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7e88adbd36162dd0800000000000000
+      internalID: -2511295287781716353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_25
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 1026
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcbdede06f1a6cf50800000000000000
+      internalID: 6901381557175376845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_26
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 1020
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c62f890cca669a8a0800000000000000
+      internalID: -6293386112121900436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_27
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 1014
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf3dc50393d453da0800000000000000
+      internalID: -5965777223362489348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_28
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 1008
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed9743665257e9c20800000000000000
+      internalID: 3215135987478067678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_29
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 1002
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87dcb694ce89ef640800000000000000
+      internalID: 5115694367350967672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_30
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 996
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8ab4b3f16aae2700800000000000000
+      internalID: 517538344871443082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_31
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 1002
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1216475787104de0800000000000000
+      internalID: -1351054018158915044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_32
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 996
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 909fb3b69336a7ff0800000000000000
+      internalID: -37608548615849719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_33
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 990
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 111a3a229f65caee0800000000000000
+      internalID: -1248527368660475631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_34
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 984
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32a2ff81c1702fcf0800000000000000
+      internalID: -220105614527878621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_35
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 990
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9f4b8016d64133e0800000000000000
+      internalID: -2075800068026576993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_36
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 984
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e7e64c540162cd00800000000000000
+      internalID: 991461539330844645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_37
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 954
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e252fcd360902a10800000000000000
+      internalID: 1882663402823897832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_38
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 978
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b629a1e525fe62c50800000000000000
+      internalID: 6640257837649531499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_39
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 972
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cdebac14c066e050800000000000000
+      internalID: 5829453163088571840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_40
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 978
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2570a2154cf1e4a30800000000000000
+      internalID: 4201330430419011410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_41
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 972
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2651442c70efd4690800000000000000
+      internalID: -7616152085536172702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_42
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 949
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47f4b1ed95f1ecf70800000000000000
+      internalID: 9209332758858125172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_43
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 966
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c7758038f2ace930800000000000000
+      internalID: 4173890141515249605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_44
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 966
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6352a4adcceb01e90800000000000000
+      internalID: -7056930829044669130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_45
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 960
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d72470c157ecdbf0800000000000000
+      internalID: -298109137006090286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_46
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 954
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c64850a62aa67050800000000000000
+      internalID: 5798008653161711296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_47
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 948
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06e7a473c8fced770800000000000000
+      internalID: 8637569336473189984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_48
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 954
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c52629098397dfb0800000000000000
+      internalID: -4623064275699227193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_49
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 948
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7baf5baf607728650800000000000000
+      internalID: 6233675706093927095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_50
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 931
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 110a690c27335e3c0800000000000000
+      internalID: -4330998898696478703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_51
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 942
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91aaf7c4e8e2889d0800000000000000
+      internalID: -2771914381942871527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_52
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 936
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d8e524d08ab0dcf0800000000000000
+      internalID: -229478518518060848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_53
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 930
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4b4ff4c6c9c20200800000000000000
+      internalID: 144899993575050060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_54
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 924
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b1f03a6fe8b0c9b0800000000000000
+      internalID: -5061842642746150474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_55
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 892
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf7715c9c6cdc70e0800000000000000
+      internalID: -2270697753064409092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_56
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 918
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2fbe7dc0b80e0480800000000000000
+      internalID: -8931191455574212822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_57
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 912
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 614b63825bdd48d30800000000000000
+      internalID: 4432911703372903446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_58
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 895
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d821fdbb5a4430d0800000000000000
+      internalID: -3444046057142409003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_59
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 739
+        width: 66
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cac158ce961c915b0800000000000000
+      internalID: -5397070017742955348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_60
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 739
+        width: 72
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c840f05c652862c0800000000000000
+      internalID: -4438256285629003575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_61
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 739
+        width: 53
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54b3206a337885c90800000000000000
+      internalID: -7180840949944009915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_62
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 739
+        width: 56
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19eb9826840718fc0800000000000000
+      internalID: -3494388379669643631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_63
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 739
+        width: 66
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ad594856dbbfc50800000000000000
+      internalID: 6700157114357504585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_64
+      rect:
+        serializedVersion: 2
+        x: 1582
+        y: 643
+        width: 35
+        height: 218
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 299994773491481f0800000000000000
+      internalID: -1043681436088297070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_65
+      rect:
+        serializedVersion: 2
+        x: 2889
+        y: 796
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 329704d75f958f380800000000000000
+      internalID: -8937294549613512413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_66
+      rect:
+        serializedVersion: 2
+        x: 3085
+        y: 778
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99840f3f5dfd05ce0800000000000000
+      internalID: -1418387772608067431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_67
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 748
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6df135d3af8c5c480800000000000000
+      internalID: -8879470113194827818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_68
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 744
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aabd974db3b214410800000000000000
+      internalID: 1459495290212572074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_69
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 739
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7d2eed9de497e1f0800000000000000
+      internalID: -1015679442670965379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_70
+      rect:
+        serializedVersion: 2
+        x: 2379
+        y: 736
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9caf314880259f420800000000000000
+      internalID: 2664250851095476937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_71
+      rect:
+        serializedVersion: 2
+        x: 2665
+        y: 732
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 372f153bb854eafd0800000000000000
+      internalID: -2328847490992704909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_72
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 547
+        width: 35
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79624395b2e764180800000000000000
+      internalID: -9131472469801818473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_73
+      rect:
+        serializedVersion: 2
+        x: 2745
+        y: 678
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc4ce6a2bf3994f00800000000000000
+      internalID: 1101574290826773708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_74
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 608
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1071ab86219a19a00800000000000000
+      internalID: 761575708533856001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_75
+      rect:
+        serializedVersion: 2
+        x: 1485
+        y: 638
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ac275086f70c2d00800000000000000
+      internalID: 949142376764877989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_76
+      rect:
+        serializedVersion: 2
+        x: 2445
+        y: 612
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aec5bd8f4d186f40800000000000000
+      internalID: 5721855554091339433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_77
+      rect:
+        serializedVersion: 2
+        x: 2619
+        y: 606
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 424a403fc6f533ac0800000000000000
+      internalID: -3876649932697590748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_78
+      rect:
+        serializedVersion: 2
+        x: 2719
+        y: 606
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb1b560927163c250800000000000000
+      internalID: 5963717476245418428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_79
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 542
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 342ac48e968b93d20800000000000000
+      internalID: 3258838570387677763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_80
+      rect:
+        serializedVersion: 2
+        x: 1425
+        y: 572
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc224dba037decac0800000000000000
+      internalID: -3832889628804504884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_81
+      rect:
+        serializedVersion: 2
+        x: 2782
+        y: 361
+        width: 35
+        height: 272
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aebb4d98cc62fcc0800000000000000
+      internalID: -3678758336720027996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_82
+      rect:
+        serializedVersion: 2
+        x: 2920
+        y: 361
+        width: 80
+        height: 226
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec0739497e51c99a0800000000000000
+      internalID: -6225076500558548786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_83
+      rect:
+        serializedVersion: 2
+        x: 3015
+        y: 361
+        width: 102
+        height: 272
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e632a122e6fffb560800000000000000
+      internalID: 7331859566866080622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_84
+      rect:
+        serializedVersion: 2
+        x: 3023
+        y: 552
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 927bc4d0cbb811360800000000000000
+      internalID: 7138640524152190761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_85
+      rect:
+        serializedVersion: 2
+        x: 3184
+        y: 361
+        width: 49
+        height: 226
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1597994f574196670800000000000000
+      internalID: 8532373465877543249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_86
+      rect:
+        serializedVersion: 2
+        x: 3297
+        y: 329
+        width: 149
+        height: 258
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b42986340e7c8c9c0800000000000000
+      internalID: -3906652910726376885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_87
+      rect:
+        serializedVersion: 2
+        x: 3495
+        y: 361
+        width: 66
+        height: 226
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b68f776b5d7a037f0800000000000000
+      internalID: -634823011128051605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_88
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 469
+        width: 66
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fa0d8f9b2c71d320800000000000000
+      internalID: 2580980588262263537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_89
+      rect:
+        serializedVersion: 2
+        x: 2485
+        y: 538
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1daf4d377ca1d600800000000000000
+      internalID: 491363462489812254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_90
+      rect:
+        serializedVersion: 2
+        x: 3159
+        y: 561
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb263528cdfeff9f0800000000000000
+      internalID: -432363308845931845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_91
+      rect:
+        serializedVersion: 2
+        x: 3159
+        y: 555
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 030ac3913a5abcaf0800000000000000
+      internalID: -375024024033648592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_92
+      rect:
+        serializedVersion: 2
+        x: 3232
+        y: 554
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 981ccada2490fc640800000000000000
+      internalID: 5102307084820332937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_93
+      rect:
+        serializedVersion: 2
+        x: 3280
+        y: 554
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea77c70f182146e80800000000000000
+      internalID: -8186397873357949010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_94
+      rect:
+        serializedVersion: 2
+        x: 3472
+        y: 554
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 256b1f658e1bd8760800000000000000
+      internalID: 7461815769071990354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_95
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 469
+        width: 66
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cfce3a4c14139980800000000000000
+      internalID: -8533454757199687736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_96
+      rect:
+        serializedVersion: 2
+        x: 2265
+        y: 512
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecd71cf064c6ac9d0800000000000000
+      internalID: -2753269174015787570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_97
+      rect:
+        serializedVersion: 2
+        x: 3709
+        y: 517
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c525f4adb851a0f0800000000000000
+      internalID: -1107506461816838713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_98
+      rect:
+        serializedVersion: 2
+        x: 3853
+        y: 517
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d37c5129046c2810800000000000000
+      internalID: 1741877146262729687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_99
+      rect:
+        serializedVersion: 2
+        x: 3996
+        y: 517
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a291a2e8b73aff7a0800000000000000
+      internalID: -6341169999252940502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_100
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 469
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f68d17b5a4859dcf0800000000000000
+      internalID: -227053229820487569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_101
+      rect:
+        serializedVersion: 2
+        x: 1239
+        y: 456
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ccd6d1400efd9d90800000000000000
+      internalID: -7089230961353237312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_102
+      rect:
+        serializedVersion: 2
+        x: 2115
+        y: 476
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df3f159b01989c740800000000000000
+      internalID: 5172816351933363197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_103
+      rect:
+        serializedVersion: 2
+        x: 2665
+        y: 452
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64132e6624ce24180800000000000000
+      internalID: -9132477324415848122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_104
+      rect:
+        serializedVersion: 2
+        x: 3233
+        y: 394
+        width: 76
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f7e12dc8733f62c0800000000000000
+      internalID: -4436270514006005768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_105
+      rect:
+        serializedVersion: 2
+        x: 1515
+        y: 426
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c20ec7c8facefb50800000000000000
+      internalID: 6628958871388816071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_106
+      rect:
+        serializedVersion: 2
+        x: 3159
+        y: 361
+        width: 29
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ba51612bd58cd870800000000000000
+      internalID: 8708982955632057014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_107
+      rect:
+        serializedVersion: 2
+        x: 4169
+        y: 437
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7634c7f80c72cd990800000000000000
+      internalID: -7359963983035743385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_108
+      rect:
+        serializedVersion: 2
+        x: 4936
+        y: 437
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9f945ae4144fc690800000000000000
+      internalID: -7579764791219806309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_109
+      rect:
+        serializedVersion: 2
+        x: 1305
+        y: 402
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0add0110b508ba7c0800000000000000
+      internalID: -4059009510796108384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_110
+      rect:
+        serializedVersion: 2
+        x: 3313
+        y: 423
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 484c49adb8e194f80800000000000000
+      internalID: -8121926866969508732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_111
+      rect:
+        serializedVersion: 2
+        x: 3605
+        y: 403
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a861752343f4f460800000000000000
+      internalID: 7274706767826741410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_112
+      rect:
+        serializedVersion: 2
+        x: 4085
+        y: 403
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12137a1c3d7e886e0800000000000000
+      internalID: -1834961951480401631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_113
+      rect:
+        serializedVersion: 2
+        x: 2125
+        y: 390
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c97a4f5876d569040800000000000000
+      internalID: 4654009964144404380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_114
+      rect:
+        serializedVersion: 2
+        x: 3313
+        y: 412
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14c81691507177c90800000000000000
+      internalID: -7172238570896126911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_115
+      rect:
+        serializedVersion: 2
+        x: 2365
+        y: 342
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef555dd55a02ba560800000000000000
+      internalID: 7325985113464198654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_116
+      rect:
+        serializedVersion: 2
+        x: 2617
+        y: 361
+        width: 66
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b9ca75e69b4fd080800000000000000
+      internalID: -9160520005581092430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_117
+      rect:
+        serializedVersion: 2
+        x: 2707
+        y: 361
+        width: 66
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbe5c1be889c0b110800000000000000
+      internalID: 1274740284443090623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_118
+      rect:
+        serializedVersion: 2
+        x: 3845
+        y: 373
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 269d2508c0b0649e0800000000000000
+      internalID: -1637609266182170270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_119
+      rect:
+        serializedVersion: 2
+        x: 1245
+        y: 334
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 443cb6ad8348a2eb0800000000000000
+      internalID: -4743833877763865788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_120
+      rect:
+        serializedVersion: 2
+        x: 1651
+        y: 336
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53bffd0bf90290aa0800000000000000
+      internalID: -6194383942232048843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_121
+      rect:
+        serializedVersion: 2
+        x: 4402
+        y: 217
+        width: 117
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28fa0bc4c2fe99f50800000000000000
+      internalID: 6888800078584131458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_122
+      rect:
+        serializedVersion: 2
+        x: 4545
+        y: 304
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 109d2b98ea9cfdc80800000000000000
+      internalID: -8295690237121472255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_123
+      rect:
+        serializedVersion: 2
+        x: 4769
+        y: 212
+        width: 157
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3696a428db8ece350800000000000000
+      internalID: 6047464300284111203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_124
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 111
+        width: 61
+        height: 198
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dab38e746ccff4e0800000000000000
+      internalID: -1945611782009406765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_125
+      rect:
+        serializedVersion: 2
+        x: 2071
+        y: 304
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3ad4ffd1a6885210800000000000000
+      internalID: 1321954520438463037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_126
+      rect:
+        serializedVersion: 2
+        x: 3595
+        y: 217
+        width: 90
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 757a145b0b74799f0800000000000000
+      internalID: -461821612501391529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_127
+      rect:
+        serializedVersion: 2
+        x: 3719
+        y: 217
+        width: 82
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8de4b2eeefc9f1b30800000000000000
+      internalID: 4260296391247220440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_128
+      rect:
+        serializedVersion: 2
+        x: 3919
+        y: 217
+        width: 82
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59ae76e87b6eedce0800000000000000
+      internalID: -1378410759886214507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_129
+      rect:
+        serializedVersion: 2
+        x: 4035
+        y: 217
+        width: 90
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64b458328e5678aa0800000000000000
+      internalID: -6158841917703107770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_130
+      rect:
+        serializedVersion: 2
+        x: 4249
+        y: 217
+        width: 63
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2069f022d36f7570800000000000000
+      internalID: 8466595578627317806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_131
+      rect:
+        serializedVersion: 2
+        x: 4609
+        y: 217
+        width: 63
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1638a6518f8f38940800000000000000
+      internalID: 5297351331112715105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_132
+      rect:
+        serializedVersion: 2
+        x: 2465
+        y: 250
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8779a239ebaf605b0800000000000000
+      internalID: -5402355006564558984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_133
+      rect:
+        serializedVersion: 2
+        x: 1545
+        y: 214
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f21accb27a4fde90800000000000000
+      internalID: -6998793439256374540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_134
+      rect:
+        serializedVersion: 2
+        x: 1679
+        y: 80
+        width: 217
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93df2abcd41eeec60800000000000000
+      internalID: 7849458924798541113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_135
+      rect:
+        serializedVersion: 2
+        x: 2165
+        y: 192
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b73ce5882980be0800000000000000
+      internalID: -1510796560579724439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_136
+      rect:
+        serializedVersion: 2
+        x: 4205
+        y: 212
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0254fdbe95324b3d0800000000000000
+      internalID: -3191887366782499552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_137
+      rect:
+        serializedVersion: 2
+        x: 1425
+        y: 172
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2de5b0adff6cf08d0800000000000000
+      internalID: -2877862834689319214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_138
+      rect:
+        serializedVersion: 2
+        x: 1926
+        y: 110
+        width: 155
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5738f1ad0e9e58cd0800000000000000
+      internalID: -2556380061521443979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_139
+      rect:
+        serializedVersion: 2
+        x: 2531
+        y: 156
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f5fd61bf171aefc0800000000000000
+      internalID: -3464931538419976712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4_decoracion_140
+      rect:
+        serializedVersion: 2
+        x: 1505
+        y: 106
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86ae97fab309282f0800000000000000
+      internalID: -972055983537132952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      4_decoracion_0: -8447525418858888045
+      4_decoracion_1: -1628092480139592724
+      4_decoracion_10: -3215608199671627772
+      4_decoracion_100: -227053229820487569
+      4_decoracion_101: -7089230961353237312
+      4_decoracion_102: 5172816351933363197
+      4_decoracion_103: -9132477324415848122
+      4_decoracion_104: -4436270514006005768
+      4_decoracion_105: 6628958871388816071
+      4_decoracion_106: 8708982955632057014
+      4_decoracion_107: -7359963983035743385
+      4_decoracion_108: -7579764791219806309
+      4_decoracion_109: -4059009510796108384
+      4_decoracion_11: -8024810657040427623
+      4_decoracion_110: -8121926866969508732
+      4_decoracion_111: 7274706767826741410
+      4_decoracion_112: -1834961951480401631
+      4_decoracion_113: 4654009964144404380
+      4_decoracion_114: -7172238570896126911
+      4_decoracion_115: 7325985113464198654
+      4_decoracion_116: -9160520005581092430
+      4_decoracion_117: 1274740284443090623
+      4_decoracion_118: -1637609266182170270
+      4_decoracion_119: -4743833877763865788
+      4_decoracion_12: 2993518210810754244
+      4_decoracion_120: -6194383942232048843
+      4_decoracion_121: 6888800078584131458
+      4_decoracion_122: -8295690237121472255
+      4_decoracion_123: 6047464300284111203
+      4_decoracion_124: -1945611782009406765
+      4_decoracion_125: 1321954520438463037
+      4_decoracion_126: -461821612501391529
+      4_decoracion_127: 4260296391247220440
+      4_decoracion_128: -1378410759886214507
+      4_decoracion_129: -6158841917703107770
+      4_decoracion_13: 3443954963183365426
+      4_decoracion_130: 8466595578627317806
+      4_decoracion_131: 5297351331112715105
+      4_decoracion_132: -5402355006564558984
+      4_decoracion_133: -6998793439256374540
+      4_decoracion_134: 7849458924798541113
+      4_decoracion_135: -1510796560579724439
+      4_decoracion_136: -3191887366782499552
+      4_decoracion_137: -2877862834689319214
+      4_decoracion_138: -2556380061521443979
+      4_decoracion_139: -3464931538419976712
+      4_decoracion_14: -883404928884139743
+      4_decoracion_140: -972055983537132952
+      4_decoracion_15: 5885147389307035566
+      4_decoracion_16: 2083521610871988731
+      4_decoracion_17: 2212878699176148846
+      4_decoracion_18: 926325490220387941
+      4_decoracion_19: -4251034421393440301
+      4_decoracion_2: -6447086041413400934
+      4_decoracion_20: -2329971767821273151
+      4_decoracion_21: 7984574301009513331
+      4_decoracion_22: 5286896931884694811
+      4_decoracion_23: 5069626379127492488
+      4_decoracion_24: -2511295287781716353
+      4_decoracion_25: 6901381557175376845
+      4_decoracion_26: -6293386112121900436
+      4_decoracion_27: -5965777223362489348
+      4_decoracion_28: 3215135987478067678
+      4_decoracion_29: 5115694367350967672
+      4_decoracion_3: -7305173382844990317
+      4_decoracion_30: 517538344871443082
+      4_decoracion_31: -1351054018158915044
+      4_decoracion_32: -37608548615849719
+      4_decoracion_33: -1248527368660475631
+      4_decoracion_34: -220105614527878621
+      4_decoracion_35: -2075800068026576993
+      4_decoracion_36: 991461539330844645
+      4_decoracion_37: 1882663402823897832
+      4_decoracion_38: 6640257837649531499
+      4_decoracion_39: 5829453163088571840
+      4_decoracion_4: 6336586189732075654
+      4_decoracion_40: 4201330430419011410
+      4_decoracion_41: -7616152085536172702
+      4_decoracion_42: 9209332758858125172
+      4_decoracion_43: 4173890141515249605
+      4_decoracion_44: -7056930829044669130
+      4_decoracion_45: -298109137006090286
+      4_decoracion_46: 5798008653161711296
+      4_decoracion_47: 8637569336473189984
+      4_decoracion_48: -4623064275699227193
+      4_decoracion_49: 6233675706093927095
+      4_decoracion_5: -5813975430264162945
+      4_decoracion_50: -4330998898696478703
+      4_decoracion_51: -2771914381942871527
+      4_decoracion_52: -229478518518060848
+      4_decoracion_53: 144899993575050060
+      4_decoracion_54: -5061842642746150474
+      4_decoracion_55: -2270697753064409092
+      4_decoracion_56: -8931191455574212822
+      4_decoracion_57: 4432911703372903446
+      4_decoracion_58: -3444046057142409003
+      4_decoracion_59: -5397070017742955348
+      4_decoracion_6: -2691321737923279269
+      4_decoracion_60: -4438256285629003575
+      4_decoracion_61: -7180840949944009915
+      4_decoracion_62: -3494388379669643631
+      4_decoracion_63: 6700157114357504585
+      4_decoracion_64: -1043681436088297070
+      4_decoracion_65: -8937294549613512413
+      4_decoracion_66: -1418387772608067431
+      4_decoracion_67: -8879470113194827818
+      4_decoracion_68: 1459495290212572074
+      4_decoracion_69: -1015679442670965379
+      4_decoracion_7: 6194782382835348017
+      4_decoracion_70: 2664250851095476937
+      4_decoracion_71: -2328847490992704909
+      4_decoracion_72: -9131472469801818473
+      4_decoracion_73: 1101574290826773708
+      4_decoracion_74: 761575708533856001
+      4_decoracion_75: 949142376764877989
+      4_decoracion_76: 5721855554091339433
+      4_decoracion_77: -3876649932697590748
+      4_decoracion_78: 5963717476245418428
+      4_decoracion_79: 3258838570387677763
+      4_decoracion_8: -4179307632975827052
+      4_decoracion_80: -3832889628804504884
+      4_decoracion_81: -3678758336720027996
+      4_decoracion_82: -6225076500558548786
+      4_decoracion_83: 7331859566866080622
+      4_decoracion_84: 7138640524152190761
+      4_decoracion_85: 8532373465877543249
+      4_decoracion_86: -3906652910726376885
+      4_decoracion_87: -634823011128051605
+      4_decoracion_88: 2580980588262263537
+      4_decoracion_89: 491363462489812254
+      4_decoracion_9: -772843984304584980
+      4_decoracion_90: -432363308845931845
+      4_decoracion_91: -375024024033648592
+      4_decoracion_92: 5102307084820332937
+      4_decoracion_93: -8186397873357949010
+      4_decoracion_94: 7461815769071990354
+      4_decoracion_95: -8533454757199687736
+      4_decoracion_96: -2753269174015787570
+      4_decoracion_97: -1107506461816838713
+      4_decoracion_98: 1741877146262729687
+      4_decoracion_99: -6341169999252940502
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

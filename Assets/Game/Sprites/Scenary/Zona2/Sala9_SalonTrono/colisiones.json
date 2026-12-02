@@ -1,0 +1,76 @@
+{
+ "sala": "Sala9_SalonTrono",
+ "ancho": 800,
+ "alto": 405,
+ "tipo": "exterior",
+ "solidos": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 32,
+   "h": 293
+  },
+  {
+   "x": 768,
+   "y": 0,
+   "w": 32,
+   "h": 373
+  },
+  {
+   "x": 0,
+   "y": 373,
+   "w": 800,
+   "h": 32
+  }
+ ],
+ "plataformas_una_direccion": [
+  {
+   "x": 160,
+   "y": 325,
+   "w": 80,
+   "h": 8
+  },
+  {
+   "x": 560,
+   "y": 325,
+   "w": 80,
+   "h": 8
+  },
+  {
+   "x": 288,
+   "y": 277,
+   "w": 224,
+   "h": 8
+  }
+ ],
+ "peligros": [],
+ "entrada": {
+  "lado": "izq",
+  "y_suelo": 373,
+  "hueco": [
+   293,
+   373
+  ]
+ },
+ "salida": {
+  "lado": "der",
+  "y_suelo": 373,
+  "hueco": [
+   293,
+   373
+  ]
+ },
+ "marcas": [
+  {
+   "tipo": "respawn",
+   "x": 48,
+   "y": 373
+  },
+  {
+   "tipo": "jefe",
+   "x": 400,
+   "y": 373,
+   "nombre": "El Rey Maldito"
+  }
+ ]
+}

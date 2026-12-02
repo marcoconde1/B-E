@@ -1,0 +1,101 @@
+{
+ "sala": "Sala8_TribunalInquisidor",
+ "ancho": 600,
+ "alto": 405,
+ "tipo": "interior",
+ "solidos": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 600,
+   "h": 30
+  },
+  {
+   "x": 0,
+   "y": 30,
+   "w": 32,
+   "h": 119
+  },
+  {
+   "x": 568,
+   "y": 30,
+   "w": 32,
+   "h": 263
+  },
+  {
+   "x": 0,
+   "y": 229,
+   "w": 128,
+   "h": 32
+  },
+  {
+   "x": 472,
+   "y": 229,
+   "w": 96,
+   "h": 32
+  },
+  {
+   "x": 0,
+   "y": 261,
+   "w": 32,
+   "h": 112
+  },
+  {
+   "x": 0,
+   "y": 373,
+   "w": 600,
+   "h": 32
+  }
+ ],
+ "plataformas_una_direccion": [
+  {
+   "x": 176,
+   "y": 325,
+   "w": 80,
+   "h": 8
+  },
+  {
+   "x": 344,
+   "y": 325,
+   "w": 80,
+   "h": 8
+  },
+  {
+   "x": 264,
+   "y": 277,
+   "w": 72,
+   "h": 8
+  }
+ ],
+ "peligros": [],
+ "entrada": {
+  "lado": "izq",
+  "y_suelo": 229,
+  "hueco": [
+   149,
+   229
+  ]
+ },
+ "salida": {
+  "lado": "der",
+  "y_suelo": 373,
+  "hueco": [
+   293,
+   373
+  ]
+ },
+ "marcas": [
+  {
+   "tipo": "respawn",
+   "x": 48,
+   "y": 229
+  },
+  {
+   "tipo": "jefe",
+   "x": 300,
+   "y": 373,
+   "nombre": "El Inquisidor Ciego",
+   "nota": "La puerta de salida se abre al vencerlo"
+  }
+ ]
+}
