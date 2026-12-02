@@ -16105,7 +16105,6 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
-<<<<<<< HEAD
 --- !u!1001 &1056916198
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16167,7 +16166,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 962140e658f927b4a8d1f2ebd5a592e7, type: 3}
-=======
 --- !u!1 &803735212
 GameObject:
   m_ObjectHideFlags: 0
@@ -17315,7 +17313,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
->>>>>>> main
 --- !u!1 &1083776827
 GameObject:
   m_ObjectHideFlags: 0
@@ -48237,9 +48234,7 @@ SceneRoots:
   - {fileID: 2135068045}
   - {fileID: 1944642846}
   - {fileID: 1915351539}
-<<<<<<< HEAD
   - {fileID: 1056916198}
-=======
   - {fileID: 1128971848}
   - {fileID: 1108381283}
   - {fileID: 2132096391}
@@ -48249,4 +48244,3 @@ SceneRoots:
   - {fileID: 1995735132}
   - {fileID: 369865589}
   - {fileID: 1955187911}
->>>>>>> main
