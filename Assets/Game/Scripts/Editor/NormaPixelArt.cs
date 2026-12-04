@@ -95,7 +95,8 @@ namespace Game.EditorTools
                 bool wasClosed = !scene.isLoaded;
                 if (wasClosed) scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Additive);
 
-                float sceneG = 1f;
+                // Cada objeto se ajusta en su sitio: ni las raíces de la escena ni la cámara se mueven.
+                var resized = new List<string>();
                 bool sceneChanged = false;
                 foreach (GameObject root in scene.GetRootGameObjects())
                 {
@@ -106,25 +107,15 @@ namespace Game.EditorTools
                         continue;
                     }
                     float g = NormalizeHierarchy(root.transform, true, clipsDone, out bool changed);
-                    if (!Mathf.Approximately(g, 1f)) sceneG = g;
+                    if (!Mathf.Approximately(g, 1f)) resized.Add($"{root.name} ×{g:0.###}");
                     sceneChanged |= changed;
                 }
-
-                // El menú principal estaba a 16 px/u sin escalar: encoge entero y su cámara con él (se ve igual).
-                if (!Mathf.Approximately(sceneG, 1f))
-                    foreach (GameObject root in scene.GetRootGameObjects())
-                        foreach (Camera cam in root.GetComponentsInChildren<Camera>(true))
-                        {
-                            cam.orthographicSize *= sceneG;
-                            Vector3 p = cam.transform.position;
-                            cam.transform.position = new Vector3(p.x * sceneG, p.y * sceneG, p.z);
-                        }
 
                 if (sceneChanged)
                 {
                     EditorSceneManager.MarkSceneDirty(scene);
                     EditorSceneManager.SaveScene(scene);
-                    log.Add($"{scene.name} (×{sceneG:0.###})");
+                    log.Add(resized.Count == 0 ? scene.name : $"{scene.name} ({string.Join(", ", resized)})");
                 }
                 if (wasClosed) EditorSceneManager.CloseScene(scene, true);
             }
@@ -211,12 +202,8 @@ namespace Game.EditorTools
                     if (sr.drawMode != SpriteDrawMode.Simple) sr.size = Vector2.Scale(sr.size, r * g);
                 if (!Mathf.Approximately(g, 1f)) ScaleBodyFields(t, g, inScene);
 
-                if (t == root)
-                {
-                    if (inScene && !Mathf.Approximately(g, 1f))
-                        t.localPosition = new Vector3(t.localPosition.x * g, t.localPosition.y * g, t.localPosition.z);
-                }
-                else
+                // La raíz se queda donde está; sus hijos se recolocan a la nueva escala.
+                if (t != root)
                 {
                     Vector3 p = t.localPosition;
                     t.localPosition = new Vector3(p.x * pr.x * g, p.y * pr.y * g, p.z);

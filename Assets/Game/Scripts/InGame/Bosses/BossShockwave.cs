@@ -3,7 +3,7 @@ using _Scripts.Player;
 
 /// <summary>
 /// Onda de choque (vfx_onda_choque_1..3). Dos usos:
-///   - Viaja por el suelo y empuja al jugador si no la salta (golpe pesado del Caballero).
+///   - Viaja por el suelo y daña y empuja al jugador si no la salta (golpe pesado del Caballero).
 ///   - Solo efecto en el sitio del impacto (mazo del Carcelero): velocidad 0 y sin golpe.
 /// Se crea por código con Lanzar(); no necesita prefab.
 /// </summary>
@@ -19,6 +19,7 @@ public class BossShockwave : MonoBehaviour
     private bool golpea;
     private bool yaGolpeo;
     private Vector2 empuje;
+    private int corazones;
     private LayerMask playerLayer;
     private const float TiempoFotograma = 0.08f;
 
@@ -27,7 +28,7 @@ public class BossShockwave : MonoBehaviour
     /// <param name="escala">Escala del sprite: 1 según la norma de PixelArt.</param>
     /// <param name="limiteX">X donde se deshace (la pared de la arena).</param>
     public static BossShockwave Lanzar(Vector2 posicion, int direccion, Sprite[] frames, float escala, float velocidad,
-        float limiteX, float duracionMax, bool golpea, Vector2 empuje, LayerMask playerLayer, int ordenDibujo)
+        float limiteX, float duracionMax, bool golpea, int corazones, Vector2 empuje, LayerMask playerLayer, int ordenDibujo)
     {
         if (frames == null || frames.Length == 0) return null;
 
@@ -46,6 +47,7 @@ public class BossShockwave : MonoBehaviour
         wave.vida = duracionMax;
         wave.golpea = golpea;
         wave.empuje = empuje;
+        wave.corazones = corazones;
         wave.playerLayer = playerLayer;
         return wave;
     }
@@ -75,9 +77,9 @@ public class BossShockwave : MonoBehaviour
             Collider2D hit = Physics2D.OverlapBox(centro, tamano, 0f, playerLayer);
             if (hit != null)
             {
-                yaGolpeo = true;
                 PlayerMovement p = hit.GetComponentInParent<PlayerMovement>();
-                if (p != null) p.Push(new Vector2(direccion * empuje.x, empuje.y));
+                // Si el jugador parpadea (invulnerable) la onda sigue y puede darle más adelante.
+                yaGolpeo = BossBase.GolpearJugador(p, corazones, transform.position, new Vector2(direccion * empuje.x, empuje.y));
             }
         }
 

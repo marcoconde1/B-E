@@ -292,26 +292,26 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: {x: 0, y: 0.177663, z: 0}
+        value: {x: 0, y: 0.6662363, z: 0}
         inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0.002957, z: 0}
+        outSlope: {x: 0, y: 0.01108875, z: 0}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.583333
-        value: {x: 0, y: 0.179388, z: 0}
-        inSlope: {x: 0, y: 0.002957, z: 0}
-        outSlope: {x: 0, y: -0.002957, z: 0}
+        value: {x: 0, y: 0.67270505, z: 0}
+        inSlope: {x: 0, y: 0.01108875, z: 0}
+        outSlope: {x: 0, y: -0.01108875, z: 0}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 1.166667
-        value: {x: 0, y: 0.177663, z: 0}
-        inSlope: {x: 0, y: -0.002957, z: 0}
+        value: {x: 0, y: 0.6662363, z: 0}
+        inSlope: {x: 0, y: -0.01108875, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
         weightedMode: 0
@@ -331,6 +331,16 @@ AnimationClip:
     m_Extent: {x: 0, y: 0, z: 0}
   m_ClipBindingConstant:
     genericBindings:
+    - serializedVersion: 2
+      path: 1670403056
+      attribute: 1
+      script: {fileID: 0}
+      typeID: 4
+      customType: 0
+      isPPtrCurve: 0
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 3087385741
       attribute: 4
@@ -392,16 +402,6 @@ AnimationClip:
       isSerializeReferenceCurve: 0
       metaData: 0
     - serializedVersion: 2
-      path: 2819390606
-      attribute: 4
-      script: {fileID: 0}
-      typeID: 4
-      customType: 4
-      isPPtrCurve: 0
-      isIntCurve: 0
-      isSerializeReferenceCurve: 0
-      metaData: 0
-    - serializedVersion: 2
       path: 523021401
       attribute: 4
       script: {fileID: 0}
@@ -412,11 +412,11 @@ AnimationClip:
       isSerializeReferenceCurve: 0
       metaData: 0
     - serializedVersion: 2
-      path: 1670403056
-      attribute: 1
+      path: 2819390606
+      attribute: 4
       script: {fileID: 0}
       typeID: 4
-      customType: 0
+      customType: 4
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
@@ -1424,26 +1424,26 @@ AnimationClip:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.177663
+        value: 0.6662363
         inSlope: 0
-        outSlope: 0.002957
+        outSlope: 0.01108875
         tangentMode: 69
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.583333
-        value: 0.179388
-        inSlope: 0.002957
-        outSlope: -0.002957
+        value: 0.67270505
+        inSlope: 0.01108875
+        outSlope: -0.01108875
         tangentMode: 69
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 1.166667
-        value: 0.177663
-        inSlope: -0.002957
+        value: 0.6662363
+        inSlope: -0.01108875
         outSlope: 0
         tangentMode: 69
         weightedMode: 0

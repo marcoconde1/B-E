@@ -10,10 +10,11 @@ using _Scripts.Player;
 /// Las animaciones vienen del rig del arte (importador "Blood and Essence > Jefes"): cada animación es un estado
 /// del Animator con su mismo nombre (reposo, caminar, dano, muerte...) y se reproducen con Play().
 ///
-/// Vida y daño siguen el documento de diseño. Todavía no hay sistema de daño en el juego, así que:
-///   - sus golpes solo empujan al jugador (el campo "dano" queda listo para cuando exista la vida del jugador);
-///   - RecibirDano() ya funciona (fase 2, muerte y Esencias), pero nada lo llama aún. Para probarlo, usa
-///     el menú contextual del componente (clic derecho en el título): "Prueba: recibir 50 de daño".
+/// Vida y daño siguen el documento de diseño:
+///   - Sus golpes quitan corazones con PlayerHealth (parpadeo de invulnerabilidad y muerte incluidos) y empujan
+///     al jugador. La vida del jugador va en corazones (5), así que cada ataque lleva su daño en corazones.
+///   - RecibirDano() ya funciona (fase 2, muerte y Esencias), pero el ataque del jugador aún no lo llama. Para
+///     probarlo, usa el menú contextual del componente (clic derecho en el título): "Prueba: recibir 50 de daño".
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
 public abstract class BossBase : MonoBehaviour
@@ -21,7 +22,7 @@ public abstract class BossBase : MonoBehaviour
     [Header("Datos (documento de diseño)")]
     [SerializeField] protected string nombre = "Jefe";
     [SerializeField] protected float vidaMaxima = 250f;
-    [Tooltip("Daño de sus golpes. Aún no hay vida del jugador: de momento solo empujan.")]
+    [Tooltip("Daño del documento de diseño (sobre 100 de vida). En el juego cada ataque quita corazones: ver sus campos.")]
     [SerializeField] protected float dano = 15f;
     [Tooltip("Esencias de los Caídos que da al morir.")]
     [SerializeField] protected int esencias = 3;
@@ -219,24 +220,39 @@ public abstract class BossBase : MonoBehaviour
     }
 
     /// <summary>
-    /// Golpe en un rectángulo delante del jefe (offsetX hacia donde mira). Si alcanza al jugador lo empuja.
-    /// Devuelve true si le dio.
+    /// Golpe en un rectángulo delante del jefe (offsetX hacia donde mira). Si alcanza al jugador le quita
+    /// "corazones" y lo empuja. Devuelve true si le dio.
     /// </summary>
-    protected bool Golpear(float offsetX, float offsetY, Vector2 tamano, Vector2 empuje)
+    protected bool Golpear(float offsetX, float offsetY, Vector2 tamano, int corazones, Vector2 empuje)
     {
         Vector2 centro = (Vector2)transform.position + new Vector2(offsetX * Mirando, offsetY);
         Collider2D hit = Physics2D.OverlapBox(centro, tamano, 0f, playerLayer);
         DebugCaja(centro, tamano);
-        if (hit == null) return false;
-        EmpujarJugador(Mathf.Sign(hit.transform.position.x - transform.position.x), empuje);
+        if (hit == null || player == null) return false;
+
+        float direccionX = Mathf.Sign(hit.transform.position.x - transform.position.x);
+        if (Mathf.Abs(direccionX) < 0.01f) direccionX = Mirando;
+        GolpearJugador(player, corazones, transform.position, new Vector2(direccionX * empuje.x, empuje.y));
         return true;
     }
 
-    protected void EmpujarJugador(float direccionX, Vector2 empuje)
+    /// <summary>
+    /// Daña y empuja al jugador. Primero PlayerHealth (corazones, parpadeo, muerte) y luego el empujón del jefe,
+    /// que sustituye al retroceso genérico. Si el jugador está parpadeando (invulnerable) no le pasa nada.
+    /// Devuelve true si el golpe contó.
+    /// </summary>
+    public static bool GolpearJugador(PlayerMovement player, int corazones, Vector2 origen, Vector2 empuje)
     {
-        if (player == null) return;
-        if (Mathf.Abs(direccionX) < 0.01f) direccionX = Mirando;
-        player.Push(new Vector2(direccionX * empuje.x, empuje.y));
+        if (player == null) return false;
+        var health = player.GetComponent<PlayerHealth>();
+        if (health != null)
+        {
+            if (health.IsInvulnerable) return false;
+            if (corazones > 0) health.TakeDamage(corazones, origen);
+            if (health.IsDead) return true;
+        }
+        player.Push(empuje);
+        return true;
     }
 
     protected static void DebugCaja(Vector2 c, Vector2 s)

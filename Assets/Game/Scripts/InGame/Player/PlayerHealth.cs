@@ -22,6 +22,10 @@ namespace _Scripts.Player
         private SpriteRenderer[] allSprites;
 
         public bool IsKnockedBack { get; private set; }
+        public bool IsInvulnerable => isInvulnerable;
+        public bool IsDead => currentHealth <= 0;
+        public int CurrentHealth => currentHealth;
+        public int MaxHealth => maxHealth;
 
         private void Awake()
         {

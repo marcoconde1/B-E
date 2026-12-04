@@ -24,11 +24,14 @@ public class CaballeroBoss : BossBase
     [SerializeField] private Vector2 offsetGolpe = new Vector2(2.3f, 0.8f);
     [SerializeField] private Vector2 tamanoGolpe = new Vector2(2.2f, 1.6f);
     [SerializeField] private Vector2 empujeGolpe = new Vector2(10f, 8f);
+    [Tooltip("Corazones que quita el golpe pesado (el jugador tiene 5).")]
+    [SerializeField] private int corazonesGolpe = 2;
 
     [Header("Onda de choque")]
     [SerializeField] private Sprite[] ondaChoque;
     [SerializeField] private float velocidadOnda = 7f;
     [SerializeField] private Vector2 empujeOnda = new Vector2(7f, 9f);
+    [SerializeField] private int corazonesOnda = 1;
 
     [Header("Embestida con escudo")]
     [Tooltip("Solo embiste si el jugador está al menos a esta distancia.")]
@@ -40,6 +43,7 @@ public class CaballeroBoss : BossBase
     [SerializeField] private float duracionMaxCarrera = 4f;
     [SerializeField] private Vector2 tamanoEmbestida = new Vector2(1.15f, 2.6f);
     [SerializeField] private Vector2 empujeEmbestida = new Vector2(13f, 7f);
+    [SerializeField] private int corazonesEmbestida = 1;
     [Tooltip("Segundos aturdido al chocar contra la pared (el diseño dice 2-3 s).")]
     [SerializeField] private float tiempoAturdido = 2.5f;
 
@@ -113,13 +117,13 @@ public class CaballeroBoss : BossBase
         Reproducir("golpe_pesado", ritmo);
 
         yield return new WaitForSeconds(impactoGolpe / ritmo);
-        Golpear(offsetGolpe.x, offsetGolpe.y, tamanoGolpe, empujeGolpe);
+        Golpear(offsetGolpe.x, offsetGolpe.y, tamanoGolpe, corazonesGolpe, empujeGolpe);
 
         // La onda nace donde la espada toca el suelo y recorre la sala hasta la pared.
         Vector2 suelo = (Vector2)transform.position + new Vector2(offsetGolpe.x * Mirando, 0f);
         float pared = arena != null ? (Mirando > 0 ? arena.Derecha + 1f : arena.Izquierda - 1f) : suelo.x + Mirando * 15f;
         BossShockwave.Lanzar(suelo, Mirando, ondaChoque, escalaArte, velocidadOnda * ritmo, pared, 4f, true,
-            empujeOnda, playerLayer, 20);
+            corazonesOnda, empujeOnda, playerLayer, 20);
 
         yield return new WaitForSeconds(Mathf.Max(0f, DuracionDe("golpe_pesado") - impactoGolpe) / ritmo);
         enAccion = false;
@@ -146,7 +150,7 @@ public class CaballeroBoss : BossBase
             rb.linearVelocity = new Vector2(Mirando * velocidad, rb.linearVelocity.y);
 
             if (!golpeo)
-                golpeo = Golpear(tamanoEmbestida.x * 0.5f, tamanoEmbestida.y * 0.5f, tamanoEmbestida, empujeEmbestida);
+                golpeo = Golpear(tamanoEmbestida.x * 0.5f, tamanoEmbestida.y * 0.5f, tamanoEmbestida, corazonesEmbestida, empujeEmbestida);
             yield return null;
         }
 

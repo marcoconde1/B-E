@@ -27,6 +27,8 @@ public class CarceleroBoss : BossBase
     [SerializeField] private Vector2 offsetGolpe = new Vector2(1.9f, 0.65f);
     [SerializeField] private Vector2 tamanoGolpe = new Vector2(1.9f, 1.3f);
     [SerializeField] private Vector2 empujeMazo = new Vector2(9f, 7f);
+    [Tooltip("Corazones que quita el mazo (el jugador tiene 5).")]
+    [SerializeField] private int corazonesMazo = 1;
     [SerializeField] private Sprite[] ondaChoque;
 
     [Header("Cadena")]
@@ -116,9 +118,9 @@ public class CarceleroBoss : BossBase
         Reproducir("golpe_mazo");
 
         yield return new WaitForSeconds(impactoMazo);
-        Golpear(offsetGolpe.x, offsetGolpe.y, tamanoGolpe, empujeMazo);
+        Golpear(offsetGolpe.x, offsetGolpe.y, tamanoGolpe, corazonesMazo, empujeMazo);
         Vector2 suelo = (Vector2)transform.position + new Vector2(offsetGolpe.x * Mirando, 0f);
-        BossShockwave.Lanzar(suelo, Mirando, ondaChoque, escalaArte, 0f, suelo.x, 0.35f, false, Vector2.zero, playerLayer, 20);
+        BossShockwave.Lanzar(suelo, Mirando, ondaChoque, escalaArte, 0f, suelo.x, 0.35f, false, 0, Vector2.zero, playerLayer, 20);
 
         yield return new WaitForSeconds(Mathf.Max(0f, DuracionDe("golpe_mazo") - impactoMazo));
         enAccion = false;
