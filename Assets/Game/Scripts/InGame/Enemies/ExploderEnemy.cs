@@ -19,6 +19,7 @@ public class ExploderEnemy : MonoBehaviour
     [SerializeField] private float explosionRadius = 1.8f;
     [SerializeField] private float explosionForce = 12f;
     [SerializeField] private GameObject explosionEffectPrefab;
+    [SerializeField] private int explosionDamage = 2;
 
     [Header("Optional Animator")]
     [SerializeField] private Animator animator;
@@ -152,6 +153,12 @@ public class ExploderEnemy : MonoBehaviour
                 Vector2 knockbackDir = (hitPlayer.transform.position - transform.position).normalized;
                 knockbackDir.y = 0.5f;
                 playerRb.linearVelocity = knockbackDir.normalized * explosionForce;
+            }
+
+            PlayerHealth playerHealth = hitPlayer.GetComponent<PlayerHealth>();
+            if (playerHealth != null)
+            {
+                playerHealth.TakeDamage(explosionDamage, transform.position);
             }
         }
 
