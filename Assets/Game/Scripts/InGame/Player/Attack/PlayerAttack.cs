@@ -24,6 +24,10 @@ namespace _Scripts.Player
         [SerializeField] private float heavyCooldown = 0.7f;
         [SerializeField] private float heavyKnockback = 10f;
 
+        [Header("Ventana de golpe (segundos desde que empieza el ataque)")]
+        [SerializeField] private Vector2 lightHitWindow = new Vector2(0.08f, 0.25f);
+        [SerializeField] private Vector2 heavyHitWindow = new Vector2(0.15f, 0.32f);
+
         private SpriteRenderer[] allSprites;
         private Color[] originalColors;
         private float cooldownTimer;
@@ -31,9 +35,14 @@ namespace _Scripts.Player
         private bool isCharging;
         private bool isChargeAnimPlaying;
         private bool isFullyCharged;
+        private float attackTimer = -1f;
+        private Vector2 currentHitWindow;
+        private bool hitboxOpen;
 
         private void Start()
         {
+            if (swordHitbox == null) swordHitbox = GetComponentInChildren<SwordHitbox>(true);
+
             allSprites = GetComponentsInChildren<SpriteRenderer>(true);
             originalColors = new Color[allSprites.Length];
 
@@ -54,6 +63,8 @@ namespace _Scripts.Player
             {
                 cooldownTimer -= Time.deltaTime;
             }
+
+            UpdateHitWindow();
 
             if (!hasSword) return;
 
@@ -92,12 +103,31 @@ namespace _Scripts.Player
 
                 if (executeHeavy)
                 {
-                    PerformAttack(heavyDamage, heavyCooldown, heavyKnockback, "attackHeavy");
+                    PerformAttack(heavyDamage, heavyCooldown, heavyKnockback, "attackHeavy", heavyHitWindow);
                 }
                 else
                 {
-                    PerformAttack(lightDamage, lightCooldown, lightKnockback, "attackLight");
+                    PerformAttack(lightDamage, lightCooldown, lightKnockback, "attackLight", lightHitWindow);
                 }
+            }
+        }
+
+        // Abre y cierra el golpe de la espada según el tiempo del ataque en curso.
+        private void UpdateHitWindow()
+        {
+            if (attackTimer < 0f) return;
+            attackTimer += Time.deltaTime;
+
+            if (!hitboxOpen && attackTimer >= currentHitWindow.x && attackTimer < currentHitWindow.y)
+            {
+                hitboxOpen = true;
+                if (swordHitbox != null) swordHitbox.EnableHitbox();
+            }
+            if (attackTimer >= currentHitWindow.y)
+            {
+                hitboxOpen = false;
+                attackTimer = -1f;
+                if (swordHitbox != null) swordHitbox.DisableHitbox();
             }
         }
 
@@ -133,9 +163,13 @@ namespace _Scripts.Player
             }
         }
 
-        private void PerformAttack(int damage, float cooldown, float knockback, string animTrigger)
+        private void PerformAttack(int damage, float cooldown, float knockback, string animTrigger, Vector2 hitWindow)
         {
             cooldownTimer = cooldown;
+            currentHitWindow = hitWindow;
+            attackTimer = 0f;
+            if (hitboxOpen && swordHitbox != null) swordHitbox.DisableHitbox();
+            hitboxOpen = false;
 
             if (swordHitbox != null)
             {

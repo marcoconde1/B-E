@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>
 /// Ataque cuerpo a cuerpo común a los enemigos (zarpazo del Mirón, mordisco del Oyente, golpe del Centinela).
 /// El script de comportamiento pregunta CanAttack, se voltea hacia el jugador y llama StartAttack.
-/// Dispara el trigger "ataque" del Animator; tras windup segundos revisa el área de golpe y empuja al jugador.
+/// Dispara el trigger "ataque" del Animator; tras windup segundos revisa el área de golpe, quita corazones (PlayerHealth) y empuja al jugador.
 /// </summary>
 [DisallowMultipleComponent]
 public class EnemyMeleeAttack : MonoBehaviour
@@ -23,6 +23,8 @@ public class EnemyMeleeAttack : MonoBehaviour
     [SerializeField] private Transform hitPoint;
     [SerializeField] private float hitRadius = 0.6f;
     [SerializeField] private float hitForce = 8f;
+    [Tooltip("Corazones que quita el golpe.")]
+    [SerializeField] private int damage = 1;
 
     [SerializeField] private Animator animator;
 
@@ -52,6 +54,14 @@ public class EnemyMeleeAttack : MonoBehaviour
         hitDone = false;
         timer = 0f;
         if (animator != null) animator.SetTrigger("ataque");
+    }
+
+    /// <summary>Interrumpe el ataque (p. ej. al recibir un golpe).</summary>
+    public void Cancel()
+    {
+        if (!IsAttacking) return;
+        IsAttacking = false;
+        cooldownTimer = cooldown;
     }
 
     private void Update()
@@ -85,6 +95,15 @@ public class EnemyMeleeAttack : MonoBehaviour
     {
         Collider2D hit = Physics2D.OverlapCircle(HitCenter(), hitRadius, playerLayer);
         if (hit == null) return;
+
+        // Mismo camino que los jefes: corazones con PlayerHealth (respeta su invulnerabilidad) y luego el empuje.
+        var player = hit.GetComponentInParent<_Scripts.Player.PlayerMovement>();
+        if (player != null)
+        {
+            Vector2 dir = new Vector2(Mathf.Sign(hit.transform.position.x - transform.position.x), 0.6f).normalized;
+            BossBase.GolpearJugador(player, damage, transform.position, dir * hitForce);
+            return;
+        }
 
         Rigidbody2D playerRb = hit.attachedRigidbody;
         if (playerRb != null)

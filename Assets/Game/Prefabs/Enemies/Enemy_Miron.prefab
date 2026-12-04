@@ -790,6 +790,9 @@ GameObject:
   - component: {fileID: 3976298590897483502}
   - component: {fileID: 3711133816216852273}
   - component: {fileID: 1944561104885371817}
+  - component: {fileID: 2492162856831604889}
+  - component: {fileID: 9190091228006391557}
+  - component: {fileID: 6331698336738420325}
   m_Layer: 6
   m_Name: Enemy_Miron
   m_TagString: Untagged
@@ -974,4 +977,54 @@ MonoBehaviour:
   hitPoint: {fileID: 1249868384517608663}
   hitRadius: 0.4337768
   hitForce: 8
+  damage: 1
   animator: {fileID: 8422857154850486109}
+--- !u!114 &2492162856831604889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8422857154850486107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 112cc24a802c2ac479a03f2a07083580, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  maxHealth: 3
+  hurtStunTime: 0.3
+  deathDuration: 0.45
+--- !u!114 &9190091228006391557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8422857154850486107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 364c4cf9197cbf14490024d4ba272e7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDamage
+  contactDamage: 1
+--- !u!114 &6331698336738420325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8422857154850486107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c680a7810d94e474a93b0de50daeb50c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyJump
+  jumpForce: 10
+  jumpCooldown: 0.5
+  groundCheck: {fileID: 2350777306284424957}
+  groundCheckRadius: 0.15
+  wallCheck: {fileID: 3557560005277491721}
+  wallCheckDistance: 0.4
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 256

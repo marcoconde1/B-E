@@ -1,20 +1,57 @@
 using UnityEngine;
 
+/// <summary>
+/// Vida de un enemigo (la espada del jugador llama TakeDamage).
+/// Al recibir daño: animación "dano", empuje y la IA queda en pausa durante hurtStunTime para que el empuje se note.
+/// Al morir: se para la IA y el daño por contacto, se reproduce "dano", se desvanece y se destruye.
+/// </summary>
 public class EnemyHealth : MonoBehaviour
 {
     [SerializeField] private int maxHealth = 3;
+
+    [Tooltip("Segundos que la IA queda en pausa tras recibir un golpe (deja actuar el empuje).")]
+    [SerializeField] private float hurtStunTime = 0.3f;
+    [Tooltip("Segundos de la animación de muerte (desvanecido) antes de destruir al enemigo.")]
+    [SerializeField] private float deathDuration = 0.45f;
+
     private int currentHealth;
     private Rigidbody2D rb;
+    private Animator animator;
+    private MonoBehaviour[] behaviours;
+    private float stunTimer;
+    private float deathTimer;
+    private SpriteRenderer[] renderers;
+
+    public bool IsDead { get; private set; }
+    public bool IsStunned => stunTimer > 0f;
+    public int CurrentHealth => currentHealth;
+    public int MaxHealth => maxHealth;
 
     private void Awake()
     {
         currentHealth = maxHealth;
         rb = GetComponent<Rigidbody2D>();
+        animator = GetComponentInChildren<Animator>();
+    }
+
+    private void Start()
+    {
+        // IA del enemigo (PatrolEnemy, HearingEnemy, EnemyMeleeAttack, EnemyJump...): todo lo del mismo objeto menos esto.
+        var all = GetComponents<MonoBehaviour>();
+        var list = new System.Collections.Generic.List<MonoBehaviour>();
+        foreach (var b in all)
+            if (b != this && !(b is EnemyDamage)) list.Add(b);
+        behaviours = list.ToArray();
     }
 
     public void TakeDamage(int damage, Vector2 knockbackDirection, float knockbackForce)
     {
+        if (IsDead) return;
+
         currentHealth -= damage;
+
+        var attack = GetComponent<EnemyMeleeAttack>();
+        if (attack != null) attack.Cancel();
 
         if (rb != null)
         {
@@ -22,14 +59,76 @@ public class EnemyHealth : MonoBehaviour
             rb.AddForce(knockbackDirection.normalized * knockbackForce, ForceMode2D.Impulse);
         }
 
+        if (animator != null) animator.SetTrigger("dano");
+
         if (currentHealth <= 0)
         {
             Die();
+            return;
+        }
+
+        stunTimer = hurtStunTime;
+        SetBehaviours(false);
+    }
+
+    private void Update()
+    {
+        if (IsDead)
+        {
+            deathTimer -= Time.deltaTime;
+            float a = Mathf.Clamp01(deathTimer / deathDuration);
+            if (renderers != null)
+                foreach (var r in renderers)
+                    if (r != null) { var c = r.color; c.a = a; r.color = c; }
+            if (deathTimer <= 0f) Destroy(gameObject);
+            return;
+        }
+
+        if (stunTimer > 0f)
+        {
+            stunTimer -= Time.deltaTime;
+            if (stunTimer <= 0f) SetBehaviours(true);
+        }
+    }
+
+    private readonly System.Collections.Generic.List<MonoBehaviour> paused = new System.Collections.Generic.List<MonoBehaviour>();
+
+    // Solo se vuelven a activar los que esta clase apagó.
+    private void SetBehaviours(bool enabledValue)
+    {
+        if (behaviours == null) return;
+        if (!enabledValue)
+        {
+            foreach (var b in behaviours)
+                if (b != null && b.enabled) { b.enabled = false; paused.Add(b); }
+        }
+        else
+        {
+            foreach (var b in paused)
+                if (b != null) b.enabled = true;
+            paused.Clear();
         }
     }
 
     private void Die()
     {
-        Destroy(gameObject);
+        IsDead = true;
+        SetBehaviours(false);
+
+        var contact = GetComponent<EnemyDamage>();
+        if (contact != null) contact.enabled = false;
+
+        // Que no siga empujando ni dañando al jugador mientras se desvanece.
+        foreach (var col in GetComponentsInChildren<Collider2D>())
+            if (col.attachedRigidbody == rb) col.enabled = false;
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.bodyType = RigidbodyType2D.Kinematic;
+        }
+
+        renderers = GetComponentsInChildren<SpriteRenderer>();
+        deathTimer = deathDuration;
+        if (deathDuration <= 0f) Destroy(gameObject);
     }
 }

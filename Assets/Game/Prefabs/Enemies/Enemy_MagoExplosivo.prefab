@@ -975,6 +975,8 @@ GameObject:
   - component: {fileID: 1500300360367899544}
   - component: {fileID: 3672888951792385285}
   - component: {fileID: 4602977875196220285}
+  - component: {fileID: 687164891896273546}
+  - component: {fileID: 3774298442837843662}
   m_Layer: 6
   m_Name: Enemy_MagoExplosivo
   m_TagString: Untagged
@@ -1138,3 +1140,39 @@ MonoBehaviour:
   explosionDamage: 2
   animator: {fileID: 8422857154850486109}
   animNaturalSpeed: 0.36148065
+--- !u!114 &687164891896273546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8422857154850486107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 112cc24a802c2ac479a03f2a07083580, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  maxHealth: 1
+  hurtStunTime: 0.3
+  deathDuration: 0.45
+--- !u!114 &3774298442837843662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8422857154850486107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c680a7810d94e474a93b0de50daeb50c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyJump
+  jumpForce: 10
+  jumpCooldown: 0.5
+  groundCheck: {fileID: 470128530685777864}
+  groundCheckRadius: 0.15
+  wallCheck: {fileID: 6496247426593477309}
+  wallCheckDistance: 0.4
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 256

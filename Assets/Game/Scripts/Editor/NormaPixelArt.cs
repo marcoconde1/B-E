@@ -211,6 +211,15 @@ namespace Game.EditorTools
             }
             foreach (Transform t in nodes) SetSignScale(t);
 
+            // Los CompositeCollider2D guardan su forma ya calculada: sin esto se quedan con el tamaño viejo
+            // y el suelo deja de coincidir con sus BoxCollider (el personaje cae al vacío).
+            foreach (Transform t in nodes)
+                foreach (CompositeCollider2D cc in t.GetComponents<CompositeCollider2D>())
+                {
+                    cc.GenerateGeometry();
+                    EditorUtility.SetDirty(cc);
+                }
+
             // Las instancias de prefab anidadas: solo su posición y su escala.
             foreach (Transform t in nodes)
                 foreach (Transform child in t)

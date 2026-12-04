@@ -17,6 +17,9 @@ public class EnemyDamage : MonoBehaviour
 
     private void TryDamagePlayer(GameObject target)
     {
+        // Las colisiones llegan aunque el componente esté desactivado (p. ej. enemigo muriendo).
+        if (!enabled) return;
+
         PlayerHealth playerHealth = target.GetComponent<PlayerHealth>();
         if (playerHealth != null)
         {
