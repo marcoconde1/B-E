@@ -1,3 +1,4 @@
+using Game.Progress;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -6,7 +7,8 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     /// <summary>
-    /// Menú de pausa. Esc, P o Start (mando) pausa y reanuda.
+    /// Menú de pausa (maqueta_pausa): Continuar, Opciones, Abandonar run y Salir.
+    /// Esc, P o Start (mando) pausa y reanuda. No se abre mientras hay una tienda u Opciones abiertas.
     /// Va en la raíz del prefab "MenuPausa", que trae dentro su propio MenuOpciones.
     /// Basta con arrastrar el prefab a cualquier escena de juego.
     /// Otros scripts pueden consultar PauseMenu.IsPaused (por ejemplo para no leer controles en pausa).
@@ -16,7 +18,10 @@ namespace Game.UI
         [SerializeField] private GameObject _panel;
         [SerializeField] private Button _resumeButton;
         [SerializeField] private Button _optionsButton;
+        [Tooltip("\"Abandonar run\": pierde la run actual y vuelve al menú principal.")]
         [SerializeField] private Button _mainMenuButton;
+        [Tooltip("\"Salir\": cierra el juego.")]
+        [SerializeField] private Button _quitButton;
         [SerializeField] private OptionsMenu _optionsMenu;
 
         [Tooltip("Nombre EXACTO de la escena del menú principal.")]
@@ -31,6 +36,7 @@ namespace Game.UI
             _resumeButton.onClick.AddListener(Resume);
             _optionsButton.onClick.AddListener(OpenOptions);
             _mainMenuButton.onClick.AddListener(GoToMainMenu);
+            if (_quitButton != null) _quitButton.onClick.AddListener(Quit);
 
             if (_optionsMenu != null)
                 _optionsMenu.Closed += OnOptionsClosed;
@@ -56,6 +62,9 @@ namespace Game.UI
             // Mientras están abiertas las opciones (o se acaban de cerrar con Esc) no hacemos nada.
             if (_optionsMenu != null && (_optionsMenu.IsOpen || _optionsMenu.ClosedOnFrame == Time.frameCount))
                 return;
+
+            // Ni con una tienda abierta (o recién cerrada con Esc).
+            if (UiModal.BlocksInput) return;
 
             bool pausePressed = Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.P) ||
                                 Input.GetKeyDown(KeyCode.JoystickButton7);
@@ -111,7 +120,18 @@ namespace Game.UI
         {
             Time.timeScale = 1f;
             IsPaused = false;
+            RunState.ResetRun();
             SceneManager.LoadScene(_mainMenuScene);
+        }
+
+        private void Quit()
+        {
+            Time.timeScale = 1f;
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
         }
 
         /// <summary>Si la escena no tiene EventSystem (por ejemplo Zona 1), crea uno para que funcionen los botones.</summary>

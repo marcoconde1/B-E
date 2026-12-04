@@ -94,10 +94,60 @@ namespace Game.Progress
             return PurchaseResult.Ok;
         }
 
+        // ---- Habilidades equipadas (huecos I y II) ----
+
+        private const string EquipPrefix = "Equip_";
+        public const string DefaultSkill = "disparo_corrupcion";
+
+        /// <summary>Id de la habilidad equipada en el hueco 0 (I) o 1 (II); "" si está vacío.</summary>
+        public static string GetEquipped(int slot) =>
+            PlayerPrefs.GetString(EquipPrefix + slot, slot == 0 ? DefaultSkill : "");
+
+        /// <summary>Hueco (0 o 1) donde está equipada la habilidad, o -1.</summary>
+        public static int EquippedSlot(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return -1;
+            if (GetEquipped(0) == id) return 0;
+            if (GetEquipped(1) == id) return 1;
+            return -1;
+        }
+
+        /// <summary>
+        /// Rota la habilidad por los huecos: sin equipar → I (o II si I está ocupado y II libre) → II → sin equipar.
+        /// </summary>
+        public static void CycleEquip(string id)
+        {
+            int slot = EquippedSlot(id);
+            if (slot == 0)
+            {
+                string other = GetEquipped(1);
+                SetEquipped(1, id);
+                SetEquipped(0, other);
+            }
+            else if (slot == 1)
+            {
+                SetEquipped(1, "");
+            }
+            else if (GetEquipped(0) != "" && GetEquipped(1) == "")
+            {
+                SetEquipped(1, id);
+            }
+            else
+            {
+                SetEquipped(0, id);
+            }
+            PlayerPrefs.Save();
+            Changed?.Invoke();
+        }
+
+        private static void SetEquipped(int slot, string id) => PlayerPrefs.SetString(EquipPrefix + slot, id);
+
         /// <summary>Borra las Esencias y todo lo comprado (para pruebas o "Nueva partida").</summary>
         public static void ResetAll(ShopCatalog catalog)
         {
             PlayerPrefs.DeleteKey(KeyEssences);
+            PlayerPrefs.DeleteKey(EquipPrefix + 0);
+            PlayerPrefs.DeleteKey(EquipPrefix + 1);
             if (catalog != null)
             {
                 foreach (ShopItem item in catalog.items)

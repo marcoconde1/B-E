@@ -11,8 +11,8 @@ namespace Game.MainMenu
     /// </summary>
     public class MainMenuController : MonoBehaviour
     {
-        [Tooltip("Nombre EXACTO de la escena de juego (debe estar en Build Profiles > Scene List).")]
-        [SerializeField] private string _gameSceneName = "Zona 1";
+        [Tooltip("Nombre EXACTO de la escena a la que lleva Jugar (el Hub) (debe estar en Build Profiles > Scene List).")]
+        [SerializeField] private string _gameSceneName = "Hub";
 
         [Tooltip("Botón que aparece seleccionado al abrir el menú (Jugar).")]
         [SerializeField] private GameObject _firstSelected;
@@ -24,13 +24,6 @@ namespace Game.MainMenu
         [Tooltip("El botón Opciones: vuelve a quedar seleccionado al cerrar las opciones.")]
         [SerializeField] private GameObject _optionsButton;
 
-        [Header("Tienda")]
-        [Tooltip("El prefab MenuTienda que pusiste en la escena.")]
-        [SerializeField] private ShopMenu _shopMenu;
-
-        [Tooltip("El botón Tienda: vuelve a quedar seleccionado al cerrar la tienda.")]
-        [SerializeField] private GameObject _shopButton;
-
         [Header("Créditos")]
         [Tooltip("El objeto PanelCreditos (con el script CreditsPanel).")]
         [SerializeField] private CreditsPanel _creditsPanel;
@@ -39,6 +32,12 @@ namespace Game.MainMenu
         [SerializeField] private GameObject _creditsButton;
 
         private GameObject _lastSelected;
+
+        private void Awake()
+        {
+            // Si al regenerar los prefabs se pierde la referencia, buscamos las opciones en la escena.
+            if (_optionsMenu == null) _optionsMenu = FindAnyObjectByType<OptionsMenu>(FindObjectsInactive.Include);
+        }
 
         private void Start()
         {
@@ -65,7 +64,6 @@ namespace Game.MainMenu
             // Mientras se ven los créditos o las opciones no tocamos la selección de los botones.
             if (_creditsPanel != null && _creditsPanel.gameObject.activeSelf) return;
             if (_optionsMenu != null && _optionsMenu.IsOpen) return;
-            if (_shopMenu != null && _shopMenu.IsOpen) return;
 
             // Si el jugador hace clic en el fondo se pierde la selección:
             // la recuperamos para que siempre haya un botón marcado con el cristal.
@@ -86,14 +84,6 @@ namespace Game.MainMenu
         public void Play()
         {
             SceneManager.LoadScene(_gameSceneName);
-        }
-
-        public void Shop()
-        {
-            if (_shopMenu != null)
-                _shopMenu.Open(_shopButton);
-            else
-                Debug.LogWarning("Falta asignar el MenuTienda en el MenuController.");
         }
 
         public void Options()

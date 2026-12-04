@@ -1,0 +1,102 @@
+using UnityEngine;
+
+/// <summary>
+/// Ataque cuerpo a cuerpo común a los enemigos (zarpazo del Mirón, mordisco del Oyente, golpe del Centinela).
+/// El script de comportamiento pregunta CanAttack, se voltea hacia el jugador y llama StartAttack.
+/// Dispara el trigger "ataque" del Animator; tras windup segundos revisa el área de golpe y empuja al jugador.
+/// </summary>
+[DisallowMultipleComponent]
+public class EnemyMeleeAttack : MonoBehaviour
+{
+    [SerializeField] private LayerMask playerLayer;
+
+    [Tooltip("Distancia horizontal al jugador para empezar el ataque.")]
+    [SerializeField] private float attackRange = 1f;
+    [SerializeField] private float maxHeightDifference = 1.5f;
+
+    [Tooltip("Segundos desde que empieza la animación hasta el impacto.")]
+    [SerializeField] private float windup = 0.3f;
+    [Tooltip("Duración total de la animación de ataque.")]
+    [SerializeField] private float duration = 0.6f;
+    [SerializeField] private float cooldown = 1f;
+
+    [SerializeField] private Transform hitPoint;
+    [SerializeField] private float hitRadius = 0.6f;
+    [SerializeField] private float hitForce = 8f;
+
+    [SerializeField] private Animator animator;
+
+    public bool IsAttacking { get; private set; }
+    public float AttackRange => attackRange;
+
+    private float timer;
+    private float cooldownTimer;
+    private bool hitDone;
+
+    private void Awake()
+    {
+        if (animator == null) animator = GetComponentInChildren<Animator>();
+    }
+
+    public bool CanAttack(Transform target)
+    {
+        if (IsAttacking || cooldownTimer > 0f || target == null) return false;
+        Vector2 d = target.position - transform.position;
+        return Mathf.Abs(d.x) <= attackRange && Mathf.Abs(d.y) <= maxHeightDifference;
+    }
+
+    public void StartAttack()
+    {
+        if (IsAttacking) return;
+        IsAttacking = true;
+        hitDone = false;
+        timer = 0f;
+        if (animator != null) animator.SetTrigger("ataque");
+    }
+
+    private void Update()
+    {
+        if (cooldownTimer > 0f) cooldownTimer -= Time.deltaTime;
+        if (!IsAttacking) return;
+
+        timer += Time.deltaTime;
+
+        if (!hitDone && timer >= windup)
+        {
+            hitDone = true;
+            DoHit();
+        }
+
+        if (timer >= duration)
+        {
+            IsAttacking = false;
+            cooldownTimer = cooldown;
+        }
+    }
+
+    private Vector2 HitCenter()
+    {
+        if (hitPoint != null) return hitPoint.position;
+        // Altura del golpe ligada al cuerpo (norma pixel art: 0,6 × 0,723).
+        return (Vector2)transform.position + new Vector2(Mathf.Sign(transform.localScale.x) * attackRange * 0.7f, 0.43f);
+    }
+
+    private void DoHit()
+    {
+        Collider2D hit = Physics2D.OverlapCircle(HitCenter(), hitRadius, playerLayer);
+        if (hit == null) return;
+
+        Rigidbody2D playerRb = hit.attachedRigidbody;
+        if (playerRb != null)
+        {
+            Vector2 dir = new Vector2(Mathf.Sign(hit.transform.position.x - transform.position.x), 0.6f).normalized;
+            playerRb.linearVelocity = dir * hitForce;
+        }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(HitCenter(), hitRadius);
+    }
+}

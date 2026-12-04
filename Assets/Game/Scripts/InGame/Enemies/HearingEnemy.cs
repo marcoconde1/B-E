@@ -1,6 +1,11 @@
 using UnityEngine;
 using _Scripts.Player;
 
+/// <summary>
+/// El Oyente: duerme en su sitio; si oye al jugador despierta, patrulla y lo persigue. De cerca muerde
+/// (EnemyMeleeAttack, opcional).
+/// Animator: isCrouched, isWalking, isChasing (bool), ataque / dano (trigger).
+/// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
 public class HearingEnemy : MonoBehaviour
 {
@@ -22,8 +27,12 @@ public class HearingEnemy : MonoBehaviour
 
     [Header("Animator")]
     [SerializeField] private Animator animator;
+    [Tooltip("Velocidad (u/s) a la que la animación de caminar se ve sin patinar con velocidad de reproducción 1. " +
+             "El Animator recibe animSpeed = |velocidad| / este valor.")]
+    [SerializeField] private float animNaturalSpeed = 3.7f;
 
     private Rigidbody2D rb;
+    private EnemyMeleeAttack attack;
     private EnemyState currentState = EnemyState.Crouched;
     private Vector2 homePosition;
     private Vector3 initialScale;
@@ -34,6 +43,9 @@ public class HearingEnemy : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        attack = GetComponent<EnemyMeleeAttack>();
+        if (animator == null) animator = GetComponentInChildren<Animator>();
+        if (player == null) player = FindAnyObjectByType<PlayerMovement>();
         initialScale = transform.localScale;
     }
 
@@ -44,13 +56,28 @@ public class HearingEnemy : MonoBehaviour
 
     private void Update()
     {
-        ListenToPlayer();
-        UpdateTimers();
+        if (attack == null || !attack.IsAttacking)
+        {
+            ListenToPlayer();
+            UpdateTimers();
+
+            if (currentState == EnemyState.Chase && attack != null && player != null && attack.CanAttack(player.transform))
+            {
+                FlipSprite(player.transform.position.x - transform.position.x);
+                attack.StartAttack();
+            }
+        }
         UpdateAnimations();
     }
 
     private void FixedUpdate()
     {
+        if (attack != null && attack.IsAttacking)
+        {
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            return;
+        }
+
         switch (currentState)
         {
             case EnemyState.Crouched:
@@ -160,6 +187,14 @@ public class HearingEnemy : MonoBehaviour
         bool isAtHome = Mathf.Abs(homePosition.x - transform.position.x) <= 0.2f;
         animator.SetBool("isCrouched", currentState == EnemyState.Crouched && isAtHome);
         animator.SetBool("isWalking", Mathf.Abs(rb.linearVelocity.x) > 0.1f);
+        animator.SetBool("isChasing", currentState == EnemyState.Chase);
+        animator.SetFloat("animSpeed", Mathf.Max(0.3f, Mathf.Abs(rb.linearVelocity.x) / animNaturalSpeed));
+    }
+
+    /// <summary>Para usar cuando exista sistema de daño.</summary>
+    public void PlayHurt()
+    {
+        if (animator != null) animator.SetTrigger("dano");
     }
 
     private void OnDrawGizmosSelected()

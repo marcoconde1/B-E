@@ -1,5 +1,4 @@
 using System;
-using Game.Progress;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -8,89 +7,126 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     /// <summary>
-    /// Una fila de la lista de la tienda: nombre a la izquierda y estado o costo a la derecha.
-    /// La crea el ShopMenu a partir de la plantilla "PlantillaFila".
+    /// Un elemento seleccionable de las tiendas: sirve tanto para las filas de lista (Mercader, Forja)
+    /// como para las celdas de 20 × 20 de los Altares. Todas las partes son opcionales.
+    /// Al seleccionarse cambia el fondo (tienda_fila_seleccionada) y muestra las esquinas del cursor.
     /// </summary>
     [RequireComponent(typeof(Button))]
     public class ShopRow : MonoBehaviour, ISelectHandler, IDeselectHandler, IPointerEnterHandler
     {
-        [SerializeField] private TMP_Text _name;
-        [SerializeField] private TMP_Text _state;
-        [SerializeField] private Image _essenceIcon;
+        [Header("Fondo")]
+        [SerializeField] private Image _background;
+        [SerializeField] private Sprite _normalSprite;
+        [SerializeField] private Sprite _selectedSprite;
+        [SerializeField] private Sprite _lockedSprite;
 
-        private static readonly Color Bone = new Color32(0xec, 0xe0, 0xcc, 0xff);
-        private static readonly Color BoneDark = new Color32(0x8a, 0x7f, 0x78, 0xff);
-        private static readonly Color Blood = new Color32(0xe2, 0x41, 0x4f, 0xff);
-        private static readonly Color BloodDark = new Color32(0xa3, 0x18, 0x2d, 0xff);
+        [Tooltip("Esquinas de hud_cursor_seleccion: solo se ven con la fila seleccionada.")]
+        [SerializeField] private GameObject _selectionMarker;
 
-        public ShopItem Item { get; private set; }
+        [Header("Contenido")]
+        [SerializeField] private Image _icon;
+        [SerializeField] private TMP_Text _title;
+        [SerializeField] private TMP_Text _subtitle;
+        [SerializeField] private TMP_Text _price;
+        [SerializeField] private Image _priceIcon;
+        [SerializeField] private GameObject _lock;
+        [SerializeField] private Image _badge;
+
+        [Tooltip("Pinta el título de rojo al seleccionar (filas de Opciones).")]
+        [SerializeField] private bool _redTitleWhenSelected;
+
+        public event Action<ShopRow> Selected;
+
         public Button Button => GetComponent<Button>();
+        public bool IsSelected { get; private set; }
+        public bool IsLocked { get; private set; }
 
-        private Action<ShopRow> _onSelected;
-        private bool _selected;
+        /// <summary>Lo que representa la fila (un ShopItem, un MerchantItem, un índice...).</summary>
+        public object Data { get; set; }
 
-        public void Bind(ShopItem item, Action<ShopRow> onSelected, Action<ShopRow> onSubmit)
+        private bool _hasPrice;
+
+        private void OnEnable() => ApplyVisuals();
+
+        public void SetIcon(Sprite sprite)
         {
-            Item = item;
-            _onSelected = onSelected;
-
-            Button.onClick.RemoveAllListeners();
-            Button.onClick.AddListener(() => onSubmit(this));
-
-            _selected = false;
-            Refresh();
+            if (_icon == null) return;
+            _icon.sprite = sprite;
+            _icon.enabled = sprite != null;
         }
 
-        public void Refresh()
+        public void SetTexts(string title, string subtitle = null)
         {
-            if (Item == null) return;
-
-            _name.text = Item.displayName;
-            bool owned = PlayerProgress.IsOwned(Item);
-            int cost = PlayerProgress.NextCost(Item);
-            int level = PlayerProgress.GetLevel(Item.id);
-
-            if (Item.IsInitial)
-            {
-                SetState("Inicial", BoneDark, false);
-            }
-            else if (cost < 0)
-            {
-                SetState(Item.MaxLevel > 1 ? "Nv máx" : "Tuyo", BoneDark, false);
-            }
-            else
-            {
-                string prefix = Item.MaxLevel > 1 ? $"Nv {level}/{Item.MaxLevel}  " : "";
-                SetState(prefix + cost, cost <= PlayerProgress.Essences ? Bone : BloodDark, true);
-            }
-
-            _name.color = _selected ? Blood : (owned && cost < 0 ? BoneDark : Bone);
+            if (_title != null) _title.text = title ?? "";
+            if (_subtitle != null) _subtitle.text = subtitle ?? "";
         }
 
-        private void SetState(string text, Color color, bool showIcon)
+        /// <param name="text">Vacío o null oculta el precio y su icono.</param>
+        public void SetPrice(string text, Color color)
         {
-            _state.text = text;
-            _state.color = color;
-            if (_essenceIcon != null) _essenceIcon.enabled = showIcon;
+            bool visible = !string.IsNullOrEmpty(text);
+            if (_price != null)
+            {
+                _price.text = visible ? text : "";
+                _price.color = color;
+            }
+            if (_priceIcon != null) _priceIcon.enabled = visible;
+            _hasPrice = visible;
+            if (_lock != null) _lock.SetActive(IsLocked && !_hasPrice);
+        }
+
+        public void SetLocked(bool locked)
+        {
+            IsLocked = locked;
+            // El candado solo se ve si no hay precio (en la Forja una acción "no disponible" sigue mostrando su precio).
+            if (_lock != null) _lock.SetActive(locked && !_hasPrice);
+            ApplyVisuals();
+        }
+
+        public void SetBadge(Sprite sprite)
+        {
+            if (_badge == null) return;
+            _badge.sprite = sprite;
+            _badge.enabled = sprite != null;
         }
 
         public void OnSelect(BaseEventData eventData)
         {
-            _selected = true;
-            Refresh();
-            _onSelected?.Invoke(this);
+            IsSelected = true;
+            ApplyVisuals();
+            Selected?.Invoke(this);
         }
 
         public void OnDeselect(BaseEventData eventData)
         {
-            _selected = false;
-            Refresh();
+            IsSelected = false;
+            ApplyVisuals();
         }
 
         public void OnPointerEnter(PointerEventData eventData)
         {
-            if (EventSystem.current != null)
+            if (Button.IsInteractable() && EventSystem.current != null)
                 EventSystem.current.SetSelectedGameObject(gameObject);
+        }
+
+        private void ApplyVisuals()
+        {
+            if (_background != null)
+            {
+                Sprite sprite = IsSelected && _selectedSprite != null ? _selectedSprite
+                    : IsLocked && _lockedSprite != null ? _lockedSprite
+                    : _normalSprite != null ? _normalSprite : _background.sprite;
+                _background.sprite = sprite;
+            }
+
+            if (_selectionMarker != null) _selectionMarker.SetActive(IsSelected);
+
+            if (_title != null)
+                _title.color = IsSelected && _redTitleWhenSelected ? UiColors.Blood
+                    : IsLocked ? UiColors.Metal : UiColors.Bone;
+
+            if (_icon != null)
+                _icon.color = IsLocked ? new Color(0.45f, 0.45f, 0.45f, 1f) : Color.white;
         }
     }
 }

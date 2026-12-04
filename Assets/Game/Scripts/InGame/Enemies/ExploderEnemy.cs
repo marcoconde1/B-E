@@ -1,6 +1,11 @@
 using UnityEngine;
 using _Scripts.Player;
 
+/// <summary>
+/// Mago Explosivo: si ve u oye al jugador camina hacia él. Al estar cerca (o tocarlo)
+/// se detiene, parpadea durante fuseTime segundos y explota.
+/// Animator: isChasing, isFusing (bool), dano (trigger).
+/// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
 public class ExploderEnemy : MonoBehaviour
 {
@@ -16,6 +21,10 @@ public class ExploderEnemy : MonoBehaviour
 
     [Header("Movement & Explosion")]
     [SerializeField] private float chaseSpeed = 5f;
+    [Tooltip("Distancia al jugador a la que empieza la cuenta regresiva.")]
+    [SerializeField] private float fuseDistance = 1f;
+    [Tooltip("Segundos de parpadeo antes de explotar.")]
+    [SerializeField] private float fuseTime = 1f;
     [SerializeField] private float explosionRadius = 1.8f;
     [SerializeField] private float explosionForce = 12f;
     [SerializeField] private GameObject explosionEffectPrefab;
@@ -23,28 +32,47 @@ public class ExploderEnemy : MonoBehaviour
 
     [Header("Optional Animator")]
     [SerializeField] private Animator animator;
+    [Tooltip("Velocidad (u/s) a la que la animación de caminar se ve sin patinar con velocidad de reproducción 1. " +
+             "El Animator recibe animSpeed = |velocidad| / este valor.")]
+    [SerializeField] private float animNaturalSpeed = 0.5f;
 
     private Rigidbody2D rb;
     private Vector3 initialScale;
     private bool isChasing = false;
     private float chaseTimer = 0f;
+    private bool isFusing = false;
+    private float fuseTimer = 0f;
+    private bool hasExploded = false;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        if (animator == null) animator = GetComponentInChildren<Animator>();
+        if (player == null) player = FindAnyObjectByType<PlayerMovement>();
         initialScale = transform.localScale;
     }
 
     private void Update()
     {
-        DetectPlayer();
-        UpdateTimers();
+        if (isFusing)
+        {
+            fuseTimer -= Time.deltaTime;
+            if (fuseTimer <= 0f)
+                Explode();
+        }
+        else
+        {
+            DetectPlayer();
+            UpdateTimers();
+            CheckFuseDistance();
+        }
+
         UpdateAnimations();
     }
 
     private void FixedUpdate()
     {
-        if (isChasing && player != null)
+        if (isChasing && !isFusing && player != null)
         {
             ChasePlayer();
         }
@@ -100,6 +128,21 @@ public class ExploderEnemy : MonoBehaviour
         }
     }
 
+    private void CheckFuseDistance()
+    {
+        if (!isChasing || player == null) return;
+
+        if (Vector2.Distance(transform.position, player.transform.position) <= fuseDistance)
+            StartFuse();
+    }
+
+    private void StartFuse()
+    {
+        if (isFusing || hasExploded) return;
+        isFusing = true;
+        fuseTimer = fuseTime;
+    }
+
     private void ChasePlayer()
     {
         float dir = Mathf.Sign(player.transform.position.x - transform.position.x);
@@ -118,14 +161,22 @@ public class ExploderEnemy : MonoBehaviour
     private void UpdateAnimations()
     {
         if (animator == null) return;
-        animator.SetBool("isChasing", isChasing);
+        animator.SetBool("isChasing", isChasing && !isFusing);
+        animator.SetBool("isFusing", isFusing);
+        animator.SetFloat("animSpeed", Mathf.Max(0.3f, Mathf.Abs(rb.linearVelocity.x) / animNaturalSpeed));
+    }
+
+    /// <summary>Para usar cuando exista sistema de daño.</summary>
+    public void PlayHurt()
+    {
+        if (animator != null && !isFusing) animator.SetTrigger("dano");
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (player != null && collision.gameObject == player.gameObject)
         {
-            Explode();
+            StartFuse();
         }
     }
 
@@ -133,12 +184,15 @@ public class ExploderEnemy : MonoBehaviour
     {
         if (player != null && other.gameObject == player.gameObject)
         {
-            Explode();
+            StartFuse();
         }
     }
 
     private void Explode()
     {
+        if (hasExploded) return;
+        hasExploded = true;
+
         if (explosionEffectPrefab != null)
         {
             Instantiate(explosionEffectPrefab, transform.position, Quaternion.identity);
@@ -169,6 +223,9 @@ public class ExploderEnemy : MonoBehaviour
     {
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, hearingRadius);
+
+        Gizmos.color = new Color(1f, 0.5f, 0f);
+        Gizmos.DrawWireSphere(transform.position, fuseDistance);
 
         Gizmos.color = Color.magenta;
         Gizmos.DrawWireSphere(transform.position, explosionRadius);

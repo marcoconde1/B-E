@@ -41,6 +41,7 @@ namespace _Scripts.Player
         private float _dashCooldownTimer;
         private float _originalGravity;
         private bool _hasDashParam;
+        private float _controlLockTimer;
 
         void Start()
         {
@@ -100,9 +101,37 @@ namespace _Scripts.Player
             Movement(_movement);
         }
 
+        /// <summary>
+        /// Empuja al jugador (golpes de los jefes, tirón de la cadena...). Durante "lockSeconds" el input
+        /// no pisa la velocidad horizontal, así el empujón se nota.
+        /// </summary>
+        public void Push(Vector2 velocity, float lockSeconds = 0.35f)
+        {
+            if (_rigidbody == null) _rigidbody = GetComponent<Rigidbody2D>();
+            _rigidbody.linearVelocity = velocity;
+            LockControl(lockSeconds);
+        }
+
+        /// <summary>Quita el control del movimiento durante unos segundos (sin cambiar la velocidad).</summary>
+        public void LockControl(float seconds)
+        {
+            _controlLockTimer = Mathf.Max(_controlLockTimer, seconds);
+        }
+
+        public bool ControlLocked => _controlLockTimer > 0f;
+
         void Movement(Vector2 movement)
         {
             if (_playerHealth != null && _playerHealth.IsKnockedBack) return;
+
+            // Empujón de un jefe (Push / LockControl): el jugador no controla el movimiento durante un momento.
+            if (_controlLockTimer > 0f)
+            {
+                _controlLockTimer -= Time.fixedDeltaTime;
+                movement = Vector2.zero;
+                _jumpPressed = false;
+                return;
+            }
 
             float currentSpeed = _isSneaking ? _sneakSpeed : _speed;
             _rigidbody.linearVelocity = new Vector2(movement.x * currentSpeed, _rigidbody.linearVelocity.y);

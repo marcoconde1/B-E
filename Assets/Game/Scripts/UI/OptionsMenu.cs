@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     /// <summary>
-    /// Menú de opciones reutilizable (menú principal y pausa).
+    /// Menú de opciones reutilizable (menú principal y pausa). Teclas: W / S fila, A / D valor, E cambiar, Q volver.
     /// Va en la raíz del prefab "MenuOpciones", que siempre está activa; lo que se muestra u oculta es el hijo "Panel".
     ///
     /// Uso desde otro script:
@@ -53,7 +53,11 @@ namespace Game.UI
                 _fullscreenToggle.onValueChanged.AddListener(GameSettings.SetFullscreen);
 
             if (_backButton != null)
+            {
+                // El atajo "Q VOLVER" de la esquina: se pulsa con Q / Esc o con el ratón.
                 _backButton.onClick.AddListener(Close);
+                _backButton.navigation = new Navigation { mode = Navigation.Mode.None };
+            }
 
             if (_panel != null)
                 _panel.SetActive(false);
@@ -67,8 +71,11 @@ namespace Game.UI
                 ? returnSelection
                 : (eventSystem != null ? eventSystem.currentSelectedGameObject : null);
 
+            if (IsOpen) return;
+
             RefreshValues();
             _panel.SetActive(true);
+            UiModal.Push();
             _openedOnFrame = Time.frameCount;
             Select(_masterSlider != null ? _masterSlider.gameObject : null);
         }
@@ -78,6 +85,7 @@ namespace Game.UI
             if (!IsOpen) return;
 
             _panel.SetActive(false);
+            UiModal.Pop();
             GameSettings.Save();
             ClosedOnFrame = Time.frameCount;
 
@@ -90,11 +98,17 @@ namespace Game.UI
         {
             if (!IsOpen || Time.frameCount == _openedOnFrame) return;
 
-            if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Backspace) ||
-                Input.GetKeyDown(KeyCode.JoystickButton1))
+            if (UiInput.Back)
             {
                 Close();
                 return;
+            }
+
+            // E cambia la opción seleccionada (las casillas; los deslizadores se mueven con A / D o las flechas).
+            if (UiInput.Action && EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
+            {
+                Toggle toggle = EventSystem.current.currentSelectedGameObject.GetComponent<Toggle>();
+                if (toggle != null && toggle.IsInteractable()) toggle.isOn = !toggle.isOn;
             }
 
             // Si se pierde la selección (clic en el fondo), volvemos a la primera fila.
@@ -111,6 +125,11 @@ namespace Game.UI
 
             if (_fullscreenToggle != null)
                 _fullscreenToggle.SetIsOnWithoutNotify(GameSettings.Fullscreen);
+        }
+
+        private void OnDestroy()
+        {
+            if (IsOpen) UiModal.Pop();
         }
 
         private static void SetupSlider(Slider slider, Action<float> apply, TMP_Text label)

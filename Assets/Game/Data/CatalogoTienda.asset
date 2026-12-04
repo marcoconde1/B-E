@@ -18,107 +18,118 @@ MonoBehaviour:
     category: 0
     description: "Aumenta la vida m\xE1xima del guerrero de forma permanente."
     stats: "+20 de vida m\xE1xima por nivel (base 100)."
+    icon: {fileID: 21300000, guid: 8c302ea19a4fe40f9b56ae0320a259ce, type: 3}
     levelCosts: 030000000500000008000000
   - id: corrupcion
     displayName: "Corrupci\xF3n"
     category: 0
     description: "Aumenta la corrupci\xF3n m\xE1xima de forma permanente."
     stats: "+15 de corrupci\xF3n m\xE1xima por nivel (base 50)."
+    icon: {fileID: 21300000, guid: c2ccde01438a74c7f805c94ac30e7ac4, type: 3}
     levelCosts: 030000000500000008000000
   - id: disparo_corrupcion
     displayName: "Disparo de corrupci\xF3n"
     category: 1
     description: "Dispara un cristal que atraviesa enemigos y hace 15 de da\xF1o."
-    stats: "Corrupci\xF3n: 10 \xB7 Recarga: 1 s"
+    stats: "Corrupci\xF3n: 10\nRecarga: 1 s"
+    icon: {fileID: 21300000, guid: 525b5dd3fccf6420f90c88fa49a16b4d, type: 3}
     levelCosts: 
   - id: embestida_sangrienta
     displayName: Embestida sangrienta
     category: 1
-    description: "Dash horizontal de 4 casillas que hace 10 de da\xF1o. Eres invulnerable
-      durante el recorrido."
-    stats: "Corrupci\xF3n: 15 \xB7 Recarga: 3 s"
+    description: "Dash horizontal que hace 10 de da\xF1o. Eres invulnerable durante
+      el recorrido."
+    stats: "Corrupci\xF3n: 15\nRecarga: 3 s"
+    icon: {fileID: 21300000, guid: 570723aa083134bfd87be541c20cd9ef, type: 3}
     levelCosts: 04000000
   - id: estallido
     displayName: Estallido
     category: 1
     description: "Onda alrededor del guerrero: 20 de da\xF1o y empuja a los enemigos."
-    stats: "Corrupci\xF3n: 25 \xB7 Recarga: 6 s"
+    stats: "Corrupci\xF3n: 25\nRecarga: 6 s"
+    icon: {fileID: 21300000, guid: 7311e1067bf7e450aa956b43228909c4, type: 3}
     levelCosts: 05000000
   - id: drenar
     displayName: Drenar
     category: 1
     description: "El siguiente golpe cura el 50 % del da\xF1o que hace."
-    stats: "Corrupci\xF3n: 20 \xB7 Recarga: 8 s"
+    stats: "Corrupci\xF3n: 20\nRecarga: 8 s"
+    icon: {fileID: 21300000, guid: b180335ae3b404099b76e4d99350a43e, type: 3}
     levelCosts: 06000000
   - id: lluvia_cristales
     displayName: Lluvia de cristales
     category: 1
     description: "5 cristales caen frente al guerrero, 12 de da\xF1o cada uno."
-    stats: "Corrupci\xF3n: 35 \xB7 Recarga: 10 s"
+    stats: "Corrupci\xF3n: 35\nRecarga: 10 s"
+    icon: {fileID: 21300000, guid: 79a655a88c4c44652aa6e46a119c5837, type: 3}
     levelCosts: 08000000
   - id: espada_sangre
     displayName: Espada de sangre
     category: 2
     description: El arma inicial del guerrero.
-    stats: "Da\xF1o 10 \xB7 Velocidad media \xB7 60 hits"
+    stats: "Da\xF1o: 10\nVelocidad: Media\nHits: 60"
+    icon: {fileID: 21300000, guid: 2863f8f91a1d24191a08a772f49046fd, type: 3}
     levelCosts: 
   - id: dagas_gemelas
     displayName: Dagas gemelas
     category: 2
     description: "Dos hojas ligeras para golpear muy r\xE1pido."
-    stats: "Da\xF1o 6 \xB7 Muy r\xE1pida \xB7 90 hits\nLuego se compra al Mercader:
-      50 Cristales"
+    stats: "Da\xF1o: 6\nVelocidad: Muy r\xE1pida\nHits: 90"
+    icon: {fileID: 21300000, guid: a44ab247152a04a20a308be185378f16, type: 3}
     levelCosts: 04000000
   - id: hacha_verdugo
     displayName: Hacha del verdugo
     category: 2
     description: Lenta, pero cada golpe pesa.
-    stats: "Da\xF1o 18 \xB7 Lenta \xB7 40 hits\nLuego se compra al Mercader: 70 Cristales"
+    stats: "Da\xF1o: 18\nVelocidad: Lenta\nHits: 40"
+    icon: {fileID: 21300000, guid: 295860529464246898ec3ec40024a6a2, type: 3}
     levelCosts: 05000000
   - id: lanza_hueso
     displayName: Lanza de hueso
     category: 2
     description: "Golpea desde m\xE1s lejos."
-    stats: "Da\xF1o 12 \xB7 Media, m\xE1s alcance \xB7 50 hits\nLuego se compra al
-      Mercader: 80 Cristales"
+    stats: "Da\xF1o: 12\nVelocidad: Media\nAlcance: Largo\nHits: 50"
+    icon: {fileID: 21300000, guid: fbc59dd7d98444dbca6e07b7a8c8482c, type: 3}
     levelCosts: 06000000
   - id: guadana_maldita
     displayName: "Guada\xF1a maldita"
     category: 2
     description: Golpe en arco que alcanza a varios enemigos.
-    stats: "Da\xF1o 15 \xB7 Media, golpe en arco \xB7 45 hits\nLuego se compra al
-      Mercader: 100 Cristales"
+    stats: "Da\xF1o: 15\nVelocidad: Media\nHits: 45"
+    icon: {fileID: 21300000, guid: e1ef73fe78f14441f9e9d54d6b8c5317, type: 3}
     levelCosts: 08000000
   - id: armadura_sangre
     displayName: Armadura de sangre
     category: 3
     description: La armadura inicial del guerrero.
-    stats: "Protecci\xF3n 10 % \xB7 20 hits"
+    stats: "Protecci\xF3n: 10 %\nHits: 20"
+    icon: {fileID: 21300000, guid: 5f393e0c3f7a040198aee941bc61343a, type: 3}
     levelCosts: 
   - id: cota_hueso
     displayName: Cota de hueso
     category: 3
     description: "M\xE1s protecci\xF3n, sin penalizaciones."
-    stats: "Protecci\xF3n 20 % \xB7 25 hits\nLuego se compra al Mercader: 60 Cristales"
+    stats: "Protecci\xF3n: 20 %\nHits: 25"
+    icon: {fileID: 21300000, guid: 908fce4f33bfd4a09867b4e73c9aaa39, type: 3}
     levelCosts: 04000000
   - id: manto_penitente
     displayName: Manto del penitente
     category: 3
     description: "Poca protecci\xF3n, pero te mueves m\xE1s r\xE1pido."
-    stats: "Protecci\xF3n 5 % \xB7 15 hits \xB7 +10 % velocidad\nLuego se compra
-      al Mercader: 60 Cristales"
+    stats: "Protecci\xF3n: 5 %\nHits: 15\nVelocidad: +10 %"
+    icon: {fileID: 21300000, guid: 39f2463edd7114234900c99d9e565837, type: 3}
     levelCosts: 05000000
   - id: coraza_caido
     displayName: "Coraza del ca\xEDdo"
     category: 3
     description: "La mayor protecci\xF3n, a costa de velocidad."
-    stats: "Protecci\xF3n 30 % \xB7 30 hits \xB7 -10 % velocidad\nLuego se compra
-      al Mercader: 90 Cristales"
+    stats: "Protecci\xF3n: 30 %\nHits: 30\nVelocidad: -10 %"
+    icon: {fileID: 21300000, guid: 9f434f30e204e4242a9c2545e68450a4, type: 3}
     levelCosts: 07000000
   - id: vestidura_corrupta
     displayName: Vestidura corrupta
     category: 3
     description: "Cada golpe alimenta tu corrupci\xF3n."
-    stats: "Protecci\xF3n 15 % \xB7 20 hits \xB7 +2 de corrupci\xF3n por golpe\nLuego
-      se compra al Mercader: 90 Cristales"
+    stats: "Protecci\xF3n: 15 %\nHits: 20\nCorrupci\xF3n: +2 por golpe"
+    icon: {fileID: 21300000, guid: 3bd4c9c2b3ad445e180522508adf9bba, type: 3}
     levelCosts: 08000000

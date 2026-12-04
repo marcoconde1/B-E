@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f8bd6015e6de4af18d605086fc7bfb4, type: 3}
+  m_Name: CatalogoMercader
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Progress.MerchantCatalog
+  items:
+  - id: pocion_vida
+    displayName: "Poci\xF3n de vida"
+    kind: 0
+    description: Recupera 40 de vida.
+    icon: {fileID: 21300000, guid: 2fc286e4223f34fc5850097806038789, type: 3}
+    price: 25
+    maxHits: 0
+    forSale: 1
+  - id: pocion_corrupcion
+    displayName: "Poci\xF3n de corrupci\xF3n"
+    kind: 0
+    description: "Recupera 30 de corrupci\xF3n."
+    icon: {fileID: 21300000, guid: 22c39c2dd98bd4e62ba50b1fb0801607, type: 3}
+    price: 20
+    maxHits: 0
+    forSale: 1
+  - id: pocion_escudo
+    displayName: "Poci\xF3n de escudo"
+    kind: 0
+    description: Anula por completo el siguiente golpe recibido.
+    icon: {fileID: 21300000, guid: b51ea2d76f3a34edbade910e10510510, type: 3}
+    price: 40
+    maxHits: 0
+    forSale: 1
+  - id: aceite_fuego
+    displayName: Aceite de fuego
+    kind: 0
+    description: Tu arma quema a los enemigos durante 20 s.
+    icon: {fileID: 21300000, guid: 5ce5bfd7c5ef8431798d9e233cd45934, type: 3}
+    price: 35
+    maxHits: 0
+    forSale: 1
+  - id: espada_sangre
+    displayName: Espada de sangre
+    kind: 1
+    description: El arma inicial del guerrero.
+    icon: {fileID: 21300000, guid: 2863f8f91a1d24191a08a772f49046fd, type: 3}
+    price: 0
+    maxHits: 60
+    forSale: 0
+  - id: dagas_gemelas
+    displayName: Dagas gemelas
+    kind: 1
+    description: "Dos hojas ligeras para golpear muy r\xE1pido."
+    icon: {fileID: 21300000, guid: a44ab247152a04a20a308be185378f16, type: 3}
+    price: 50
+    maxHits: 90
+    forSale: 1
+  - id: hacha_verdugo
+    displayName: Hacha del verdugo
+    kind: 1
+    description: Lenta, pero cada golpe pesa.
+    icon: {fileID: 21300000, guid: 295860529464246898ec3ec40024a6a2, type: 3}
+    price: 70
+    maxHits: 40
+    forSale: 1
+  - id: lanza_hueso
+    displayName: Lanza de hueso
+    kind: 1
+    description: "Golpea desde m\xE1s lejos."
+    icon: {fileID: 21300000, guid: fbc59dd7d98444dbca6e07b7a8c8482c, type: 3}
+    price: 80
+    maxHits: 50
+    forSale: 1
+  - id: guadana_maldita
+    displayName: "Guada\xF1a maldita"
+    kind: 1
+    description: Golpe en arco que alcanza a varios enemigos.
+    icon: {fileID: 21300000, guid: e1ef73fe78f14441f9e9d54d6b8c5317, type: 3}
+    price: 100
+    maxHits: 45
+    forSale: 1
+  - id: armadura_sangre
+    displayName: Armadura de sangre
+    kind: 2
+    description: La armadura inicial del guerrero.
+    icon: {fileID: 21300000, guid: 5f393e0c3f7a040198aee941bc61343a, type: 3}
+    price: 0
+    maxHits: 20
+    forSale: 0
+  - id: cota_hueso
+    displayName: Cota de hueso
+    kind: 2
+    description: "M\xE1s protecci\xF3n, sin penalizaciones."
+    icon: {fileID: 21300000, guid: 908fce4f33bfd4a09867b4e73c9aaa39, type: 3}
+    price: 60
+    maxHits: 25
+    forSale: 1
+  - id: manto_penitente
+    displayName: Manto del penitente
+    kind: 2
+    description: "Poca protecci\xF3n, pero te mueves m\xE1s r\xE1pido."
+    icon: {fileID: 21300000, guid: 39f2463edd7114234900c99d9e565837, type: 3}
+    price: 60
+    maxHits: 15
+    forSale: 1
+  - id: coraza_caido
+    displayName: "Coraza del ca\xEDdo"
+    kind: 2
+    description: "La mayor protecci\xF3n, a costa de velocidad."
+    icon: {fileID: 21300000, guid: 9f434f30e204e4242a9c2545e68450a4, type: 3}
+    price: 90
+    maxHits: 30
+    forSale: 1
+  - id: vestidura_corrupta
+    displayName: Vestidura corrupta
+    kind: 2
+    description: "Cada golpe alimenta tu corrupci\xF3n."
+    icon: {fileID: 21300000, guid: 3bd4c9c2b3ad445e180522508adf9bba, type: 3}
+    price: 90
+    maxHits: 20
+    forSale: 1

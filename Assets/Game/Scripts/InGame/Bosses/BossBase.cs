@@ -1,0 +1,250 @@
+using System.Collections;
+using Game.Progress;
+using UnityEngine;
+using _Scripts.Player;
+
+/// <summary>
+/// Base de los jefes y minijefes. El combate empieza cuando el jugador entra en su arena (BossArena):
+/// sale el cartel del jefe y arranca la corrutina Combate() de cada jefe.
+///
+/// Las animaciones vienen del rig del arte (importador "Blood and Essence > Jefes"): cada animación es un estado
+/// del Animator con su mismo nombre (reposo, caminar, dano, muerte...) y se reproducen con Play().
+///
+/// Vida y daño siguen el documento de diseño. Todavía no hay sistema de daño en el juego, así que:
+///   - sus golpes solo empujan al jugador (el campo "dano" queda listo para cuando exista la vida del jugador);
+///   - RecibirDano() ya funciona (fase 2, muerte y Esencias), pero nada lo llama aún. Para probarlo, usa
+///     el menú contextual del componente (clic derecho en el título): "Prueba: recibir 50 de daño".
+/// </summary>
+[RequireComponent(typeof(Rigidbody2D))]
+public abstract class BossBase : MonoBehaviour
+{
+    [Header("Datos (documento de diseño)")]
+    [SerializeField] protected string nombre = "Jefe";
+    [SerializeField] protected float vidaMaxima = 250f;
+    [Tooltip("Daño de sus golpes. Aún no hay vida del jugador: de momento solo empujan.")]
+    [SerializeField] protected float dano = 15f;
+    [Tooltip("Esencias de los Caídos que da al morir.")]
+    [SerializeField] protected int esencias = 3;
+
+    [Header("Referencias")]
+    [SerializeField] protected Animator animator;
+    [SerializeField] protected LayerMask playerLayer;
+    [Tooltip("Paredes reales de la sala (para la embestida). Si se deja vacío, solo cuentan los límites de la arena.")]
+    [SerializeField] protected LayerMask paredLayer;
+
+    [Header("Inicio")]
+    [Tooltip("Segundos desde que el jugador entra en la arena hasta que el jefe empieza a moverse (deja leer el cartel).")]
+    [SerializeField] private float retrasoInicio = 1.5f;
+
+    public string Nombre => nombre;
+    public float Vida { get; private set; }
+    public float VidaMaxima => vidaMaxima;
+    public float Dano => dano;
+    public bool Activo { get; private set; }
+    public bool Muerto { get; private set; }
+
+    /// <summary>Se lanza al morir (por ejemplo, para abrir la salida de la arena).</summary>
+    public event System.Action Murio;
+
+    protected Rigidbody2D rb;
+    protected PlayerMovement player;
+    protected BossArena arena;
+
+    /// <summary>Mientras es true el jefe está atacando y no reacciona al daño con la animación "dano".</summary>
+    protected bool enAccion;
+
+    private Vector3 escalaInicial;
+    private string estadoActual;
+
+    protected virtual void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        if (animator == null) animator = GetComponentInChildren<Animator>();
+        escalaInicial = transform.localScale;
+        Vida = vidaMaxima;
+    }
+
+    protected virtual void Start()
+    {
+        player = FindAnyObjectByType<PlayerMovement>();
+        Reproducir("reposo");
+    }
+
+    /// <summary>Lo llama la arena al entrar el jugador.</summary>
+    public void Activar(BossArena desde)
+    {
+        if (Activo || Muerto) return;
+        arena = desde;
+        Activo = true;
+        StartCoroutine(Empezar());
+    }
+
+    private IEnumerator Empezar()
+    {
+        MirarAlJugador();
+        yield return new WaitForSeconds(retrasoInicio);
+        if (!Muerto) yield return Combate();
+    }
+
+    /// <summary>Bucle de combate de cada jefe. Debe terminar cuando Muerto sea true.</summary>
+    protected abstract IEnumerator Combate();
+
+    // ------------------------------------------------------------------ daño y muerte
+
+    public void RecibirDano(float cantidad)
+    {
+        if (Muerto || cantidad <= 0f) return;
+        if (!Activo) Activar(arena);
+
+        Vida = Mathf.Max(0f, Vida - cantidad);
+        if (Vida <= 0f)
+        {
+            Morir();
+            return;
+        }
+
+        AlRecibirDano();
+        if (!enAccion) StartCoroutine(ReaccionDano());
+    }
+
+    /// <summary>Para cambios de fase (por ejemplo, el Caballero al 50 % de vida).</summary>
+    protected virtual void AlRecibirDano() { }
+
+    private IEnumerator ReaccionDano()
+    {
+        enAccion = true;
+        Mover(0f);
+        yield return ReproducirYEsperar("dano");
+        enAccion = false;
+    }
+
+    private void Morir()
+    {
+        Muerto = true;
+        StopAllCoroutines();
+        AlMorir();
+        Mover(0f);
+        Reproducir("muerte");
+        foreach (Collider2D c in GetComponentsInChildren<Collider2D>())
+            if (c.isTrigger) c.enabled = false;
+        PlayerProgress.AddEssences(esencias);
+        Debug.Log($"{nombre} derrotado: +{esencias} Esencias (total {PlayerProgress.Essences}).");
+        Murio?.Invoke();
+    }
+
+    /// <summary>Para limpiar efectos propios (la cadena, etc.) al morir.</summary>
+    protected virtual void AlMorir() { }
+
+    [ContextMenu("Prueba: recibir 50 de daño")]
+    private void PruebaDano50() => RecibirDano(50f);
+
+    [ContextMenu("Prueba: dejar a la mitad de vida")]
+    private void PruebaMitad() => RecibirDano(Vida - vidaMaxima * 0.5f + 0.01f);
+
+    // ------------------------------------------------------------------ ayudantes
+
+    protected float DistanciaX => player != null ? player.transform.position.x - transform.position.x : 0f;
+
+    /// <summary>1 si mira a la derecha, -1 si mira a la izquierda (todo el arte mira a la derecha).</summary>
+    protected int Mirando => transform.localScale.x >= 0f ? 1 : -1;
+
+    protected void MirarAlJugador() => Mirar(DistanciaX);
+
+    protected void Mirar(float direccionX)
+    {
+        if (direccionX > 0.01f)
+            transform.localScale = new Vector3(Mathf.Abs(escalaInicial.x), escalaInicial.y, escalaInicial.z);
+        else if (direccionX < -0.01f)
+            transform.localScale = new Vector3(-Mathf.Abs(escalaInicial.x), escalaInicial.y, escalaInicial.z);
+    }
+
+    /// <summary>Reproduce un estado del Animator desde el principio (o lo deja seguir si ya está en él).</summary>
+    protected void Reproducir(string estado, float velocidad = 1f, bool reiniciar = true)
+    {
+        if (animator == null) return;
+        animator.speed = velocidad;
+        if (!reiniciar && estadoActual == estado) return;
+        estadoActual = estado;
+        animator.Play(estado, 0, 0f);
+    }
+
+    /// <summary>Reproduce un estado y espera a que termine (su duración real, dividida por la velocidad).</summary>
+    protected IEnumerator ReproducirYEsperar(string estado, float velocidad = 1f)
+    {
+        Reproducir(estado, velocidad);
+        yield return new WaitForSeconds(DuracionDe(estado) / Mathf.Max(0.01f, velocidad));
+    }
+
+    protected float DuracionDe(string estado)
+    {
+        if (animator == null || animator.runtimeAnimatorController == null) return 0.5f;
+        foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            if (clip.name.EndsWith("_" + estado)) return clip.length;
+        return 0.5f;
+    }
+
+    protected void Mover(float velocidadX)
+    {
+        // No salir de la arena.
+        if (arena != null)
+        {
+            float x = transform.position.x;
+            if ((velocidadX < 0f && x <= arena.Izquierda) || (velocidadX > 0f && x >= arena.Derecha)) velocidadX = 0f;
+        }
+        rb.linearVelocity = new Vector2(velocidadX, rb.linearVelocity.y);
+    }
+
+    /// <summary>Camina hacia el jugador con la animación de caminar a la velocidad adecuada.</summary>
+    protected void CaminarHaciaJugador(float velocidad, float velocidadNaturalAnim, float multiplicador = 1f)
+    {
+        MirarAlJugador();
+        Mover(Mirando * velocidad * multiplicador);
+        float animSpeed = Mathf.Abs(rb.linearVelocity.x) > 0.05f
+            ? Mathf.Abs(rb.linearVelocity.x) / Mathf.Max(0.01f, velocidadNaturalAnim)
+            : 1f;
+        Reproducir(Mathf.Abs(rb.linearVelocity.x) > 0.05f ? "caminar" : "reposo", animSpeed, false);
+        if (animator != null) animator.speed = animSpeed;
+    }
+
+    /// <summary>¿Hay una pared delante (límite de la arena o un collider de pared)?</summary>
+    protected bool ParedDelante(float margen)
+    {
+        float x = transform.position.x;
+        if (arena != null && ((Mirando < 0 && x <= arena.Izquierda + margen) || (Mirando > 0 && x >= arena.Derecha - margen)))
+            return true;
+
+        if (paredLayer.value == 0) return false;
+        Vector2 origen = (Vector2)transform.position + Vector2.up * 1.5f;
+        return Physics2D.Raycast(origen, Vector2.right * Mirando, margen + 0.5f, paredLayer).collider != null;
+    }
+
+    /// <summary>
+    /// Golpe en un rectángulo delante del jefe (offsetX hacia donde mira). Si alcanza al jugador lo empuja.
+    /// Devuelve true si le dio.
+    /// </summary>
+    protected bool Golpear(float offsetX, float offsetY, Vector2 tamano, Vector2 empuje)
+    {
+        Vector2 centro = (Vector2)transform.position + new Vector2(offsetX * Mirando, offsetY);
+        Collider2D hit = Physics2D.OverlapBox(centro, tamano, 0f, playerLayer);
+        DebugCaja(centro, tamano);
+        if (hit == null) return false;
+        EmpujarJugador(Mathf.Sign(hit.transform.position.x - transform.position.x), empuje);
+        return true;
+    }
+
+    protected void EmpujarJugador(float direccionX, Vector2 empuje)
+    {
+        if (player == null) return;
+        if (Mathf.Abs(direccionX) < 0.01f) direccionX = Mirando;
+        player.Push(new Vector2(direccionX * empuje.x, empuje.y));
+    }
+
+    protected static void DebugCaja(Vector2 c, Vector2 s)
+    {
+        Vector2 h = s * 0.5f;
+        Debug.DrawLine(c + new Vector2(-h.x, -h.y), c + new Vector2(h.x, -h.y), Color.red, 0.5f);
+        Debug.DrawLine(c + new Vector2(h.x, -h.y), c + new Vector2(h.x, h.y), Color.red, 0.5f);
+        Debug.DrawLine(c + new Vector2(h.x, h.y), c + new Vector2(-h.x, h.y), Color.red, 0.5f);
+        Debug.DrawLine(c + new Vector2(-h.x, h.y), c + new Vector2(-h.x, -h.y), Color.red, 0.5f);
+    }
+}
