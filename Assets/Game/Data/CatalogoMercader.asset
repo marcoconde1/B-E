@@ -29,6 +29,14 @@ MonoBehaviour:
     price: 20
     maxHits: 0
     forSale: 1
+  - id: pocion_vida_temporal
+    displayName: "Poci\xF3n de vida temporal"
+    kind: 0
+    description: "+25 de vida m\xE1xima hasta el final de la zona."
+    icon: {fileID: 21300000, guid: 2fc286e4223f34fc5850097806038789, type: 3}
+    price: 50
+    maxHits: 0
+    forSale: 1
   - id: pocion_escudo
     displayName: "Poci\xF3n de escudo"
     kind: 0
@@ -40,7 +48,8 @@ MonoBehaviour:
   - id: aceite_fuego
     displayName: Aceite de fuego
     kind: 0
-    description: Tu arma quema a los enemigos durante 20 s.
+    description: "Tu arma quema durante 30 s: +5 de da\xF1o y quemadura de 2 por
+      segundo durante 3 s."
     icon: {fileID: 21300000, guid: 5ce5bfd7c5ef8431798d9e233cd45934, type: 3}
     price: 35
     maxHits: 0

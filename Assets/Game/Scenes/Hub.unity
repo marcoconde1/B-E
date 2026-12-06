@@ -785,7 +785,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 37.5, y: 16.875}
+    oldSize: {x: 22.5, y: 10.125}
     newSize: {x: 37.5, y: 16.875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -6952,7 +6952,7 @@ CompositeCollider2D:
       - {x: -0.075, y: -1.349951}
       - {x: -0.074951, y: -1.3125}
       - {x: 0, y: -1.312451}
-      - {x: 4.9e-05, y: -1.275}
+      - {x: 0.000049, y: -1.275}
       - {x: 0.0375, y: -1.274951}
       - {x: 0.037549, y: -1.2375}
       - {x: 0.2625, y: -1.237549}
@@ -7585,6 +7585,67 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6c16c2e0359ca514a9f5cbd72d4bc2e6, type: 3}
+--- !u!1001 &1520371420
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1488618505828553835, guid: 9dcc785b7f226b543a2bcf332bad02b3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1488618505828553835, guid: 9dcc785b7f226b543a2bcf332bad02b3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1488618505828553835, guid: 9dcc785b7f226b543a2bcf332bad02b3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1488618505828553835, guid: 9dcc785b7f226b543a2bcf332bad02b3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1488618505828553835, guid: 9dcc785b7f226b543a2bcf332bad02b3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1488618505828553835, guid: 9dcc785b7f226b543a2bcf332bad02b3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1488618505828553835, guid: 9dcc785b7f226b543a2bcf332bad02b3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1488618505828553835, guid: 9dcc785b7f226b543a2bcf332bad02b3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1488618505828553835, guid: 9dcc785b7f226b543a2bcf332bad02b3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1488618505828553835, guid: 9dcc785b7f226b543a2bcf332bad02b3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7721550306277787619, guid: 9dcc785b7f226b543a2bcf332bad02b3, type: 3}
+      propertyPath: m_Name
+      value: HudMonedas
+      objectReference: {fileID: 0}
+    - target: {fileID: 8490272720728838984, guid: 9dcc785b7f226b543a2bcf332bad02b3, type: 3}
+      propertyPath: _showCrystals
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9dcc785b7f226b543a2bcf332bad02b3, type: 3}
 --- !u!1 &1607650004 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8422857154850486107, guid: fa2ead8233475d8408078cd2c215a2c3, type: 3}
@@ -8124,3 +8185,4 @@ SceneRoots:
   - {fileID: 252128432}
   - {fileID: 2106319611}
   - {fileID: 459441948}
+  - {fileID: 1520371420}

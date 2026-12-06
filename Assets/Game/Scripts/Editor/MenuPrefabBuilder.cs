@@ -26,7 +26,7 @@ namespace Game.EditorTools
     /// y prepara los catálogos. Se puede volver a ejecutar: reemplaza los prefabs.
     /// Todas las coordenadas son las de las maquetas (x hacia la derecha, y hacia abajo).
     /// </summary>
-    public static class MenuPrefabBuilder
+    public static partial class MenuPrefabBuilder
     {
         private const string UiRoot = "Assets/Game/Sprites/UI";
         private static readonly string[] SpriteFolders = { "Tiendas", "HUD", "Opciones", "Iconos", "Pantallas", "Objetos" };

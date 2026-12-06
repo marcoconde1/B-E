@@ -28,6 +28,14 @@ namespace _Scripts.Player
         [SerializeField] private float _dashNoiseRadius = 3.5f;
         public float CurrentNoiseRadius { get; private set; }
 
+        /// <summary>Multiplica la velocidad al andar (armaduras: Manto +10 %, Coraza -10 %).</summary>
+        public float SpeedMultiplier => Game.Progress.EquipmentStats.CurrentArmor.Speed;
+
+        /// <summary>1 si mira a la derecha, -1 si mira a la izquierda.</summary>
+        public float Facing => Mathf.Sign(transform.localScale.x);
+
+        public bool IsDashing => _isDashing;
+
         private Rigidbody2D _rigidbody;
         private PlayerHealth _playerHealth;
         private Vector3 _initialLocalScale;
@@ -133,7 +141,7 @@ namespace _Scripts.Player
                 return;
             }
 
-            float currentSpeed = _isSneaking ? _sneakSpeed : _speed;
+            float currentSpeed = (_isSneaking ? _sneakSpeed : _speed) * SpeedMultiplier;
             _rigidbody.linearVelocity = new Vector2(movement.x * currentSpeed, _rigidbody.linearVelocity.y);
 
             if (_jumpPressed && _isGrounded && _rigidbody.linearVelocity.y <= 0.1f)
