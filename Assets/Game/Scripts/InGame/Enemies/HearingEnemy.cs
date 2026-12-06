@@ -167,9 +167,22 @@ public class HearingEnemy : MonoBehaviour
     {
         if (player == null) return;
 
-        float dir = Mathf.Sign(player.transform.position.x - transform.position.x);
-        rb.linearVelocity = new Vector2(dir * chaseSpeed, rb.linearVelocity.y);
+        float dx = player.transform.position.x - transform.position.x;
+        // Jugador justo encima o debajo: se queda quieto (si no, el signo de dx cambia cada frame y tiembla).
+        if (Mathf.Abs(dx) < EnemyVision.ZonaMuerta)
+        {
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            return;
+        }
+        float dir = Mathf.Sign(dx);
         FlipSprite(dir);
+        // Cerca: se planta y muerde; lejos: lo persigue.
+        if (attack != null && attack.InRange(player.transform))
+        {
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            return;
+        }
+        rb.linearVelocity = new Vector2(dir * chaseSpeed, rb.linearVelocity.y);
     }
 
     private void FlipSprite(float directionX)
@@ -189,6 +202,13 @@ public class HearingEnemy : MonoBehaviour
         animator.SetBool("isWalking", Mathf.Abs(rb.linearVelocity.x) > 0.1f);
         animator.SetBool("isChasing", currentState == EnemyState.Chase);
         animator.SetFloat("animSpeed", Mathf.Max(0.3f, Mathf.Abs(rb.linearVelocity.x) / animNaturalSpeed));
+    }
+
+    /// <summary>EnemyHealth: un golpe lo despierta y lo pone a perseguir aunque no hayas hecho ruido.</summary>
+    private void AlRecibirGolpe()
+    {
+        currentState = EnemyState.Chase;
+        stateTimer = loseTargetTime * 2f;
     }
 
     /// <summary>Para usar cuando exista sistema de daño.</summary>

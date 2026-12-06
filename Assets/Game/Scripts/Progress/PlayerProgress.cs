@@ -48,6 +48,19 @@ namespace Game.Progress
 
         public static int GetLevel(string id) => PlayerPrefs.GetInt(LevelPrefix + id, 0);
 
+        private const string ZonePrefix = "Zone_";
+
+        /// <summary>Zona superada (se vence a su jefe). Se conserva al morir; desbloquea la siguiente zona.</summary>
+        public static bool IsZoneCompleted(string zoneId) => PlayerPrefs.GetInt(ZonePrefix + zoneId, 0) == 1;
+
+        public static void MarkZoneCompleted(string zoneId)
+        {
+            if (IsZoneCompleted(zoneId)) return;
+            PlayerPrefs.SetInt(ZonePrefix + zoneId, 1);
+            PlayerPrefs.Save();
+            Changed?.Invoke();
+        }
+
         public static bool IsOwned(ShopItem item) => item.IsInitial || GetLevel(item.id) > 0;
 
         public static bool IsUnlocked(string id, ShopCatalog catalog = null)
@@ -146,6 +159,7 @@ namespace Game.Progress
         public static void ResetAll(ShopCatalog catalog)
         {
             PlayerPrefs.DeleteKey(KeyEssences);
+            PlayerPrefs.DeleteKey(ZonePrefix + "zona1");
             PlayerPrefs.DeleteKey(EquipPrefix + 0);
             PlayerPrefs.DeleteKey(EquipPrefix + 1);
             if (catalog != null)

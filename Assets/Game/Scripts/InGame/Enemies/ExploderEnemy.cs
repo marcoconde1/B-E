@@ -90,12 +90,9 @@ public class ExploderEnemy : MonoBehaviour
 
         Vector2 origin = eyesPoint != null ? (Vector2)eyesPoint.position : (Vector2)transform.position;
         float facingDirection = Mathf.Sign(transform.localScale.x);
-        Vector2 rayDirection = new Vector2(facingDirection, 0f);
+        EnemyVision.Dibujar(origin, facingDirection, visionDistance);
 
-        RaycastHit2D hit = Physics2D.Raycast(origin, rayDirection, visionDistance, playerLayer);
-        Debug.DrawRay(origin, rayDirection * visionDistance, Color.red);
-
-        if (hit.collider != null)
+        if (EnemyVision.VeAlJugador(origin, facingDirection, visionDistance))
         {
             detected = true;
         }
@@ -145,7 +142,14 @@ public class ExploderEnemy : MonoBehaviour
 
     private void ChasePlayer()
     {
-        float dir = Mathf.Sign(player.transform.position.x - transform.position.x);
+        float dx = player.transform.position.x - transform.position.x;
+        // Jugador justo encima o debajo: quieto, sin girarse a cada frame.
+        if (Mathf.Abs(dx) < EnemyVision.ZonaMuerta)
+        {
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            return;
+        }
+        float dir = Mathf.Sign(dx);
         rb.linearVelocity = new Vector2(dir * chaseSpeed, rb.linearVelocity.y);
         FlipSprite(dir);
     }
@@ -167,6 +171,13 @@ public class ExploderEnemy : MonoBehaviour
     }
 
     /// <summary>Para usar cuando exista sistema de daño.</summary>
+    /// <summary>EnemyHealth: al recibir un golpe va a por el jugador.</summary>
+    private void AlRecibirGolpe()
+    {
+        isChasing = true;
+        chaseTimer = loseTargetTime;
+    }
+
     public void PlayHurt()
     {
         if (animator != null && !isFusing) animator.SetTrigger("dano");

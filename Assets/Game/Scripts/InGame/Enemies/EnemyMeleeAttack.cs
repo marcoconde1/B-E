@@ -13,6 +13,8 @@ public class EnemyMeleeAttack : MonoBehaviour
     [Tooltip("Distancia horizontal al jugador para empezar el ataque.")]
     [SerializeField] private float attackRange = 1f;
     [SerializeField] private float maxHeightDifference = 1.5f;
+    [Tooltip("También ataca si su cuerpo está a menos de esto del jugador (los colliders no dejan acercar más los centros).")]
+    [SerializeField] private float contactMargin = 0.2f;
 
     [Tooltip("Segundos desde que empieza la animación hasta el impacto.")]
     [SerializeField] private float windup = 0.3f;
@@ -33,18 +35,41 @@ public class EnemyMeleeAttack : MonoBehaviour
 
     private float timer;
     private float cooldownTimer;
+    private Collider2D body;
+    private Transform cachedTarget;
+    private Collider2D cachedTargetCollider;
     private bool hitDone;
 
     private void Awake()
     {
         if (animator == null) animator = GetComponentInChildren<Animator>();
+        foreach (var c in GetComponents<Collider2D>())
+            if (!c.isTrigger) { body = c; break; }
     }
 
     public bool CanAttack(Transform target)
     {
-        if (IsAttacking || cooldownTimer > 0f || target == null) return false;
+        if (IsAttacking || cooldownTimer > 0f) return false;
+        return InRange(target);
+    }
+
+    /// <summary>¿Está el objetivo a distancia de golpe? (sin mirar el cooldown). Sirve para dejar de perseguir.</summary>
+    public bool InRange(Transform target)
+    {
+        if (target == null) return false;
         Vector2 d = target.position - transform.position;
-        return Mathf.Abs(d.x) <= attackRange && Mathf.Abs(d.y) <= maxHeightDifference;
+        if (Mathf.Abs(d.y) > maxHeightDifference) return false;
+        if (Mathf.Abs(d.x) <= attackRange) return true;
+
+        // Cuerpo a cuerpo: con los dos colliders pegados los centros quedan más lejos que attackRange.
+        if (target != cachedTarget)
+        {
+            cachedTarget = target;
+            cachedTargetCollider = target.GetComponent<Collider2D>();
+        }
+        if (body == null || cachedTargetCollider == null || !cachedTargetCollider.enabled) return false;
+        ColliderDistance2D dist = Physics2D.Distance(body, cachedTargetCollider);
+        return dist.isValid && dist.distance <= contactMargin;
     }
 
     public void StartAttack()

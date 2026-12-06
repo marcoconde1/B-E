@@ -23,6 +23,12 @@ namespace _Scripts.Player
         [SerializeField] private LayerMask _groundLayer;
         [SerializeField] private float _groundCheckRadius = 0.15f;
 
+        [Header("Agacharse (modo silencioso)")]
+        [Tooltip("Collider del cuerpo; si está vacío se usa el CapsuleCollider2D del jugador.")]
+        [SerializeField] private CapsuleCollider2D _bodyCollider;
+        [Tooltip("Altura del collider agachado respecto a la de pie (los pies no se mueven).")]
+        [SerializeField] [Range(0.3f, 1f)] private float _crouchHeightRatio = 0.65f;
+
         [Header("Noise Settings")]
         [SerializeField] private float _walkNoiseRadius = 2.5f;
         [SerializeField] private float _dashNoiseRadius = 3.5f;
@@ -35,6 +41,9 @@ namespace _Scripts.Player
         public float Facing => Mathf.Sign(transform.localScale.x);
 
         public bool IsDashing => _isDashing;
+
+        /// <summary>Agachado: en modo silencioso (Shift) sobre el suelo, o sin sitio para ponerse de pie.</summary>
+        public bool IsCrouching { get; private set; }
 
         private Rigidbody2D _rigidbody;
         private PlayerHealth _playerHealth;
@@ -50,6 +59,9 @@ namespace _Scripts.Player
         private float _originalGravity;
         private bool _hasDashParam;
         private float _controlLockTimer;
+        private Vector2 _standSize;
+        private Vector2 _standOffset;
+        private bool _hasCrouchParam;
 
         void Start()
         {
@@ -58,6 +70,13 @@ namespace _Scripts.Player
             _initialLocalScale = transform.localScale;
             _originalGravity = _rigidbody.gravityScale;
             _hasDashParam = HasAnimatorParameter("isDashing");
+            _hasCrouchParam = HasAnimatorParameter("isCrouching");
+            if (_bodyCollider == null) _bodyCollider = GetComponent<CapsuleCollider2D>();
+            if (_bodyCollider != null)
+            {
+                _standSize = _bodyCollider.size;
+                _standOffset = _bodyCollider.offset;
+            }
         }
 
         void Update()
@@ -94,6 +113,7 @@ namespace _Scripts.Player
         private void FixedUpdate()
         {
             _isGrounded = Physics2D.OverlapCircle(_groundCheck.position, _groundCheckRadius, _groundLayer);
+            UpdateCrouch();
 
             if (_isGrounded && !_isDashing)
             {
@@ -141,7 +161,8 @@ namespace _Scripts.Player
                 return;
             }
 
-            float currentSpeed = (_isSneaking ? _sneakSpeed : _speed) * SpeedMultiplier;
+            bool silencioso = _isSneaking || IsCrouching;
+            float currentSpeed = (silencioso ? _sneakSpeed : _speed) * SpeedMultiplier;
             _rigidbody.linearVelocity = new Vector2(movement.x * currentSpeed, _rigidbody.linearVelocity.y);
 
             if (_jumpPressed && _isGrounded && _rigidbody.linearVelocity.y <= 0.1f)
@@ -156,7 +177,7 @@ namespace _Scripts.Player
             }
             _jumpReleased = false;
 
-            if (Mathf.Abs(movement.x) > 0.01f && _isGrounded && !_isSneaking)
+            if (Mathf.Abs(movement.x) > 0.01f && _isGrounded && !silencioso)
             {
                 CurrentNoiseRadius = _walkNoiseRadius;
             }
@@ -172,6 +193,49 @@ namespace _Scripts.Player
             {
                 transform.localScale = new Vector3(_initialLocalScale.x * movement.x, _initialLocalScale.y, _initialLocalScale.z);
             }
+        }
+
+        /// <summary>
+        /// Modo silencioso = agachado: el collider baja a _crouchHeightRatio de su altura (con la base en los pies)
+        /// y el Animator pasa a "isCrouching". Al soltar Shift solo se levanta si no hay techo encima.
+        /// </summary>
+        private void UpdateCrouch()
+        {
+            bool agachar = _isSneaking && _isGrounded && !_isDashing;
+            if (!agachar && IsCrouching && _isGrounded && !CanStandUp()) agachar = true;
+            if (agachar == IsCrouching) return;
+
+            IsCrouching = agachar;
+            if (_bodyCollider != null)
+            {
+                if (agachar)
+                {
+                    float alto = _standSize.y * _crouchHeightRatio;
+                    float base_ = _standOffset.y - _standSize.y * 0.5f;
+                    _bodyCollider.size = new Vector2(_standSize.x, alto);
+                    _bodyCollider.offset = new Vector2(_standOffset.x, base_ + alto * 0.5f);
+                }
+                else
+                {
+                    _bodyCollider.size = _standSize;
+                    _bodyCollider.offset = _standOffset;
+                }
+            }
+            if (_hasCrouchParam) _animator.SetBool("isCrouching", agachar);
+        }
+
+        /// <summary>¿Cabe de pie? Mira el hueco entre la cabeza agachada y la de pie.</summary>
+        private bool CanStandUp()
+        {
+            if (_bodyCollider == null) return true;
+            float base_ = _standOffset.y - _standSize.y * 0.5f;
+            float altoAgachado = _standSize.y * _crouchHeightRatio;
+            float hueco = _standSize.y - altoAgachado;
+            Vector2 centroLocal = new Vector2(_standOffset.x, base_ + altoAgachado + hueco * 0.5f);
+            Vector2 centro = transform.TransformPoint(centroLocal);
+            Vector3 escala = transform.lossyScale;   // el jugador puede estar escalado (prefab a 0,6)
+            Vector2 tamano = new Vector2(_standSize.x * 0.9f * Mathf.Abs(escala.x), hueco * 0.95f * Mathf.Abs(escala.y));
+            return Physics2D.OverlapBox(centro, tamano, 0f, _groundLayer) == null;
         }
 
         private IEnumerator PerformDash()

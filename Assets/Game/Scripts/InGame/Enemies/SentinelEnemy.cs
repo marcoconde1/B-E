@@ -81,6 +81,12 @@ public class SentinelEnemy : MonoBehaviour
         {
             float dx = player.transform.position.x - transform.position.x;
             float dir = Mathf.Sign(dx);
+            if (Mathf.Abs(dx) < EnemyVision.ZonaMuerta)
+            {
+                // Jugador justo encima o debajo: quieto, sin girarse a cada frame.
+                rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+                return;
+            }
             FlipSprite(dir);
             // se planta al llegar a distancia de golpe
             float speed = Mathf.Abs(dx) > attack.AttackRange * 0.8f ? chaseSpeed : 0f;
@@ -96,12 +102,9 @@ public class SentinelEnemy : MonoBehaviour
     {
         float facing = Mathf.Sign(transform.localScale.x);
         Vector2 origin = eyesPoint != null ? (Vector2)eyesPoint.position : (Vector2)transform.position;
-        Vector2 dir = new Vector2(facing, 0f);
+        EnemyVision.Dibujar(origin, facing, visionDistance);
 
-        RaycastHit2D hit = Physics2D.Raycast(origin, dir, visionDistance, playerLayer);
-        Debug.DrawRay(origin, dir * visionDistance, Color.red);
-
-        if (hit.collider != null)
+        if (EnemyVision.VeAlJugador(origin, facing, visionDistance))
         {
             isChasing = true;
             loseTimer = loseTargetTime;
@@ -136,6 +139,15 @@ public class SentinelEnemy : MonoBehaviour
             transform.localScale = new Vector3(Mathf.Abs(initialScale.x), initialScale.y, initialScale.z);
         else if (directionX < 0)
             transform.localScale = new Vector3(-Mathf.Abs(initialScale.x), initialScale.y, initialScale.z);
+    }
+
+    /// <summary>EnemyHealth: al recibir un golpe se gira hacia el jugador y va a por él.</summary>
+    private void AlRecibirGolpe()
+    {
+        if (player == null) return;
+        isChasing = true;
+        loseTimer = loseTargetTime * 2f;
+        FlipSprite(player.transform.position.x - transform.position.x);
     }
 
     /// <summary>Para usar cuando exista sistema de daño.</summary>

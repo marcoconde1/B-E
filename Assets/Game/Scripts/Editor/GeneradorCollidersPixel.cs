@@ -15,7 +15,8 @@ public static class GeneradorCollidersPixel
 {
     const string NombreContenedor = "Colisiones_Piso";
     const string NombreSpritePiso = "2_piso";
-    const string NombreLayer = "Suelo";
+    // Capa del suelo del proyecto: la que miran el jugador (isGrounded, salto) y los enemigos (GroundCheck).
+    const string NombreLayer = "Ground";
 
     // Un píxel con alfa mayor o igual a esto cuenta como sólido (0-255).
     const byte UmbralAlfa = 128;
@@ -92,7 +93,7 @@ public static class GeneradorCollidersPixel
     }
 
     /// <returns>Número de cajas creadas, o -1 si hubo error.</returns>
-    static int GenerarPara(SpriteRenderer sr)
+    public static int GenerarPara(SpriteRenderer sr)
     {
         Sprite sprite = sr.sprite;
         if (sprite == null) return -1;
@@ -142,6 +143,7 @@ public static class GeneradorCollidersPixel
         contenedor.transform.SetParent(sr.transform, false);
 
         int layer = LayerMask.NameToLayer(NombreLayer);
+        if (layer < 0) Debug.LogWarning($"[Colliders de Piso] No existe la capa '{NombreLayer}': se usa la del sprite.", sr);
         contenedor.layer = layer >= 0 ? layer : sr.gameObject.layer;
 
         var rb = contenedor.AddComponent<Rigidbody2D>();

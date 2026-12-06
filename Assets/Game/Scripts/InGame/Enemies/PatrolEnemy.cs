@@ -90,17 +90,13 @@ public class PatrolEnemy : MonoBehaviour
     private void CheckForPlayer()
     {
         float facingDirection = Mathf.Sign(transform.localScale.x);
-        Vector2 rayDirection = new Vector2(facingDirection, 0);
         Vector2 origin = eyesPoint != null ? (Vector2)eyesPoint.position : (Vector2)transform.position;
+        EnemyVision.Dibujar(origin, facingDirection, visionDistance);
 
-        RaycastHit2D hit = Physics2D.Raycast(origin, rayDirection, visionDistance, playerLayer);
-
-        Debug.DrawRay(origin, rayDirection * visionDistance, Color.red);
-
-        if (hit.collider != null)
+        if (EnemyVision.VeAlJugador(origin, facingDirection, visionDistance))
         {
             isChasing = true;
-            playerTransform = hit.transform;
+            playerTransform = EnemyVision.Jugador.transform;
             loseTimer = loseTargetTime;
         }
         else if (isChasing)
@@ -137,10 +133,23 @@ public class PatrolEnemy : MonoBehaviour
     private void ChasePlayer()
     {
         Vector2 targetDirection = (playerTransform.position - transform.position).normalized;
+        // Jugador justo encima o debajo: quieto, sin girarse a cada frame.
+        if (Mathf.Abs(playerTransform.position.x - transform.position.x) < EnemyVision.ZonaMuerta)
+        {
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            return;
+        }
+        FlipSprite(targetDirection.x);
+
+        // Cerca: se planta mirando al jugador y ataca (Update lanza el zarpazo en cuanto acaba el cooldown).
+        // Lejos: lo persigue.
+        if (attack != null && attack.InRange(playerTransform))
+        {
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            return;
+        }
 
         rb.linearVelocity = new Vector2(targetDirection.x * chaseSpeed, rb.linearVelocity.y);
-
-        FlipSprite(targetDirection.x);
     }
 
     private void FlipSprite(float directionX)
@@ -153,6 +162,16 @@ public class PatrolEnemy : MonoBehaviour
         {
             transform.localScale = new Vector3(-Mathf.Abs(initialScale.x), initialScale.y, initialScale.z);
         }
+    }
+
+    /// <summary>EnemyHealth: al recibir un golpe va a por el jugador aunque no lo viera.</summary>
+    private void AlRecibirGolpe()
+    {
+        if (EnemyVision.Jugador == null) return;
+        isChasing = true;
+        playerTransform = EnemyVision.Jugador.transform;
+        loseTimer = loseTargetTime * 2f;
+        FlipSprite(playerTransform.position.x - transform.position.x);
     }
 
     /// <summary>Para usar cuando exista sistema de daño.</summary>

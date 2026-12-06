@@ -33,6 +33,8 @@ namespace _Scripts.Player
         [Header("Muerte")]
         [Tooltip("Escena a la que vuelve al morir (High Concept: se vuelve al Hub y se pierde la run).")]
         [SerializeField] private string hubScene = "Hub";
+        [Tooltip("Segundos de la animación de muerte antes de volver al Hub.")]
+        [SerializeField] private float deathDelay = 1.4f;
 
         [Header("UI antigua (corazones)")]
         [Tooltip("Ya no se usan: la vida se ve en la barra del HUD (HudJugador).")]
@@ -48,6 +50,8 @@ namespace _Scripts.Player
         private int abilityInvulnerable;
         private Rigidbody2D rb;
         private SpriteRenderer[] allSprites;
+        private Animator animator;
+        private bool dying;
 
         public bool IsKnockedBack { get; private set; }
         public bool IsInvulnerable => isInvulnerable || abilityInvulnerable > 0;
@@ -62,6 +66,7 @@ namespace _Scripts.Player
             currentHealth = MaxHealth;
             rb = GetComponent<Rigidbody2D>();
             allSprites = GetComponentsInChildren<SpriteRenderer>(true);
+            animator = GetComponentInChildren<Animator>();
             UpdateHealthUI();
         }
 
@@ -95,6 +100,7 @@ namespace _Scripts.Player
                 return;
             }
 
+            if (animator != null) animator.SetTrigger("hurt");
             StartCoroutine(ApplyKnockback(damageSourcePosition));
             StartCoroutine(InvulnerabilityFlash());
         }
@@ -203,9 +209,27 @@ namespace _Scripts.Player
         /// </summary>
         private void Die()
         {
-            RunState.ResetRun();
-            Time.timeScale = 1f;
+            if (dying) return;
+            dying = true;
+            StartCoroutine(DeathSequence());
+        }
 
+        /// <summary>Animación de muerte: se bloquean los controles, cae al suelo y tras deathDelay vuelve al Hub.</summary>
+        private IEnumerator DeathSequence()
+        {
+            Time.timeScale = 1f;
+            foreach (var mb in GetComponentsInChildren<MonoBehaviour>())
+                if (mb != this && (mb is PlayerMovement || mb.GetType().Name.StartsWith("Player"))) mb.enabled = false;
+            if (rb != null) rb.linearVelocity = new Vector2(0f, Mathf.Min(0f, rb.linearVelocity.y));
+            if (animator != null)
+            {
+                animator.SetBool("walking", false);
+                animator.SetBool("isGrounded", true);
+                animator.SetBool("dead", true);
+            }
+            yield return new WaitForSeconds(deathDelay);
+
+            RunState.ResetRun();
             bool hubInBuild = !string.IsNullOrEmpty(hubScene) && Application.CanStreamedLevelBeLoaded(hubScene);
             if (hubInBuild) SceneManager.LoadScene(hubScene);
             else

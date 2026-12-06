@@ -72,6 +72,9 @@ public class EnemyHealth : MonoBehaviour
 
         stunTimer = hurtStunTime;
         SetBehaviours(false);
+
+        // La IA reacciona al golpe aunque no hubiera visto al jugador (se gira y va a por él).
+        SendMessage("AlRecibirGolpe", SendMessageOptions.DontRequireReceiver);
     }
 
     /// <summary>

@@ -17,19 +17,32 @@ namespace Game.EditorTools
         // vida, daño por contacto (0 = sin EnemyDamage), salta paredes
         private static readonly (string prefab, int vida, int contacto, bool salta)[] Enemigos =
         {
-            ("Enemy_Miron", 3, 1, true),
-            ("Enemy_Oyente", 5, 2, true),
-            ("Enemy_MagoExplosivo", 1, 0, true),
-            ("Enemy_Centinela", 4, 1, true),
+            // Valores del High Concept (Notion): vida y daño de cada enemigo de la Zona 1.
+            ("Enemy_Miron", 20, 10, true),
+            ("Enemy_Oyente", 25, 12, true),
+            ("Enemy_MagoExplosivo", 15, 0, true),
+            ("Enemy_Centinela", 40, 15, true),
         };
 
         [MenuItem("Blood and Essence/Enemigos/Integrar código de combate (vida, daño, salto)")]
         public static void Integrar()
         {
-            foreach (var e in Enemigos) IntegrarPrefab(e.prefab, e.vida, e.contacto, e.salta);
+            IntegrarPrefabs();
             LimpiarEscena();
             AssetDatabase.SaveAssets();
             Debug.Log("[IntegrarEnemigos] listo");
+        }
+
+        /// <summary>Solo quita de la escena los componentes repetidos (no toca los prefabs).</summary>
+        [MenuItem("Blood and Essence/Enemigos/Quitar componentes repetidos en la Zona 1")]
+        public static void SoloLimpiarEscena()
+        {
+            LimpiarEscena();
+        }
+
+        private static void IntegrarPrefabs()
+        {
+            foreach (var e in Enemigos) IntegrarPrefab(e.prefab, e.vida, e.contacto, e.salta);
         }
 
         private static void IntegrarPrefab(string nombre, int vida, int contacto, bool salta)
@@ -110,6 +123,23 @@ namespace Game.EditorTools
             return go.transform;
         }
 
+        /// <summary>Si la copia de la escena tenía puntos de patrulla colocados en la sala, los pasa a la del prefab.</summary>
+        private static void CopiarPuntosDePatrulla(Component duplicado, GameObject inst)
+        {
+            if (!(duplicado is PatrolEnemy)) return;
+            var origen = new SerializedObject(duplicado);
+            var destino = inst.GetComponents<PatrolEnemy>().FirstOrDefault(p => p != duplicado);
+            if (destino == null) return;
+            var so = new SerializedObject(destino);
+            foreach (string campo in new[] { "pointA", "pointB" })
+            {
+                var valor = origen.FindProperty(campo).objectReferenceValue;
+                if (valor != null) so.FindProperty(campo).objectReferenceValue = valor;
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+            Debug.Log($"[IntegrarEnemigos] {inst.name}: puntos de patrulla de la escena pasados a la IA del prefab");
+        }
+
         private static void LimpiarEscena()
         {
             var scene = EditorSceneManager.OpenScene(Escena, OpenSceneMode.Single);
@@ -120,9 +150,20 @@ namespace Game.EditorTools
                              .Select(t => t.gameObject)
                              .Where(PrefabUtility.IsOutermostPrefabInstanceRoot))
                 {
+                    // Componentes añadidos en la escena que ya vienen en el prefab (código de combate de Angel,
+                    // IA antigua duplicada...): dos copias moverían y atacarían a la vez.
                     var added = PrefabUtility.GetAddedComponents(inst)
-                        .Where(a => a.instanceComponent is EnemyHealth || a.instanceComponent is EnemyDamage || a.instanceComponent is EnemyJump)
+                        .Where(a => a.instanceComponent is MonoBehaviour mb &&
+                                    inst.GetComponents(mb.GetType()).Length > 1)
                         .ToList();
+                    // Física añadida en la escena a un enemigo (Rigidbody2D repetido, colliders de la escala
+                    // antigua que sobresalen por debajo de los pies y lo dejan flotando): manda la del prefab.
+                    if (inst.layer == LayerMask.NameToLayer("Enemy"))
+                        added.AddRange(PrefabUtility.GetAddedComponents(inst)
+                            .Where(a => a.instanceComponent is Rigidbody2D ||
+                                        (a.instanceComponent is Collider2D c && !c.isTrigger)));
+                    foreach (var a in added)
+                        CopiarPuntosDePatrulla(a.instanceComponent, inst);
                     foreach (var a in added)
                     {
                         Debug.Log($"[IntegrarEnemigos] quitado de escena: {inst.name}.{a.instanceComponent.GetType().Name}");
