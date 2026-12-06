@@ -1,9 +1,22 @@
+using Game.Progress;
 using UnityEngine;
 
 namespace _Scripts.Player
 {
+    /// <summary>
+    /// Ataque con la X (mantener y soltar = ataque cargado).
+    /// Con "Usar arma equipada" el daño, la velocidad y el alcance salen del arma de la run (EquipmentStats):
+    /// golpe normal = daño del arma, cargado = daño × "Multiplicador cargado". Con el arma rota (0 hits) hace
+    /// la mitad de daño hasta repararla en la Forja.
+    /// </summary>
     public class PlayerAttack : MonoBehaviour
     {
+        [Header("Arma equipada (High Concept)")]
+        [Tooltip("Tomar daño, velocidad y alcance del arma comprada. Si está apagado se usan los valores de abajo.")]
+        [SerializeField] private bool useEquippedWeapon = true;
+        [Tooltip("El ataque cargado hace el daño del arma por este número.")]
+        [SerializeField] private int heavyMultiplier = 3;
+
         [Header("Weapon State")]
         [SerializeField] private bool hasSword = false;
         [SerializeField] private SwordHitbox swordHitbox;
@@ -170,6 +183,16 @@ namespace _Scripts.Player
             attackTimer = 0f;
             if (hitboxOpen && swordHitbox != null) swordHitbox.DisableHitbox();
             hitboxOpen = false;
+
+            if (useEquippedWeapon)
+            {
+                EquipmentStats.WeaponStats weapon = EquipmentStats.CurrentWeapon;
+                bool heavy = animTrigger == "attackHeavy";
+                damage = heavy ? weapon.Damage * heavyMultiplier : weapon.Damage;
+                if (RunState.WeaponHits <= 0) damage = Mathf.Max(1, Mathf.CeilToInt(damage * 0.5f));
+                cooldownTimer = cooldown * weapon.Cooldown;
+                if (swordHitbox != null) swordHitbox.SetReach(weapon.ReachX, weapon.ReachY);
+            }
 
             if (swordHitbox != null)
             {

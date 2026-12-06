@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Game.Progress
 {
@@ -33,6 +34,14 @@ namespace Game.Progress
         /// <summary>Mejora de la Forja: la siguiente poción cura o dura un 50 % más.</summary>
         public static bool PotionBoost { get; private set; }
 
+        /// <summary>Vida máxima extra de la Poción de vida temporal. Dura hasta salir de la zona (escena).</summary>
+        public static int TempMaxHealth { get; private set; }
+        private static string _tempMaxHealthScene;
+
+        /// <summary>Orden en que salen las pociones en los 3 huecos del HUD.</summary>
+        public static readonly string[] PotionOrder =
+            { "pocion_vida", "pocion_corrupcion", "pocion_vida_temporal", "pocion_escudo", "aceite_fuego" };
+
         private static readonly Dictionary<string, int> Potions = new Dictionary<string, int>();
 
         public static int PotionCount(string id) => Potions.TryGetValue(id, out int n) ? n : 0;
@@ -59,6 +68,34 @@ namespace Game.Progress
             Crystals -= amount;
             Changed?.Invoke();
             return true;
+        }
+
+        /// <summary>Las pociones que lleva, una por hueco (como mucho 3), en el orden de PotionOrder.</summary>
+        public static List<string> PotionSlots()
+        {
+            var slots = new List<string>(MaxPotions);
+            foreach (string id in PotionOrder)
+                for (int i = 0; i < PotionCount(id); i++) slots.Add(id);
+            // Pociones que no están en PotionOrder (añadidas al catálogo después).
+            foreach (KeyValuePair<string, int> pair in Potions)
+                if (System.Array.IndexOf(PotionOrder, pair.Key) < 0)
+                    for (int i = 0; i < pair.Value; i++) slots.Add(pair.Key);
+            return slots;
+        }
+
+        public static void AddTempMaxHealth(int amount)
+        {
+            TempMaxHealth += Mathf.Max(0, amount);
+            _tempMaxHealthScene = SceneManager.GetActiveScene().name;
+            Changed?.Invoke();
+        }
+
+        /// <summary>Quita la vida temporal si ya no estamos en la zona donde se tomó la poción.</summary>
+        public static void ClearTempMaxHealthIfLeftZone()
+        {
+            if (TempMaxHealth <= 0 || _tempMaxHealthScene == SceneManager.GetActiveScene().name) return;
+            TempMaxHealth = 0;
+            Changed?.Invoke();
         }
 
         public static bool AddPotion(string id)
@@ -128,6 +165,7 @@ namespace Game.Progress
             Crystals = 0;
             Potions.Clear();
             PotionBoost = false;
+            TempMaxHealth = 0;
             WeaponId = "espada_sangre";
             WeaponMaxHits = WeaponHits = 60;
             ArmorId = "armadura_sangre";

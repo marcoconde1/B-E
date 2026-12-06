@@ -917,6 +917,7 @@ GameObject:
   - component: {fileID: 3052239263171723795}
   - component: {fileID: 1149623735502680358}
   - component: {fileID: 4325992296269256666}
+  - component: {fileID: 2150307408143534109}
   m_Layer: 6
   m_Name: Enemy_Oyente
   m_TagString: Untagged
@@ -1097,7 +1098,7 @@ MonoBehaviour:
   hitPoint: {fileID: 1278158892749309976}
   hitRadius: 0.36148065
   hitForce: 7
-  damage: 1
+  damage: 12
   animator: {fileID: 8422857154850486109}
 --- !u!114 &3052239263171723795
 MonoBehaviour:
@@ -1111,7 +1112,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 112cc24a802c2ac479a03f2a07083580, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 5
+  maxHealth: 25
   hurtStunTime: 0.3
   deathDuration: 0.45
 --- !u!114 &1149623735502680358
@@ -1126,7 +1127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 364c4cf9197cbf14490024d4ba272e7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDamage
-  contactDamage: 2
+  contactDamage: 12
 --- !u!114 &4325992296269256666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1148,3 +1149,19 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 256
+--- !u!114 &2150307408143534109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8422857154850486107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae13842749f3e464d9e7e4b83fcabb42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Loot.EnemyLoot
+  _crystals: 5
+  _crystalsPerPiece: 5
+  _crystalPrefab: {fileID: 7209523251765130551, guid: 2d23eee382bdea741a4cf88a1723359f, type: 3}
+  _spawnHeight: 0.5

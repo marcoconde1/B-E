@@ -1,46 +1,93 @@
+using System;
 using System.Collections;
+using Game.Progress;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace _Scripts.Player
 {
+    /// <summary>
+    /// Vida del jugador en puntos (High Concept): 100 de base, +20 por nivel de Vitalidad (Altares) y la Poción de
+    /// vida temporal (+25 hasta salir de la zona).
+    ///
+    /// Al recibir un golpe, en este orden:
+    ///   1. Si hay escudo (Poción de escudo), lo gasta y no recibe daño.
+    ///   2. La armadura quita su porcentaje (si le quedan hits) y pierde 1 hit.
+    ///   3. Resta la vida, empuja y parpadea (invulnerable un momento).
+    /// Al morir vuelve al Hub y se pierde la run (RunState.ResetRun); las Esencias se conservan.
+    /// </summary>
     public class PlayerHealth : MonoBehaviour
     {
-        [Header("Health Settings")]
-        [SerializeField] private int maxHealth = 5;
+        [Header("Vida")]
+        [Tooltip("Usar la vida del High Concept (100 + Vitalidad). Si está apagado se usa \"Vida máxima fija\".")]
+        [SerializeField] private bool useProgressHealth = true;
+        [Tooltip("Solo si no se usa la vida del High Concept.")]
+        [SerializeField] private int maxHealth = 100;
+
+        [Header("Golpes")]
         [SerializeField] private float invulnerabilityDuration = 1.2f;
         [SerializeField] private float knockbackForce = 8f;
         [SerializeField] private float knockbackDuration = 0.2f;
 
-        [Header("UI")]
+        [Header("Muerte")]
+        [Tooltip("Escena a la que vuelve al morir (High Concept: se vuelve al Hub y se pierde la run).")]
+        [SerializeField] private string hubScene = "Hub";
+
+        [Header("UI antigua (corazones)")]
+        [Tooltip("Ya no se usan: la vida se ve en la barra del HUD (HudJugador).")]
         [SerializeField] private Image[] healthIcons;
+
+        /// <summary>Se lanza cuando cambia la vida, la vida máxima o el escudo.</summary>
+        public event Action Changed;
+        /// <summary>Daño que entró de verdad (después de escudo y armadura).</summary>
+        public event Action<int> Damaged;
 
         private int currentHealth;
         private bool isInvulnerable;
+        private int abilityInvulnerable;
         private Rigidbody2D rb;
         private SpriteRenderer[] allSprites;
 
         public bool IsKnockedBack { get; private set; }
-        public bool IsInvulnerable => isInvulnerable;
+        public bool IsInvulnerable => isInvulnerable || abilityInvulnerable > 0;
         public bool IsDead => currentHealth <= 0;
         public int CurrentHealth => currentHealth;
-        public int MaxHealth => maxHealth;
+        public int MaxHealth => useProgressHealth ? PlayerProgress.MaxHealth + RunState.TempMaxHealth : maxHealth;
+        public bool HasShield { get; private set; }
 
         private void Awake()
         {
-            currentHealth = maxHealth;
+            RunState.ClearTempMaxHealthIfLeftZone();
+            currentHealth = MaxHealth;
             rb = GetComponent<Rigidbody2D>();
             allSprites = GetComponentsInChildren<SpriteRenderer>(true);
             UpdateHealthUI();
         }
 
+        // ------------------------------------------------------------------ recibir daño
+
         public void TakeDamage(int damage, Vector2 damageSourcePosition)
         {
-            if (isInvulnerable || currentHealth <= 0) return;
+            if (IsInvulnerable || currentHealth <= 0 || damage <= 0) return;
 
-            currentHealth = Mathf.Max(0, currentHealth - damage);
+            if (HasShield)
+            {
+                HasShield = false;
+                Changed?.Invoke();
+                StartCoroutine(InvulnerabilityFlash());
+                return;
+            }
+
+            // Armadura: quita su porcentaje mientras le queden hits; cada golpe recibido gasta 1.
+            float protection = EquipmentStats.CurrentProtection;
+            if (RunState.ArmorHits > 0) RunState.UseArmorHit();
+            int finalDamage = Mathf.Max(1, Mathf.RoundToInt(damage * (1f - protection)));
+
+            currentHealth = Mathf.Max(0, currentHealth - finalDamage);
             UpdateHealthUI();
+            Damaged?.Invoke(finalDamage);
+            Changed?.Invoke();
 
             if (currentHealth <= 0)
             {
@@ -51,6 +98,44 @@ namespace _Scripts.Player
             StartCoroutine(ApplyKnockback(damageSourcePosition));
             StartCoroutine(InvulnerabilityFlash());
         }
+
+        // ------------------------------------------------------------------ curar y efectos
+
+        /// <summary>Recupera vida sin pasar del máximo. Devuelve cuánto curó.</summary>
+        public int Heal(int amount)
+        {
+            if (IsDead || amount <= 0) return 0;
+            int before = currentHealth;
+            currentHealth = Mathf.Min(MaxHealth, currentHealth + amount);
+            UpdateHealthUI();
+            Changed?.Invoke();
+            return currentHealth - before;
+        }
+
+        public bool IsFull => currentHealth >= MaxHealth;
+
+        /// <summary>Poción de vida temporal: sube el máximo hasta salir de la zona y cura lo mismo.</summary>
+        public void AddTemporaryMaxHealth(int amount)
+        {
+            RunState.AddTempMaxHealth(amount);
+            currentHealth = Mathf.Min(MaxHealth, currentHealth + amount);
+            Changed?.Invoke();
+        }
+
+        /// <summary>Poción de escudo: anula por completo el siguiente golpe.</summary>
+        public void GiveShield()
+        {
+            HasShield = true;
+            Changed?.Invoke();
+        }
+
+        /// <summary>Invulnerable mientras dure una habilidad (Embestida). Llamar con true al empezar y false al terminar.</summary>
+        public void SetAbilityInvulnerable(bool on)
+        {
+            abilityInvulnerable = Mathf.Max(0, abilityInvulnerable + (on ? 1 : -1));
+        }
+
+        // ------------------------------------------------------------------ interno
 
         private IEnumerator ApplyKnockback(Vector2 sourcePosition)
         {
@@ -100,22 +185,34 @@ namespace _Scripts.Player
             }
         }
 
+        // Corazones antiguos: si siguen asignados, se ve uno por cada 20 de vida.
         private void UpdateHealthUI()
         {
             if (healthIcons == null || healthIcons.Length == 0) return;
 
+            int hearts = Mathf.CeilToInt(currentHealth / 20f);
             for (int i = 0; i < healthIcons.Length; i++)
             {
-                if (healthIcons[i] != null)
-                {
-                    healthIcons[i].enabled = i < currentHealth;
-                }
+                if (healthIcons[i] != null) healthIcons[i].enabled = i < hearts;
             }
         }
 
+        /// <summary>
+        /// Vuelve al Hub: se pierden los Cristales, las pociones y el equipo de la run (RunState.ResetRun).
+        /// Las Esencias y lo comprado en los Altares se conservan (PlayerProgress).
+        /// </summary>
         private void Die()
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            RunState.ResetRun();
+            Time.timeScale = 1f;
+
+            bool hubInBuild = !string.IsNullOrEmpty(hubScene) && Application.CanStreamedLevelBeLoaded(hubScene);
+            if (hubInBuild) SceneManager.LoadScene(hubScene);
+            else
+            {
+                Debug.LogWarning($"PlayerHealth: la escena '{hubScene}' no está en Build Settings; se recarga la actual.");
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            }
         }
     }
 }

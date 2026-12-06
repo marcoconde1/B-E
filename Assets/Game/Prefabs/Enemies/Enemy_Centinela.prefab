@@ -1351,6 +1351,8 @@ GameObject:
   - component: {fileID: 9023851902353315385}
   - component: {fileID: 3216819209365628410}
   - component: {fileID: 3184200246891444128}
+  - component: {fileID: 3563142261711027433}
+  - component: {fileID: 1726419512887537025}
   m_Layer: 6
   m_Name: Enemy_Centinela
   m_TagString: Untagged
@@ -1535,7 +1537,7 @@ MonoBehaviour:
   hitPoint: {fileID: 4584309523252449733}
   hitRadius: 0.5783691
   hitForce: 10
-  damage: 1
+  damage: 15
   animator: {fileID: 8422857154850486109}
 --- !u!114 &9023851902353315385
 MonoBehaviour:
@@ -1546,12 +1548,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 8422857154850486107}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 112cc24a802c2ac479a03f2a07083580, type: 3}
+  m_Script: {fileID: 11500000, guid: ae13842749f3e464d9e7e4b83fcabb42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 4
-  hurtStunTime: 0.3
-  deathDuration: 0.45
+  _crystals: 20
+  _crystalsPerPiece: 5
+  _crystalPrefab: {fileID: 7209523251765130551, guid: 2d23eee382bdea741a4cf88a1723359f, type: 3}
+  _spawnHeight: 0.5
 --- !u!114 &3216819209365628410
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1564,7 +1567,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 364c4cf9197cbf14490024d4ba272e7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDamage
-  contactDamage: 1
+  contactDamage: 15
 --- !u!114 &3184200246891444128
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1586,3 +1589,31 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 256
+--- !u!114 &3563142261711027433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8422857154850486107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 364c4cf9197cbf14490024d4ba272e7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  contactDamage: 15
+--- !u!114 &1726419512887537025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8422857154850486107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 112cc24a802c2ac479a03f2a07083580, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  maxHealth: 40
+  hurtStunTime: 0.3
+  deathDuration: 0.45

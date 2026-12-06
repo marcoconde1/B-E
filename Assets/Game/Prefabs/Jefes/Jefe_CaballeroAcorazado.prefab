@@ -846,6 +846,8 @@ MonoBehaviour:
   vidaMaxima: 300
   dano: 20
   esencias: 6
+  esenciaPrefab: {fileID: 8386793794685887669, guid: df208a72f34c37a48b6d358ddf5c9711, type: 3}
+  alturaEsencias: 1.5
   animator: {fileID: 8414311521176848667}
   playerLayer:
     serializedVersion: 2
@@ -862,12 +864,14 @@ MonoBehaviour:
   offsetGolpe: {x: 2.3, y: 0.8}
   tamanoGolpe: {x: 2.2, y: 1.6}
   empujeGolpe: {x: 10, y: 8}
+  corazonesGolpe: 2
   ondaChoque:
   - {fileID: 21300000, guid: a630895d8dcd04d2c9bc47ccba0ca563, type: 3}
   - {fileID: 21300000, guid: b9fcad7809ae34a7ca3e2832754a2445, type: 3}
   - {fileID: 21300000, guid: f9f8707d7acca4c7091c67aaed23a304, type: 3}
   velocidadOnda: 7
   empujeOnda: {x: 7, y: 9}
+  corazonesOnda: 1
   distanciaMinEmbestida: 3.25
   velocidadEmbestida: 7
   velocidadNaturalCarrera: 3.25
@@ -875,6 +879,7 @@ MonoBehaviour:
   duracionMaxCarrera: 4
   tamanoEmbestida: {x: 1.15, y: 2.6}
   empujeEmbestida: {x: 13, y: 7}
+  corazonesEmbestida: 1
   tiempoAturdido: 2.5
   umbralFase2: 0.5
   multiplicadorFase2: 1.4

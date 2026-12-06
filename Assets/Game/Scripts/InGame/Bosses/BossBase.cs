@@ -1,4 +1,5 @@
 using System.Collections;
+using Game.Loot;
 using Game.Progress;
 using UnityEngine;
 using _Scripts.Player;
@@ -11,10 +12,11 @@ using _Scripts.Player;
 /// del Animator con su mismo nombre (reposo, caminar, dano, muerte...) y se reproducen con Play().
 ///
 /// Vida y daño siguen el documento de diseño:
-///   - Sus golpes quitan corazones con PlayerHealth (parpadeo de invulnerabilidad y muerte incluidos) y empujan
-///     al jugador. La vida del jugador va en corazones (5), así que cada ataque lleva su daño en corazones.
-///   - RecibirDano() ya funciona (fase 2, muerte y Esencias), pero el ataque del jugador aún no lo llama. Para
-///     probarlo, usa el menú contextual del componente (clic derecho en el título): "Prueba: recibir 50 de daño".
+///   - Sus golpes quitan vida con PlayerHealth (parpadeo de invulnerabilidad y muerte incluidos) y empujan
+///     al jugador. La vida del jugador va en puntos (100 de base), así que cada ataque lleva su daño en puntos.
+///   - RecibirDano() lo llama la espada del jugador (SwordHitbox) con su daño actual. También se puede probar con
+///     el menú contextual del componente (clic derecho en el título): "Prueba: recibir 50 de daño".
+///   - Al morir suelta sus Esencias como objetos flotantes (Botin_Esencia); si no tiene prefab, se suman directo.
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
 public abstract class BossBase : MonoBehaviour
@@ -22,10 +24,14 @@ public abstract class BossBase : MonoBehaviour
     [Header("Datos (documento de diseño)")]
     [SerializeField] protected string nombre = "Jefe";
     [SerializeField] protected float vidaMaxima = 250f;
-    [Tooltip("Daño del documento de diseño (sobre 100 de vida). En el juego cada ataque quita corazones: ver sus campos.")]
+    [Tooltip("Daño del documento de diseño (sobre 100 de vida). Cada ataque tiene su propio daño: ver sus campos.")]
     [SerializeField] protected float dano = 15f;
     [Tooltip("Esencias de los Caídos que da al morir.")]
     [SerializeField] protected int esencias = 3;
+    [Tooltip("Prefab Botin_Esencia que suelta al morir (una pieza por Esencia). Vacío = se suman directamente.")]
+    [SerializeField] protected CurrencyPickup esenciaPrefab;
+    [Tooltip("Altura desde el pivote del jefe a la que aparecen las Esencias.")]
+    [SerializeField] protected float alturaEsencias = 1.5f;
 
     [Header("Referencias")]
     [SerializeField] protected Animator animator;
@@ -92,7 +98,10 @@ public abstract class BossBase : MonoBehaviour
 
     // ------------------------------------------------------------------ daño y muerte
 
-    public void RecibirDano(float cantidad)
+    public void RecibirDano(float cantidad) => RecibirDano(cantidad, true);
+
+    /// <summary>Con reaccionar = false no reproduce "dano" (quemadura y otros daños por segundo).</summary>
+    public void RecibirDano(float cantidad, bool reaccionar)
     {
         if (Muerto || cantidad <= 0f) return;
         if (!Activo) Activar(arena);
@@ -105,7 +114,7 @@ public abstract class BossBase : MonoBehaviour
         }
 
         AlRecibirDano();
-        if (!enAccion) StartCoroutine(ReaccionDano());
+        if (reaccionar && !enAccion) StartCoroutine(ReaccionDano());
     }
 
     /// <summary>Para cambios de fase (por ejemplo, el Caballero al 50 % de vida).</summary>
@@ -128,8 +137,8 @@ public abstract class BossBase : MonoBehaviour
         Reproducir("muerte");
         foreach (Collider2D c in GetComponentsInChildren<Collider2D>())
             if (c.isTrigger) c.enabled = false;
-        PlayerProgress.AddEssences(esencias);
-        Debug.Log($"{nombre} derrotado: +{esencias} Esencias (total {PlayerProgress.Essences}).");
+        CurrencyPickup.Spawn(esenciaPrefab, transform.position + Vector3.up * alturaEsencias, esencias, 1, Currency.Esencias);
+        Debug.Log($"{nombre} derrotado: suelta {esencias} Esencias."); 
         Murio?.Invoke();
     }
 
@@ -221,7 +230,7 @@ public abstract class BossBase : MonoBehaviour
 
     /// <summary>
     /// Golpe en un rectángulo delante del jefe (offsetX hacia donde mira). Si alcanza al jugador le quita
-    /// "corazones" y lo empuja. Devuelve true si le dio.
+    /// "dano" puntos de vida y lo empuja. Devuelve true si le dio.
     /// </summary>
     protected bool Golpear(float offsetX, float offsetY, Vector2 tamano, int corazones, Vector2 empuje)
     {
@@ -237,7 +246,7 @@ public abstract class BossBase : MonoBehaviour
     }
 
     /// <summary>
-    /// Daña y empuja al jugador. Primero PlayerHealth (corazones, parpadeo, muerte) y luego el empujón del jefe,
+    /// Daña y empuja al jugador. Primero PlayerHealth (vida, armadura, parpadeo, muerte) y luego el empujón del jefe,
     /// que sustituye al retroceso genérico. Si el jugador está parpadeando (invulnerable) no le pasa nada.
     /// Devuelve true si el golpe contó.
     /// </summary>

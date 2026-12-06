@@ -31,7 +31,7 @@ namespace Game.EditorTools
             "Assets/Game/Sprites/Scenary/Zona1", "Assets/Game/Sprites/Scenary/Zona2",
             "Assets/Game/Sprites/Scenary/Hub_SantuarioResurreccion",
             "Assets/Game/Sprites/Player", "Assets/Game/Sprites/Enemies", "Assets/Game/Sprites/NPC",
-            "Assets/Game/Sprites/Jefes", "Assets/Game/Sprites/VFX",
+            "Assets/Game/Sprites/Jefes", "Assets/Game/Sprites/VFX", "Assets/Game/Sprites/Botin",
         };
 
         private static readonly string[] Scenes =

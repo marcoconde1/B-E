@@ -23,6 +23,9 @@ public class EnemyHealth : MonoBehaviour
     private SpriteRenderer[] renderers;
 
     public bool IsDead { get; private set; }
+
+    /// <summary>Se lanza una vez al morir por daño (EnemyLoot lo usa para soltar Cristales).</summary>
+    public event System.Action Died;
     public bool IsStunned => stunTimer > 0f;
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
@@ -69,6 +72,33 @@ public class EnemyHealth : MonoBehaviour
 
         stunTimer = hurtStunTime;
         SetBehaviours(false);
+    }
+
+    /// <summary>
+    /// Daño sin empuje ni aturdimiento (quemadura del Aceite de fuego). Hace parpadear al enemigo en rojo.
+    /// </summary>
+    public void TakeDotDamage(int damage)
+    {
+        if (IsDead || damage <= 0) return;
+        currentHealth -= damage;
+        if (currentHealth <= 0)
+        {
+            Die();
+            return;
+        }
+        dotFlashTimer = 0.12f;
+    }
+
+    private float dotFlashTimer;
+
+    private void LateUpdate()
+    {
+        if (IsDead || dotFlashTimer <= 0f) return;
+        dotFlashTimer -= Time.deltaTime;
+        if (renderers == null) renderers = GetComponentsInChildren<SpriteRenderer>();
+        Color tint = dotFlashTimer > 0f ? new Color(1f, 0.55f, 0.35f, 1f) : Color.white;
+        foreach (SpriteRenderer r in renderers)
+            if (r != null) r.color = new Color(tint.r, tint.g, tint.b, r.color.a);
     }
 
     private void Update()
@@ -126,6 +156,8 @@ public class EnemyHealth : MonoBehaviour
             rb.linearVelocity = Vector2.zero;
             rb.bodyType = RigidbodyType2D.Kinematic;
         }
+
+        Died?.Invoke();
 
         renderers = GetComponentsInChildren<SpriteRenderer>();
         deathTimer = deathDuration;

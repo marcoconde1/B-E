@@ -80,10 +80,12 @@ namespace Game.Progress
                     "Recupera 40 de vida.", 25),
                 new MerchantItem("pocion_corrupcion", "Poción de corrupción", MerchantItemKind.Pocion,
                     "Recupera 30 de corrupción.", 20),
+                new MerchantItem("pocion_vida_temporal", "Poción de vida temporal", MerchantItemKind.Pocion,
+                    "+25 de vida máxima hasta el final de la zona.", 50),
                 new MerchantItem("pocion_escudo", "Poción de escudo", MerchantItemKind.Pocion,
                     "Anula por completo el siguiente golpe recibido.", 40),
                 new MerchantItem("aceite_fuego", "Aceite de fuego", MerchantItemKind.Pocion,
-                    "Tu arma quema a los enemigos durante 20 s.", 35),
+                    "Tu arma quema durante 30 s: +5 de daño y quemadura de 2 por segundo durante 3 s.", 35),
 
                 new MerchantItem("espada_sangre", "Espada de sangre", MerchantItemKind.Arma,
                     "El arma inicial del guerrero.", 0, 60, forSale: false),
