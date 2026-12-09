@@ -69,6 +69,8 @@ namespace _Scripts.Player
             animator = GetComponentInChildren<Animator>();
             UpdateHealthUI();
         }
+        
+        
 
         // ------------------------------------------------------------------ recibir daño
 
@@ -103,6 +105,19 @@ namespace _Scripts.Player
             if (animator != null) animator.SetTrigger("hurt");
             StartCoroutine(ApplyKnockback(damageSourcePosition));
             StartCoroutine(InvulnerabilityFlash());
+        }
+        
+        public void InstantKill()
+        {
+            if (currentHealth <= 0 || dying) return;
+
+            int damageDealt = currentHealth;
+            HasShield = false;
+            currentHealth = 0;
+            UpdateHealthUI();
+            Damaged?.Invoke(damageDealt);
+            Changed?.Invoke();
+            Die();
         }
 
         // ------------------------------------------------------------------ curar y efectos

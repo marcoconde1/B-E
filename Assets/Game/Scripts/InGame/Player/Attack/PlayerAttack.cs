@@ -1,49 +1,102 @@
-using Game.Progress;
+using System;
+using System.Collections;
 using UnityEngine;
 
 namespace _Scripts.Player
 {
-    /// <summary>
-    /// Ataque con la X (mantener y soltar = ataque cargado).
-    /// Con "Usar arma equipada" el daño, la velocidad y el alcance salen del arma de la run (EquipmentStats):
-    /// golpe normal = daño del arma, cargado = daño × "Multiplicador cargado". Con el arma rota (0 hits) hace
-    /// la mitad de daño hasta repararla en la Forja.
-    /// </summary>
+    public enum WeaponType
+    {
+        Sword,
+        TwinDaggers,
+        Scythe,
+        Axe,
+        Spear
+    }
+
+    [Serializable]
+    public class WeaponConfig
+    {
+        public string weaponName = "Espada";
+        public WeaponType weaponType = WeaponType.Sword;
+        public Sprite weaponIcon;
+        public GameObject[] handVisualObjects;
+        public float chargeTimeRequired = 1.5f;
+        public Color chargedTintColor = new Color(1f, 0.9f, 0.4f, 1f);
+
+        [Header("Hitbox Override")]
+        public bool useCustomHitbox = false;
+        public Vector2 hitboxOffset = new Vector2(0.8f, 0f);
+        public Vector2 hitboxSize = new Vector2(1.2f, 1f);
+
+        [Header("Light Combo")]
+        public int lightDamage = 1;
+        public float lightCooldown = 0.28f;
+        public float lightKnockback = 4f;
+        public float comboResetTime = 0.9f;
+        public Vector2 lightHitWindow1 = new Vector2(0.08f, 0.25f);
+        public Vector2 lightHitWindow2 = new Vector2(0.08f, 0.25f);
+
+        [Header("Heavy Charged Attack")]
+        public int heavyDamage = 3;
+        public float heavyCooldown = 0.7f;
+        public float heavyKnockback = 10f;
+        public Vector2 heavyHitWindow = new Vector2(0.15f, 0.32f);
+        public int heavyHitCount = 1;
+        public float heavyMultiHitInterval = 0.12f;
+        public float heavyForwardImpulse = 0f;
+    }
+
     public class PlayerAttack : MonoBehaviour
     {
-        [Header("Arma equipada (High Concept)")]
-        [Tooltip("Tomar daño, velocidad y alcance del arma comprada. Si está apagado se usan los valores de abajo.")]
-        [SerializeField] private bool useEquippedWeapon = true;
-        [Tooltip("El ataque cargado hace el daño del arma por este número.")]
-        [SerializeField] private int heavyMultiplier = 3;
-
-        [Header("Weapon State")]
-        [SerializeField] private bool hasSword = false;
+        [Header("References")]
         [SerializeField] private SwordHitbox swordHitbox;
         [SerializeField] private Animator animator;
 
-        [Header("Charge Settings")]
+        [Header("Controls & Charge Settings")]
+        [SerializeField] private KeyCode attackKey = KeyCode.X;
+        [SerializeField] private KeyCode switchWeaponKey = KeyCode.A;
         [SerializeField] private float chargeAnimDelay = 0.15f;
-        [SerializeField] private float chargeTimeRequired = 1.5f;
-        [SerializeField] private Color chargedTintColor = new Color(1f, 0.9f, 0.4f, 1f);
+        [SerializeField] private float attackInputBuffer = 0.18f;
 
-        [Header("Attack 1 - Light Slash")]
-        [SerializeField] private int lightDamage = 1;
-        [SerializeField] private float lightCooldown = 0.35f;
-        [SerializeField] private float lightKnockback = 4f;
+        [Header("Weapon Configurations")]
+        [SerializeField] private WeaponConfig swordConfig = new WeaponConfig
+        {
+            weaponName = "Espada",
+            weaponType = WeaponType.Sword,
+            chargeTimeRequired = 1.5f,
+            lightDamage = 1,
+            lightCooldown = 0.28f,
+            lightKnockback = 4f,
+            comboResetTime = 0.9f,
+            lightHitWindow1 = new Vector2(0.08f, 0.25f),
+            lightHitWindow2 = new Vector2(0.08f, 0.25f),
+            heavyDamage = 3,
+            heavyCooldown = 0.7f,
+            heavyKnockback = 10f,
+            heavyHitWindow = new Vector2(0.15f, 0.32f),
+            heavyHitCount = 1,
+            heavyMultiHitInterval = 0.12f,
+            heavyForwardImpulse = 0f
+        };
 
-        [Header("Attack 2 - Charged Slash")]
-        [SerializeField] private int heavyDamage = 3;
-        [SerializeField] private float heavyCooldown = 0.7f;
-        [SerializeField] private float heavyKnockback = 10f;
+        [SerializeField] private WeaponConfig[] extraWeapons;
 
-        [Header("Ventana de golpe (segundos desde que empieza el ataque)")]
-        [SerializeField] private Vector2 lightHitWindow = new Vector2(0.08f, 0.25f);
-        [SerializeField] private Vector2 heavyHitWindow = new Vector2(0.15f, 0.32f);
+        public event Action<WeaponConfig[], int> OnInventoryChanged;
 
+        private readonly WeaponConfig[] inventorySlots = new WeaponConfig[2];
+        private int activeSlotIndex = 0;
+        private int pickupsInRange = 0;
+
+        private Rigidbody2D rb;
+        private BoxCollider2D hitboxCollider;
+        private Vector2 defaultHitboxOffset;
+        private Vector2 defaultHitboxSize;
         private SpriteRenderer[] allSprites;
         private Color[] originalColors;
         private float cooldownTimer;
+        private float comboResetTimer;
+        private float inputBufferTimer;
+        private int comboStep;
         private float chargeTimer;
         private bool isCharging;
         private bool isChargeAnimPlaying;
@@ -51,10 +104,33 @@ namespace _Scripts.Player
         private float attackTimer = -1f;
         private Vector2 currentHitWindow;
         private bool hitboxOpen;
+        private Coroutine multiHitCoroutine;
+
+        public WeaponType CurrentWeapon => GetActiveConfig().weaponType;
+        public WeaponConfig[] InventorySlots => inventorySlots;
+        public int ActiveSlotIndex => activeSlotIndex;
+
+        private void Awake()
+        {
+            inventorySlots[0] = swordConfig;
+            inventorySlots[1] = null;
+            activeSlotIndex = 0;
+        }
 
         private void Start()
         {
+            rb = GetComponent<Rigidbody2D>();
             if (swordHitbox == null) swordHitbox = GetComponentInChildren<SwordHitbox>(true);
+
+            if (swordHitbox != null)
+            {
+                hitboxCollider = swordHitbox.GetComponent<BoxCollider2D>();
+                if (hitboxCollider != null)
+                {
+                    defaultHitboxOffset = hitboxCollider.offset;
+                    defaultHitboxSize = hitboxCollider.size;
+                }
+            }
 
             allSprites = GetComponentsInChildren<SpriteRenderer>(true);
             originalColors = new Color[allSprites.Length];
@@ -63,11 +139,147 @@ namespace _Scripts.Player
             {
                 originalColors[i] = allSprites[i].color;
             }
+
+            ApplyActiveWeaponState();
+        }
+
+        public void SetPickupInRange(bool inRange)
+        {
+            pickupsInRange = Mathf.Max(0, pickupsInRange + (inRange ? 1 : -1));
         }
 
         public void EquipSword()
         {
-            hasSword = true;
+            inventorySlots[0] = swordConfig;
+            activeSlotIndex = 0;
+            ApplyActiveWeaponState();
+        }
+
+        public bool TryPickupWeapon(WeaponType newWeaponType, out WeaponConfig droppedWeapon)
+        {
+            droppedWeapon = null;
+            WeaponConfig newConfig = FindConfigByType(newWeaponType);
+            if (newConfig == null) return false;
+
+            if (inventorySlots[0] != null && inventorySlots[0].weaponType == newWeaponType)
+            {
+                activeSlotIndex = 0;
+                ApplyActiveWeaponState();
+                return false;
+            }
+
+            if (inventorySlots[1] != null && inventorySlots[1].weaponType == newWeaponType)
+            {
+                activeSlotIndex = 1;
+                ApplyActiveWeaponState();
+                return false;
+            }
+
+            if (inventorySlots[1] == null)
+            {
+                inventorySlots[1] = newConfig;
+                activeSlotIndex = 1;
+            }
+            else
+            {
+                droppedWeapon = inventorySlots[activeSlotIndex];
+                inventorySlots[activeSlotIndex] = newConfig;
+            }
+
+            ApplyActiveWeaponState();
+            return true;
+        }
+
+        public void SwitchWeaponSlot()
+        {
+            if (inventorySlots[1] == null) return;
+            activeSlotIndex = (activeSlotIndex == 0) ? 1 : 0;
+            ApplyActiveWeaponState();
+        }
+
+        private void ApplyActiveWeaponState()
+        {
+            comboStep = 0;
+            comboResetTimer = 0f;
+            inputBufferTimer = 0f;
+            ResetCharge();
+
+            WeaponConfig active = GetActiveConfig();
+            UpdateHandVisuals(active);
+            UpdateHitboxDimensions(active);
+            SetAnimatorIntIfExists("weaponType", (int)active.weaponType);
+            OnInventoryChanged?.Invoke(inventorySlots, activeSlotIndex);
+        }
+
+        private void UpdateHitboxDimensions(WeaponConfig active)
+        {
+            if (hitboxCollider == null) return;
+
+            if (active != null && active.useCustomHitbox)
+            {
+                hitboxCollider.offset = active.hitboxOffset;
+                hitboxCollider.size = active.hitboxSize;
+            }
+            else
+            {
+                hitboxCollider.offset = defaultHitboxOffset;
+                hitboxCollider.size = defaultHitboxSize;
+            }
+        }
+
+        private void UpdateHandVisuals(WeaponConfig active)
+        {
+            SetVisualsActive(swordConfig, active == swordConfig);
+
+            if (extraWeapons != null)
+            {
+                for (int i = 0; i < extraWeapons.Length; i++)
+                {
+                    if (extraWeapons[i] != null)
+                    {
+                        SetVisualsActive(extraWeapons[i], extraWeapons[i] == active);
+                    }
+                }
+            }
+        }
+
+        private void SetVisualsActive(WeaponConfig config, bool state)
+        {
+            if (config == null || config.handVisualObjects == null) return;
+
+            for (int i = 0; i < config.handVisualObjects.Length; i++)
+            {
+                if (config.handVisualObjects[i] != null)
+                {
+                    config.handVisualObjects[i].SetActive(state);
+                }
+            }
+        }
+
+        private WeaponConfig FindConfigByType(WeaponType type)
+        {
+            if (type == WeaponType.Sword) return swordConfig;
+
+            if (extraWeapons != null)
+            {
+                for (int i = 0; i < extraWeapons.Length; i++)
+                {
+                    if (extraWeapons[i] != null && extraWeapons[i].weaponType == type)
+                    {
+                        return extraWeapons[i];
+                    }
+                }
+            }
+            return null;
+        }
+
+        private WeaponConfig GetActiveConfig()
+        {
+            if (inventorySlots[activeSlotIndex] != null)
+            {
+                return inventorySlots[activeSlotIndex];
+            }
+            return swordConfig;
         }
 
         private void Update()
@@ -77,19 +289,50 @@ namespace _Scripts.Player
                 cooldownTimer -= Time.deltaTime;
             }
 
+            if (comboResetTimer > 0f)
+            {
+                comboResetTimer -= Time.deltaTime;
+                if (comboResetTimer <= 0f)
+                {
+                    comboStep = 0;
+                }
+            }
+
+            if (inputBufferTimer > 0f)
+            {
+                inputBufferTimer -= Time.deltaTime;
+            }
+
             UpdateHitWindow();
 
-            if (!hasSword) return;
-
-            if (Input.GetKeyDown(KeyCode.X) && cooldownTimer <= 0f)
+            if (Input.GetKeyDown(switchWeaponKey) && pickupsInRange == 0 && cooldownTimer <= 0f && !isCharging)
             {
+                SwitchWeaponSlot();
+            }
+
+            WeaponConfig config = GetActiveConfig();
+
+            if (Input.GetKeyDown(attackKey))
+            {
+                inputBufferTimer = attackInputBuffer;
+            }
+
+            if (inputBufferTimer > 0f && cooldownTimer <= 0f && !isCharging)
+            {
+                inputBufferTimer = 0f;
                 isCharging = true;
                 isChargeAnimPlaying = false;
                 isFullyCharged = false;
                 chargeTimer = 0f;
+
+                if (!Input.GetKey(attackKey))
+                {
+                    ExecuteComboStep(config);
+                    return;
+                }
             }
 
-            if (Input.GetKey(KeyCode.X) && isCharging)
+            if (Input.GetKey(attackKey) && isCharging)
             {
                 chargeTimer += Time.deltaTime;
 
@@ -102,30 +345,83 @@ namespace _Scripts.Player
                     }
                 }
 
-                if (!isFullyCharged && chargeTimer >= chargeTimeRequired)
+                if (!isFullyCharged && chargeTimer >= config.chargeTimeRequired)
                 {
                     isFullyCharged = true;
-                    SetSpritesColor(chargedTintColor);
+                    SetSpritesColor(config.chargedTintColor);
                 }
             }
 
-            if (Input.GetKeyUp(KeyCode.X) && isCharging)
+            if (Input.GetKeyUp(attackKey) && isCharging)
             {
                 bool executeHeavy = isFullyCharged;
                 ResetCharge();
 
                 if (executeHeavy)
                 {
-                    PerformAttack(heavyDamage, heavyCooldown, heavyKnockback, "attackHeavy", heavyHitWindow);
+                    comboStep = 0;
+                    comboResetTimer = 0f;
+                    PerformHeavyAttack(config);
                 }
                 else
                 {
-                    PerformAttack(lightDamage, lightCooldown, lightKnockback, "attackLight", lightHitWindow);
+                    ExecuteComboStep(config);
                 }
             }
         }
 
-        // Abre y cierra el golpe de la espada según el tiempo del ataque en curso.
+        private void ExecuteComboStep(WeaponConfig config)
+        {
+            comboStep = (comboStep == 1) ? 2 : 1;
+            comboResetTimer = config.comboResetTime;
+            string lightTrigger = (comboStep == 1) ? "attackLight" : "attackLight2";
+            Vector2 activeWindow = (comboStep == 1) ? config.lightHitWindow1 : config.lightHitWindow2;
+            PerformAttack(config.lightDamage, config.lightCooldown, config.lightKnockback, lightTrigger, activeWindow);
+        }
+
+        private void PerformHeavyAttack(WeaponConfig config)
+        {
+            if (multiHitCoroutine != null)
+            {
+                StopCoroutine(multiHitCoroutine);
+                multiHitCoroutine = null;
+            }
+
+            if (rb != null && config.heavyForwardImpulse > 0f)
+            {
+                float facingDir = Mathf.Sign(transform.localScale.x);
+                rb.linearVelocity = new Vector2(facingDir * config.heavyForwardImpulse, rb.linearVelocity.y);
+            }
+
+            PerformAttack(config.heavyDamage, config.heavyCooldown, config.heavyKnockback, "attackHeavy", config.heavyHitWindow);
+
+            if (config.heavyHitCount > 1)
+            {
+                multiHitCoroutine = StartCoroutine(ExtraHeavyHitsRoutine(config));
+            }
+        }
+
+        private IEnumerator ExtraHeavyHitsRoutine(WeaponConfig config)
+        {
+            for (int i = 1; i < config.heavyHitCount; i++)
+            {
+                yield return new WaitForSeconds(config.heavyMultiHitInterval);
+                if (swordHitbox != null)
+                {
+                    swordHitbox.DisableHitbox();
+                    swordHitbox.PrepareAttack(config.heavyDamage, config.heavyKnockback);
+                    swordHitbox.EnableHitbox();
+                }
+            }
+
+            yield return new WaitForSeconds(config.heavyMultiHitInterval);
+            if (swordHitbox != null)
+            {
+                swordHitbox.DisableHitbox();
+            }
+            multiHitCoroutine = null;
+        }
+
         private void UpdateHitWindow()
         {
             if (attackTimer < 0f) return;
@@ -184,16 +480,6 @@ namespace _Scripts.Player
             if (hitboxOpen && swordHitbox != null) swordHitbox.DisableHitbox();
             hitboxOpen = false;
 
-            if (useEquippedWeapon)
-            {
-                EquipmentStats.WeaponStats weapon = EquipmentStats.CurrentWeapon;
-                bool heavy = animTrigger == "attackHeavy";
-                damage = heavy ? weapon.Damage * heavyMultiplier : weapon.Damage;
-                if (RunState.WeaponHits <= 0) damage = Mathf.Max(1, Mathf.CeilToInt(damage * 0.5f));
-                cooldownTimer = cooldown * weapon.Cooldown;
-                if (swordHitbox != null) swordHitbox.SetReach(weapon.ReachX, weapon.ReachY);
-            }
-
             if (swordHitbox != null)
             {
                 swordHitbox.PrepareAttack(damage, knockback);
@@ -201,9 +487,44 @@ namespace _Scripts.Player
 
             if (animator != null)
             {
-                animator.ResetTrigger("attackLight");
-                animator.ResetTrigger("attackHeavy");
-                animator.SetTrigger(animTrigger);
+                if (HasAnimatorTrigger("attackLight")) animator.ResetTrigger("attackLight");
+                if (HasAnimatorTrigger("attackLight2")) animator.ResetTrigger("attackLight2");
+                if (HasAnimatorTrigger("attackHeavy")) animator.ResetTrigger("attackHeavy");
+
+                SetAnimatorIntIfExists("weaponType", (int)GetActiveConfig().weaponType);
+                SetAnimatorIntIfExists("comboStep", comboStep);
+
+                string triggerToUse = HasAnimatorTrigger(animTrigger) ? animTrigger : "attackLight";
+                if (HasAnimatorTrigger(triggerToUse))
+                {
+                    animator.SetTrigger(triggerToUse);
+                }
+            }
+        }
+
+        private bool HasAnimatorTrigger(string paramName)
+        {
+            if (animator == null) return false;
+            foreach (AnimatorControllerParameter param in animator.parameters)
+            {
+                if (param.name == paramName && param.type == AnimatorControllerParameterType.Trigger)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private void SetAnimatorIntIfExists(string paramName, int value)
+        {
+            if (animator == null) return;
+            foreach (AnimatorControllerParameter param in animator.parameters)
+            {
+                if (param.name == paramName && param.type == AnimatorControllerParameterType.Int)
+                {
+                    animator.SetInteger(paramName, value);
+                    return;
+                }
             }
         }
     }

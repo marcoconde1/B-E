@@ -88,7 +88,10 @@ namespace _Scripts.Player
 
             if (_isDashing) return;
 
-            _movement.x = Input.GetAxisRaw("Horizontal");
+            float horizontal = 0f;
+            if (Input.GetKey(KeyCode.RightArrow)) horizontal += 1f;
+            if (Input.GetKey(KeyCode.LeftArrow)) horizontal -= 1f;
+            _movement.x = horizontal;
             _isSneaking = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
 
             if (Input.GetButtonDown("Jump"))

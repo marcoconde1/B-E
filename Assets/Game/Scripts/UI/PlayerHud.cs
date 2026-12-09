@@ -78,7 +78,7 @@ namespace Game.UI
         {
             if (_player == null)
             {
-                _player = FindFirstObjectByType<PlayerHealth>();
+                _player = FindAnyObjectByType<PlayerHealth>();
                 if (_player == null) return;
             }
 

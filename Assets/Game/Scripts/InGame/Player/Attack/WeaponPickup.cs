@@ -44,9 +44,10 @@ public class WeaponPickup : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         PlayerAttack playerAttack = other.GetComponentInParent<PlayerAttack>();
-        if (playerAttack != null)
+        if (playerAttack != null && playerInRange == null)
         {
             playerInRange = playerAttack;
+            playerInRange.SetPickupInRange(true);
         }
     }
 
@@ -55,6 +56,16 @@ public class WeaponPickup : MonoBehaviour
         PlayerAttack playerAttack = other.GetComponentInParent<PlayerAttack>();
         if (playerAttack != null && playerAttack == playerInRange)
         {
+            playerInRange.SetPickupInRange(false);
+            playerInRange = null;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (playerInRange != null)
+        {
+            playerInRange.SetPickupInRange(false);
             playerInRange = null;
         }
     }
