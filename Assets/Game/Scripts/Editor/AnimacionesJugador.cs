@@ -79,6 +79,35 @@ namespace Game.EditorTools
         private static Dictionary<string, float> AgachadoPasoB => Con(Agachado,
             ("body/Muslo_R", 48f), ("body/Muslo_R/Pierna_R", -88f), ("body/Muslo_L", 62f), ("body/Muslo_L/Pierna_L", -105f));
 
+        // Lanzar habilidad: se inclina hacia delante y extiende la mano libre (Arm_L) con la espada atrás.
+        private static Dictionary<string, float> Lanzar => new Dictionary<string, float>
+        {
+            { "body/torso", -8f }, { "body/torso/head", 6f },
+            { "body/torso/Arm_L", 80f }, { "body/torso/Arm_L/anteArm_L", 15f },
+            { "body/torso/Arm_R", -30f }, { "body/torso/Arm_R/anteArm_R", 20f },
+            { "body/Muslo_R", 20f }, { "body/Muslo_R/Pierna_R", -20f },
+            { "body/Muslo_L", -15f }, { "body/Muslo_L/Pierna_L", -5f },
+        };
+
+        // Antes de lanzar: recoge la mano hacia el pecho.
+        private static Dictionary<string, float> Cargar => new Dictionary<string, float>
+        {
+            { "body/torso", 6f }, { "body/torso/head", -2f },
+            { "body/torso/Arm_L", 20f }, { "body/torso/Arm_L/anteArm_L", 70f },
+            { "body/torso/Arm_R", -15f },
+            { "body/Muslo_R", 8f }, { "body/Muslo_L", -6f },
+        };
+
+        // Embestida: cuerpo bajo y lanzado hacia delante, espada por delante.
+        private static Dictionary<string, float> Embestir => new Dictionary<string, float>
+        {
+            { "body/torso", -22f }, { "body/torso/head", 14f },
+            { "body/torso/Arm_R", 55f }, { "body/torso/Arm_R/anteArm_R", -35f },
+            { "body/torso/Arm_L", -45f }, { "body/torso/Arm_L/anteArm_L", 25f },
+            { "body/Muslo_R", 40f }, { "body/Muslo_R/Pierna_R", -35f },
+            { "body/Muslo_L", -35f }, { "body/Muslo_L/Pierna_L", -10f },
+        };
+
         private static Dictionary<string, float> Con(Dictionary<string, float> d, params (string h, float g)[] cambios)
         {
             foreach (var (h, g) in cambios) d[h] = g;
@@ -119,6 +148,75 @@ namespace Game.EditorTools
             ConectarAgachado(agachado, agachadoAndar);
             AssetDatabase.SaveAssets();
             Debug.Log("[Jugador] animaciones de salto, daño, muerte y agachado creadas y conectadas al Animator.");
+        }
+
+        /// <summary>
+        /// Habilidades y armas:
+        ///   - Cast (trigger "cast"): pose de lanzar (Disparo, Estallido, Drenar, Lluvia).
+        ///   - Lunge (trigger "lunge"): pose de la Embestida sangrienta.
+        ///   - attackSpeed (float): velocidad de los ataques; la pone PlayerAttack según el arma.
+        /// </summary>
+        [MenuItem("Blood and Essence/Jugador/Crear animaciones de habilidades y ritmo de armas")]
+        public static void CrearHabilidades()
+        {
+            var root = PrefabUtility.LoadPrefabContents(Prefab);
+            var reposo = new Dictionary<string, (Vector3 pos, Vector3 rot)>();
+            try
+            {
+                foreach (string h in Huesos)
+                {
+                    Transform t = root.transform.Find(h);
+                    if (t == null) { Debug.LogError($"Main_Character: falta el hueso {h}."); return; }
+                    reposo[h] = (t.localPosition, t.localEulerAngles);
+                }
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+
+            float bajo = -PixelArt.Px(2f);
+            var lanzar = Clip("Main_Character_Cast", false, reposo, (0f, null, 0f), (0.07f, Cargar, 0f),
+                (0.14f, Lanzar, bajo), (0.32f, Lanzar, bajo), (0.42f, null, 0f));
+            var embestir = Clip("Main_Character_Lunge", false, reposo, (0f, null, 0f), (0.04f, Embestir, bajo * 2f),
+                (0.22f, Embestir, bajo * 2f), (0.3f, null, 0f));
+
+            var ac = AssetDatabase.LoadAssetAtPath<AnimatorController>(Controller);
+            foreach (string trig in new[] { "cast", "lunge" })
+                if (ac.parameters.All(p => p.name != trig)) ac.AddParameter(trig, AnimatorControllerParameterType.Trigger);
+            if (ac.parameters.All(p => p.name != "attackSpeed"))
+                ac.AddParameter(new AnimatorControllerParameter { name = "attackSpeed", type = AnimatorControllerParameterType.Float, defaultFloat = 1f });
+
+            AnimatorStateMachine sm = ac.layers[0].stateMachine;
+            AnimatorState idle = sm.states.First(s => s.state.name == "Idle").state;
+            AnimatorState Estado(string n, AnimationClip c, Vector3 pos, string trigger)
+            {
+                var child = sm.states.FirstOrDefault(s => s.state.name == n);
+                AnimatorState st = child.state ?? sm.AddState(n, pos);
+                st.motion = c;
+                foreach (var tr in st.transitions.ToArray()) st.RemoveTransition(tr);
+                foreach (var tr in sm.anyStateTransitions.Where(t => t.destinationState == st).ToArray()) sm.RemoveAnyStateTransition(tr);
+                var entrar = sm.AddAnyStateTransition(st);
+                entrar.hasExitTime = false; entrar.duration = 0.03f; entrar.canTransitionToSelf = false;
+                entrar.AddCondition(AnimatorConditionMode.If, 0f, trigger);
+                entrar.AddCondition(AnimatorConditionMode.IfNot, 0f, "dead");
+                var salir = st.AddTransition(idle);
+                salir.hasExitTime = true; salir.exitTime = 1f; salir.duration = 0.06f;
+                return st;
+            }
+            Estado("Cast", lanzar, new Vector3(250, 540), "cast");
+            Estado("Lunge", embestir, new Vector3(500, 540), "lunge");
+
+            // Velocidad de los ataques según el arma (dagas rápidas, hacha lenta).
+            foreach (var child in sm.states)
+            {
+                string n = child.state.name;
+                if (n == "Main_Character_AttackLight" || n == "Main_Character_AttackLight2" || n == "Main_Character_AttackHeavyR")
+                {
+                    child.state.speedParameterActive = true;
+                    child.state.speedParameter = "attackSpeed";
+                }
+            }
+            EditorUtility.SetDirty(ac);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[Jugador] animaciones Cast y Lunge creadas; ataques con velocidad attackSpeed.");
         }
 
         private static AnimationClip Clip(string nombre, bool loop, Dictionary<string, (Vector3 pos, Vector3 rot)> reposo,
@@ -293,13 +391,19 @@ namespace Game.EditorTools
             cam.orthographic = true; cam.orthographicSize = 1.3f; cam.transform.position = new Vector3(0, 0.9f, -10);
             cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(0.19f, 0.07f, 0.1f);
             var rt = new RenderTexture(160, 160, 24); cam.targetTexture = rt;
-            string[] clips = { "Idle", "Walk", "Jump", "Hurt", "Death", "Crouch", "CrouchWalk" };
+            string lista = System.Environment.GetEnvironmentVariable("CAPTURA_CLIPS");
+            string[] clips = string.IsNullOrEmpty(lista)
+                ? new[] { "Idle", "Walk", "Jump", "Hurt", "Death", "Crouch", "CrouchWalk", "Cast", "Lunge" }
+                : lista.Split(',');
             float[] fases = { 0f, 0.25f, 0.5f, 0.75f, 1f };
             var hoja = new Texture2D(160 * fases.Length, 160 * clips.Length, TextureFormat.RGB24, false);
             for (int pasada = 0; pasada < 2; pasada++)
                 for (int c = 0; c < clips.Length; c++)
                 {
-                    var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>($"{Carpeta}/Main_Character_{clips[c]}.anim");
+                    // "Cast" → Main_Character_Cast.anim; "Axe/Main_Character_AttackLightA" → esa ruta.
+                    string ruta = clips[c].Contains("/") ? $"{Carpeta}/{clips[c]}.anim" : $"{Carpeta}/Main_Character_{clips[c]}.anim";
+                    var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(ruta);
+                    if (clip == null) { Debug.LogWarning($"[Jugador] vista previa: falta {ruta}"); continue; }
                     var reposo = AssetDatabase.LoadAssetAtPath<AnimationClip>($"{Carpeta}/Main_Character_Death.anim");
                     for (int f = 0; f < fases.Length; f++)
                     {

@@ -21,6 +21,12 @@ using _Scripts.Player;
 [RequireComponent(typeof(Rigidbody2D))]
 public abstract class BossBase : MonoBehaviour
 {
+    /// <summary>
+    /// Estados generales de todo jefe (cada jefe tiene además su propia máquina de estados de combate):
+    /// Inactivo (esperando en su arena) → Presentacion (sale el cartel) → Combate → Muerto.
+    /// </summary>
+    public enum EstadoJefe { Inactivo, Presentacion, Combate, Muerto }
+
     [Header("Datos (documento de diseño)")]
     [SerializeField] protected string nombre = "Jefe";
     [SerializeField] protected float vidaMaxima = 250f;
@@ -49,6 +55,7 @@ public abstract class BossBase : MonoBehaviour
     public float Dano => dano;
     public bool Activo { get; private set; }
     public bool Muerto { get; private set; }
+    public EstadoJefe EstadoGeneral { get; private set; } = EstadoJefe.Inactivo;
 
     /// <summary>Se lanza al morir (por ejemplo, para abrir la salida de la arena).</summary>
     public event System.Action Murio;
@@ -83,6 +90,7 @@ public abstract class BossBase : MonoBehaviour
         if (Activo || Muerto) return;
         arena = desde;
         Activo = true;
+        EstadoGeneral = EstadoJefe.Presentacion;
         StartCoroutine(Empezar());
     }
 
@@ -90,10 +98,12 @@ public abstract class BossBase : MonoBehaviour
     {
         MirarAlJugador();
         yield return new WaitForSeconds(retrasoInicio);
-        if (!Muerto) yield return Combate();
+        if (Muerto) yield break;
+        EstadoGeneral = EstadoJefe.Combate;
+        yield return Combate();
     }
 
-    /// <summary>Bucle de combate de cada jefe. Debe terminar cuando Muerto sea true.</summary>
+    /// <summary>Máquina de estados de combate de cada jefe (un estado por acción). Debe terminar cuando Muerto sea true.</summary>
     protected abstract IEnumerator Combate();
 
     // ------------------------------------------------------------------ daño y muerte
@@ -131,6 +141,7 @@ public abstract class BossBase : MonoBehaviour
     private void Morir()
     {
         Muerto = true;
+        EstadoGeneral = EstadoJefe.Muerto;
         StopAllCoroutines();
         AlMorir();
         Mover(0f);

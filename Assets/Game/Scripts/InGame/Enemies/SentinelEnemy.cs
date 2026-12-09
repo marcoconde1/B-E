@@ -2,13 +2,19 @@ using UnityEngine;
 using _Scripts.Player;
 
 /// <summary>
-/// Centinela de la Ciudadela: patrulla despacio entre PuntoA y PuntoB. Si ve al jugador camina hacia él
-/// y, al tenerlo a distancia, lanza un golpe pesado con anticipación larga (EnemyMeleeAttack).
-/// Animator: isWalking (bool), ataque / dano / bloqueo (trigger).
+/// Centinela de la Ciudadela, con máquina de estados:
+///   Patrulla    → camina despacio entre PuntoA y PuntoB.              Si ve al jugador → Persecución.
+///   Persecución → camina hacia el jugador y se planta a distancia.    Si puede golpear → Ataque.
+///                                                                    Si lo pierde de vista loseTargetTime s → Patrulla.
+///   Ataque      → golpe pesado con anticipación larga (EnemyMeleeAttack). Al terminar → Persecución.
+/// Recibir un golpe (EnemyHealth) lo pone en Persecución mirando al jugador.
+/// Animator: isWalking (bool), animSpeed (float), ataque / dano / bloqueo (trigger).
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D), typeof(EnemyMeleeAttack))]
 public class SentinelEnemy : MonoBehaviour
 {
+    public enum Estado { Patrulla, Persecucion, Ataque }
+
     [Header("Movement")]
     [SerializeField] private float patrolSpeed = 1.2f;
     [SerializeField] private float chaseSpeed = 1.8f;
@@ -27,13 +33,17 @@ public class SentinelEnemy : MonoBehaviour
              "El Animator recibe animSpeed = |velocidad| / este valor.")]
     [SerializeField] private float animNaturalSpeed = 0.3f;
 
+    [Header("Estado (solo lectura, para depurar)")]
+    [SerializeField] private Estado estado = Estado.Patrulla;
+
     private Rigidbody2D rb;
     private EnemyMeleeAttack attack;
     private PlayerMovement player;
     private Transform currentTargetPoint;
     private Vector3 initialScale;
-    private bool isChasing;
     private float loseTimer;
+
+    public Estado EstadoActual => estado;
 
     private void Awake()
     {
@@ -47,82 +57,93 @@ public class SentinelEnemy : MonoBehaviour
     private void Start()
     {
         currentTargetPoint = pointB;
+        estado = Estado.Patrulla;
         if (pointA != null) pointA.parent = null;
         if (pointB != null) pointB.parent = null;
     }
 
+    // ------------------------------------------------------------------ máquina de estados
+
+    private void CambiarEstado(Estado nuevo)
+    {
+        if (nuevo == estado) return;
+        estado = nuevo;
+        if (nuevo == Estado.Ataque)
+        {
+            FlipSprite(player.transform.position.x - transform.position.x);
+            attack.StartAttack();
+        }
+    }
+
     private void Update()
     {
-        if (!attack.IsAttacking)
+        switch (estado)
         {
-            CheckForPlayer();
+            case Estado.Patrulla:
+                if (VeAlJugador()) CambiarEstado(Estado.Persecucion);
+                break;
 
-            if (isChasing && player != null && attack.CanAttack(player.transform))
-            {
-                FlipSprite(player.transform.position.x - transform.position.x);
-                attack.StartAttack();
-            }
+            case Estado.Persecucion:
+                if (!VeAlJugador())
+                {
+                    loseTimer -= Time.deltaTime;
+                    if (loseTimer <= 0f || player == null) { CambiarEstado(Estado.Patrulla); break; }
+                }
+                if (attack.CanAttack(player.transform)) CambiarEstado(Estado.Ataque);
+                break;
+
+            case Estado.Ataque:
+                if (!attack.IsAttacking) CambiarEstado(Estado.Persecucion);
+                break;
         }
 
         if (animator != null)
         {
-            animator.SetBool("isWalking", !attack.IsAttacking && Mathf.Abs(rb.linearVelocity.x) > 0.05f);
+            animator.SetBool("isWalking", estado != Estado.Ataque && Mathf.Abs(rb.linearVelocity.x) > 0.05f);
             animator.SetFloat("animSpeed", Mathf.Max(0.3f, Mathf.Abs(rb.linearVelocity.x) / animNaturalSpeed));
         }
     }
 
     private void FixedUpdate()
     {
-        if (attack.IsAttacking)
+        switch (estado)
         {
-            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
-        }
-        else if (isChasing && player != null)
-        {
-            float dx = player.transform.position.x - transform.position.x;
-            float dir = Mathf.Sign(dx);
-            if (Mathf.Abs(dx) < EnemyVision.ZonaMuerta)
-            {
-                // Jugador justo encima o debajo: quieto, sin girarse a cada frame.
-                rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
-                return;
-            }
-            FlipSprite(dir);
-            // se planta al llegar a distancia de golpe
-            float speed = Mathf.Abs(dx) > attack.AttackRange * 0.8f ? chaseSpeed : 0f;
-            rb.linearVelocity = new Vector2(dir * speed, rb.linearVelocity.y);
-        }
-        else
-        {
-            Patrol();
+            case Estado.Patrulla: Patrol(); break;
+            case Estado.Persecucion: Perseguir(); break;
+            case Estado.Ataque: Parar(); break;
         }
     }
 
-    private void CheckForPlayer()
+    // ------------------------------------------------------------------ acciones
+
+    private bool VeAlJugador()
     {
         float facing = Mathf.Sign(transform.localScale.x);
         Vector2 origin = eyesPoint != null ? (Vector2)eyesPoint.position : (Vector2)transform.position;
         EnemyVision.Dibujar(origin, facing, visionDistance);
+        if (!EnemyVision.VeAlJugador(origin, facing, visionDistance)) return false;
+        loseTimer = loseTargetTime;
+        return true;
+    }
 
-        if (EnemyVision.VeAlJugador(origin, facing, visionDistance))
-        {
-            isChasing = true;
-            loseTimer = loseTargetTime;
-        }
-        else if (isChasing)
-        {
-            loseTimer -= Time.deltaTime;
-            if (loseTimer <= 0f) isChasing = false;
-        }
+    private void Parar() => rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+
+    private void Perseguir()
+    {
+        if (player == null) { Parar(); return; }
+        float dx = player.transform.position.x - transform.position.x;
+        // Jugador justo encima o debajo: quieto, sin girarse a cada frame.
+        if (Mathf.Abs(dx) < EnemyVision.ZonaMuerta) { Parar(); return; }
+        float dir = Mathf.Sign(dx);
+        FlipSprite(dir);
+        // Se planta al llegar a distancia de golpe.
+        float speed = Mathf.Abs(dx) > attack.AttackRange * 0.8f ? chaseSpeed : 0f;
+        rb.linearVelocity = new Vector2(dir * speed, rb.linearVelocity.y);
     }
 
     private void Patrol()
     {
-        if (currentTargetPoint == null)
-        {
-            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
-            return;
-        }
+        if (currentTargetPoint == null) { Parar(); return; }
 
         float dx = currentTargetPoint.position.x - transform.position.x;
         float dir = Mathf.Sign(dx);
@@ -145,8 +166,9 @@ public class SentinelEnemy : MonoBehaviour
     private void AlRecibirGolpe()
     {
         if (player == null) return;
-        isChasing = true;
         loseTimer = loseTargetTime * 2f;
+        if (estado == Estado.Ataque) return;
+        CambiarEstado(Estado.Persecucion);
         FlipSprite(player.transform.position.x - transform.position.x);
     }
 

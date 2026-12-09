@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Main_Character_Spear
+  m_Controller: {fileID: 9100000, guid: b4157787daac9a34bba9a6c81b8be4b2, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 25b7bac424cb68f41b5ff555b5723d75, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: c9e6690f5250f324ab8cf4e2580a1777, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 1e6d175b343a24195b7e4909dad25672, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 0eff6259ec5504e46b86c350595a6f04, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: eed5fb288ad934f6794d00edf1a1455f, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 876d3a9a0e4154e4a99123d8fa742dc1, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: f365ec770f4f3404f9238a3ebe5da700, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: f2cc1ad8e5389a345bd2cda6b5f0519c, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 504e35d5a5538a246aa863144976bb25, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 54e2fcc3c91f84c308fd3399171b9f24, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 493845335edee4f5abdb054e2cc0732f, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: fc45223aa9274b74e9111f2d820ecd4c, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 99707eb2308173842a6fb9b4e624dabe, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: f2a9f66048e3150408e85b12b846a6f6, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 1467e53d96535e04c8ee35420c8c85e6, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 058d5de8a1905e44484f33578abfc6da, type: 2}

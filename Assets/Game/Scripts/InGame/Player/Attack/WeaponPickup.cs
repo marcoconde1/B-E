@@ -1,10 +1,11 @@
 using UnityEngine;
 using _Scripts.Player;
+using _Scripts.Player.Attack;
 
 public class WeaponPickup : MonoBehaviour
 {
     [SerializeField] private WeaponType weaponToEquip = WeaponType.TwinDaggers;
-    [SerializeField] private KeyCode pickupKey = KeyCode.A;
+    [SerializeField] private KeyCode pickupKey = KeyCode.E;
     [SerializeField] private SpriteRenderer pickupSpriteRenderer;
 
     private PlayerAttack playerInRange;
@@ -28,9 +29,11 @@ public class WeaponPickup : MonoBehaviour
                 if (droppedWeapon != null)
                 {
                     weaponToEquip = droppedWeapon.weaponType;
-                    if (pickupSpriteRenderer != null && droppedWeapon.weaponIcon != null)
+                    // El sprite del arma (mismo tamaño de píxel que el mundo); el icono es de la UI.
+                    Sprite suelo = droppedWeapon.weaponSprite != null ? droppedWeapon.weaponSprite : droppedWeapon.weaponIcon;
+                    if (pickupSpriteRenderer != null && suelo != null)
                     {
-                        pickupSpriteRenderer.sprite = droppedWeapon.weaponIcon;
+                        pickupSpriteRenderer.sprite = suelo;
                     }
                 }
                 else

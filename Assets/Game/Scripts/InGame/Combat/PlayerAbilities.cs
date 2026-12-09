@@ -98,6 +98,10 @@ namespace Game.Combat
         private Rigidbody2D _rigidbody;
         private Collider2D _collider;
         private bool _dashing;
+        private Animator _animator;
+        private SpriteRenderer _arma;
+        private float _estelaTimer;
+        private bool _armaTenida;
 
         private void Awake()
         {
@@ -106,6 +110,50 @@ namespace Game.Combat
             _movement = GetComponent<PlayerMovement>();
             _rigidbody = GetComponent<Rigidbody2D>();
             _collider = GetComponent<Collider2D>();
+            _animator = GetComponent<Animator>();
+        }
+
+        // Pose del personaje al usar una habilidad ("cast" = lanzar, "lunge" = embestida). Si el Animator
+        // no tiene el parámetro (no se ha ejecutado Jugador > Crear animaciones de habilidades) no hace nada.
+        private void Pose(string trigger)
+        {
+            if (_animator == null) return;
+            foreach (AnimatorControllerParameter p in _animator.parameters)
+                if (p.name == trigger) { _animator.SetTrigger(trigger); return; }
+        }
+
+        private SpriteRenderer Arma
+        {
+            get
+            {
+                if (_arma == null)
+                {
+                    SwordHitbox hitbox = GetComponentInChildren<SwordHitbox>(true);
+                    if (hitbox != null) _arma = hitbox.GetComponentInChildren<SpriteRenderer>(true);
+                }
+                return _arma;
+            }
+        }
+
+        // Drenar preparado: el arma late en rojo y suelta gotas hasta que golpea.
+        private void LateUpdate()
+        {
+            SpriteRenderer arma = Arma;
+            if (arma == null) return;
+            if (!DrainReady)
+            {
+                if (_armaTenida) { arma.color = Color.white; _armaTenida = false; }
+                return;
+            }
+            _armaTenida = true;
+            float pulso = 0.5f + 0.5f * Mathf.Sin(Time.time * 10f);
+            arma.color = Color.Lerp(Color.white, CombatFx.Sangre, 0.35f + 0.4f * pulso);
+            _estelaTimer -= Time.deltaTime;
+            if (_estelaTimer <= 0f && arma.gameObject.activeInHierarchy)
+            {
+                _estelaTimer = 0.12f;
+                CombatFx.Chispas(arma.bounds.center, CombatFx.Sangre, 1, 0.6f, Vector2.down, 60f, 0.4f);
+            }
         }
 
         private void OnDestroy()
@@ -165,7 +213,11 @@ namespace Game.Combat
                 case "disparo_corrupcion": Shoot(); break;
                 case "embestida_sangrienta": StartCoroutine(Dash()); break;
                 case "estallido": Burst(); break;
-                case "drenar": DrainReady = true; break;
+                case "drenar":
+                    DrainReady = true;
+                    Pose("cast");
+                    CombatFx.Subir(Center, CombatFx.Sangre, 10, 0.4f);
+                    break;
                 case "lluvia_cristales": StartCoroutine(Rain()); break;
             }
             Used?.Invoke(id);
@@ -178,6 +230,8 @@ namespace Game.Combat
             if (!DrainReady) return;
             DrainReady = false;
             if (_health != null) _health.Heal(Mathf.Max(1, Mathf.RoundToInt(damage * _drainPercent)));
+            if (Arma != null && _armaTenida) { Arma.color = Color.white; _armaTenida = false; }
+            CombatFx.Subir(Center, CombatFx.Vida, 10, 0.35f);
         }
 
         // ------------------------------------------------------------------ habilidades
@@ -189,7 +243,9 @@ namespace Game.Combat
         private void Shoot()
         {
             float dir = Facing;
+            Pose("cast");
             Vector2 start = Center + new Vector2(dir * 0.4f, 0f);
+            CombatFx.Chispas(start, CombatFx.Esencia, 6, 2.5f, new Vector2(dir, 0f), 70f, 0.2f);
             AbilityProjectile.Spawn(_shotSprite != null ? _shotSprite : PixelShapes.Shard, start,
                 new Vector2(dir * _shotSpeed, 0f), _shotDamage, pierce: true, _shotLifetime);
         }
@@ -198,6 +254,8 @@ namespace Game.Combat
         {
             _dashing = true;
             float dir = Facing;
+            Pose("lunge");
+            float estela = 0f;
             float speed = _dashDistance / Mathf.Max(0.01f, _dashDuration);
             var hit = new HashSet<Component>();
 
@@ -214,6 +272,14 @@ namespace Game.Combat
                 Bounds b = _collider != null ? _collider.bounds : new Bounds(transform.position, Vector3.one * 0.5f);
                 Collider2D[] enemies = Physics2D.OverlapBoxAll(b.center, b.size + new Vector3(0.2f, 0f, 0f), 0f, CombatUtil.EnemyMask);
                 CombatUtil.DamageAll(enemies, _dashDamage, b.center - new Vector3(dir, 0f, 0f), _dashKnockback, hit);
+
+                // Estela roja del personaje a lo largo de la embestida.
+                estela -= Time.fixedDeltaTime;
+                if (estela <= 0f)
+                {
+                    estela = 0.035f;
+                    CombatFx.EstelaCompleta(transform, CombatFx.Sangre, 0.2f);
+                }
 
                 yield return new WaitForFixedUpdate();
                 elapsed += Time.fixedDeltaTime;
@@ -233,12 +299,17 @@ namespace Game.Combat
             Vector2 center = Center;
             Collider2D[] enemies = Physics2D.OverlapCircleAll(center, _burstRadius, CombatUtil.EnemyMask);
             CombatUtil.DamageAll(enemies, _burstDamage, center, _burstKnockback, new HashSet<Component>());
+            Pose("cast");
             AbilityRing.Spawn(transform, _burstRadius);
+            AbilityRing.Spawn(transform, _burstRadius * 0.6f, 0.22f);
+            CombatFx.Chispas(center, CombatFx.Esencia, 16, _burstRadius * 3f, null, 360f, 0.35f);
         }
 
         private IEnumerator Rain()
         {
             float dir = Facing;
+            Pose("cast");
+            CombatFx.Subir(Center + new Vector2(dir * 0.3f, 0.4f), CombatFx.Esencia, 8, 0.25f);
             Vector2 origin = Center;
             Sprite sprite = _rainSprite != null ? _rainSprite : PixelShapes.FallingShard;
             for (int i = 0; i < _rainCount; i++)

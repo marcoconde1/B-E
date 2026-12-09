@@ -2,13 +2,20 @@ using UnityEngine;
 using _Scripts.Player;
 
 /// <summary>
-/// Mago Explosivo: si ve u oye al jugador camina hacia él. Al estar cerca (o tocarlo)
-/// se detiene, parpadea durante fuseTime segundos y explota.
-/// Animator: isChasing, isFusing (bool), dano (trigger).
+/// Mago Explosivo, con máquina de estados:
+///   Reposo      → quieto, vigila.                                 Si ve u oye al jugador → Persecución.
+///   Persecución → corre hacia el jugador.                         A fuseDistance (o al tocarlo) → Mecha.
+///                                                                Si lo pierde loseTargetTime s → Reposo.
+///   Mecha       → se detiene y parpadea fuseTime segundos.        Al acabar → Explosión.
+///   Explosión   → daña y empuja al jugador en explosionRadius y desaparece.
+/// Recibir un golpe (EnemyHealth) lo pone en Persecución.
+/// Animator: isChasing, isFusing (bool), animSpeed (float), dano (trigger).
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
 public class ExploderEnemy : MonoBehaviour
 {
+    public enum Estado { Reposo, Persecucion, Mecha, Explosion }
+
     [Header("Target")]
     [SerializeField] private PlayerMovement player;
     [SerializeField] private LayerMask playerLayer;
@@ -36,13 +43,15 @@ public class ExploderEnemy : MonoBehaviour
              "El Animator recibe animSpeed = |velocidad| / este valor.")]
     [SerializeField] private float animNaturalSpeed = 0.5f;
 
+    [Header("Estado (solo lectura, para depurar)")]
+    [SerializeField] private Estado estado = Estado.Reposo;
+
     private Rigidbody2D rb;
     private Vector3 initialScale;
-    private bool isChasing = false;
-    private float chaseTimer = 0f;
-    private bool isFusing = false;
-    private float fuseTimer = 0f;
-    private bool hasExploded = false;
+    private float chaseTimer;
+    private float fuseTimer;
+
+    public Estado EstadoActual => estado;
 
     private void Awake()
     {
@@ -50,21 +59,46 @@ public class ExploderEnemy : MonoBehaviour
         if (animator == null) animator = GetComponentInChildren<Animator>();
         if (player == null) player = FindAnyObjectByType<PlayerMovement>();
         initialScale = transform.localScale;
+        estado = Estado.Reposo;
+    }
+
+    // ------------------------------------------------------------------ máquina de estados
+
+    private void CambiarEstado(Estado nuevo)
+    {
+        if (nuevo == estado || estado == Estado.Explosion) return;
+        estado = nuevo;
+        switch (nuevo)
+        {
+            case Estado.Persecucion: chaseTimer = loseTargetTime; break;
+            case Estado.Mecha: fuseTimer = fuseTime; break;
+            case Estado.Explosion: Explode(); break;
+        }
     }
 
     private void Update()
     {
-        if (isFusing)
+        switch (estado)
         {
-            fuseTimer -= Time.deltaTime;
-            if (fuseTimer <= 0f)
-                Explode();
-        }
-        else
-        {
-            DetectPlayer();
-            UpdateTimers();
-            CheckFuseDistance();
+            case Estado.Reposo:
+                if (DetectaAlJugador()) CambiarEstado(Estado.Persecucion);
+                break;
+
+            case Estado.Persecucion:
+                if (DetectaAlJugador()) chaseTimer = loseTargetTime;
+                else
+                {
+                    chaseTimer -= Time.deltaTime;
+                    if (chaseTimer <= 0f) { CambiarEstado(Estado.Reposo); break; }
+                }
+                if (player != null && Vector2.Distance(transform.position, player.transform.position) <= fuseDistance)
+                    CambiarEstado(Estado.Mecha);
+                break;
+
+            case Estado.Mecha:
+                fuseTimer -= Time.deltaTime;
+                if (fuseTimer <= 0f) CambiarEstado(Estado.Explosion);
+                break;
         }
 
         UpdateAnimations();
@@ -72,72 +106,28 @@ public class ExploderEnemy : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (isChasing && !isFusing && player != null)
-        {
-            ChasePlayer();
-        }
-        else
-        {
-            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
-        }
+        if (estado == Estado.Persecucion && player != null) ChasePlayer();
+        else rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
     }
 
-    private void DetectPlayer()
-    {
-        if (player == null) return;
+    // ------------------------------------------------------------------ acciones
 
-        bool detected = false;
+    /// <summary>Lo ve delante o lo oye (ruido del jugador dentro del radio de oído).</summary>
+    private bool DetectaAlJugador()
+    {
+        if (player == null) return false;
 
         Vector2 origin = eyesPoint != null ? (Vector2)eyesPoint.position : (Vector2)transform.position;
         float facingDirection = Mathf.Sign(transform.localScale.x);
         EnemyVision.Dibujar(origin, facingDirection, visionDistance);
+        if (EnemyVision.VeAlJugador(origin, facingDirection, visionDistance)) return true;
 
-        if (EnemyVision.VeAlJugador(origin, facingDirection, visionDistance))
-        {
-            detected = true;
-        }
-
-        if (!detected && player.CurrentNoiseRadius > 0f)
+        if (player.CurrentNoiseRadius > 0f)
         {
             float distanceToPlayer = Vector2.Distance(transform.position, player.transform.position);
-            if (distanceToPlayer <= hearingRadius + player.CurrentNoiseRadius)
-            {
-                detected = true;
-            }
+            if (distanceToPlayer <= hearingRadius + player.CurrentNoiseRadius) return true;
         }
-
-        if (detected)
-        {
-            isChasing = true;
-            chaseTimer = loseTargetTime;
-        }
-    }
-
-    private void UpdateTimers()
-    {
-        if (isChasing)
-        {
-            chaseTimer -= Time.deltaTime;
-            if (chaseTimer <= 0f)
-            {
-                isChasing = false;
-            }
-        }
-    }
-
-    private void CheckFuseDistance()
-    {
-        if (!isChasing || player == null) return;
-
-        if (Vector2.Distance(transform.position, player.transform.position) <= fuseDistance)
-            StartFuse();
-    }
-
-    private void StartFuse()
-    {
-        if (isFusing || hasExploded) return;
-        isFusing = true;
-        fuseTimer = fuseTime;
+        return false;
     }
 
     private void ChasePlayer()
@@ -165,44 +155,39 @@ public class ExploderEnemy : MonoBehaviour
     private void UpdateAnimations()
     {
         if (animator == null) return;
-        animator.SetBool("isChasing", isChasing && !isFusing);
-        animator.SetBool("isFusing", isFusing);
+        animator.SetBool("isChasing", estado == Estado.Persecucion);
+        animator.SetBool("isFusing", estado == Estado.Mecha);
         animator.SetFloat("animSpeed", Mathf.Max(0.3f, Mathf.Abs(rb.linearVelocity.x) / animNaturalSpeed));
     }
 
-    /// <summary>Para usar cuando exista sistema de daño.</summary>
     /// <summary>EnemyHealth: al recibir un golpe va a por el jugador.</summary>
     private void AlRecibirGolpe()
     {
-        isChasing = true;
-        chaseTimer = loseTargetTime;
+        if (estado == Estado.Reposo) CambiarEstado(Estado.Persecucion);
+        else if (estado == Estado.Persecucion) chaseTimer = loseTargetTime;
     }
 
+    /// <summary>Para usar cuando exista sistema de daño.</summary>
     public void PlayHurt()
     {
-        if (animator != null && !isFusing) animator.SetTrigger("dano");
+        if (animator != null && estado != Estado.Mecha) animator.SetTrigger("dano");
     }
 
+    // Tocar al jugador enciende la mecha desde cualquier estado.
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (player != null && collision.gameObject == player.gameObject)
-        {
-            StartFuse();
-        }
+        if (player != null && collision.gameObject == player.gameObject && estado != Estado.Mecha)
+            CambiarEstado(Estado.Mecha);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (player != null && other.gameObject == player.gameObject)
-        {
-            StartFuse();
-        }
+        if (player != null && other.gameObject == player.gameObject && estado != Estado.Mecha)
+            CambiarEstado(Estado.Mecha);
     }
 
     private void Explode()
     {
-        if (hasExploded) return;
-        hasExploded = true;
 
         if (explosionEffectPrefab != null)
         {

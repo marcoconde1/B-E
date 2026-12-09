@@ -5,15 +5,18 @@ using UnityEngine;
 /// El Carcelero (minijefe de la Zona 1, Sala 8). Documento de diseño: 250 de vida, 15 de daño,
 /// golpe con mazo y cadenas que atraen al jugador. 3 Esencias.
 ///
-/// Patrón:
-///   - Cerca: golpe con mazo (alza el mazo desde 0,45 s y golpea el suelo a 1,15 s, con onda de choque visual).
-///   - A media distancia: lanza la cadena (0,6 s). Si engancha al jugador, lo atrae (1,1 – 1,4 s)
-///     y encadena un golpe con mazo.
-///   - Si no, camina hacia el jugador.
+/// Máquina de estados de combate:
+///   Perseguir → camina hacia el jugador.            Cerca → GolpeMazo.
+///                                                   A media distancia y cadena lista → Cadena.
+///   GolpeMazo → alza el mazo desde 0,45 s y golpea el suelo a 1,15 s (onda de choque visual). → Pausa.
+///   Cadena    → lanza la cadena (0,6 s). Si engancha al jugador lo atrae (1,1 – 1,4 s) → GolpeMazo; si no → Pausa.
+///   Pausa     → quieto pausaEntreAtaques s. → Perseguir.
 /// Tiempos sacados de carcelero_rig.json (eventos y cadena).
 /// </summary>
 public class CarceleroBoss : BossBase
 {
+    public enum Estado { Perseguir, GolpeMazo, Cadena, Pausa }
+
     [Header("Movimiento")]
     [SerializeField] private float velocidadCaminar = 0.87f;
     [Tooltip("Velocidad (u/s) a la que la animación de caminar no patina.")]
@@ -51,8 +54,13 @@ public class CarceleroBoss : BossBase
     [Tooltip("Escala de los sprites de la cadena y la onda: 1 según la norma de PixelArt.")]
     [SerializeField] private float escalaArte = 1f;
 
+    [Header("Estado (solo lectura, para depurar)")]
+    [SerializeField] private Estado estado = Estado.Perseguir;
+
     private BossChain cadena;
     private float recargaCadenaRestante = 1.5f;
+
+    public Estado EstadoActual => estado;
 
     protected override void Awake()
     {
@@ -70,35 +78,55 @@ public class CarceleroBoss : BossBase
         if (cadena != null) cadena.Ocultar();
     }
 
+    private void CambiarEstado(Estado nuevo) => estado = nuevo;
+
     protected override IEnumerator Combate()
     {
+        CambiarEstado(Estado.Perseguir);
         while (!Muerto)
         {
             recargaCadenaRestante -= Time.deltaTime;
+            // Reaccionando a un golpe (BossBase) o sin jugador: espera.
             if (player == null || enAccion)
             {
                 yield return null;
                 continue;
             }
 
-            float distancia = Mathf.Abs(DistanciaX);
-            if (distancia <= alcanceMazo)
+            switch (estado)
             {
-                yield return GolpeMazo();
-                yield return Pausa();
-            }
-            else if (recargaCadenaRestante <= 0f && distancia >= distanciaMinCadena && distancia <= alcanceCadena)
-            {
-                recargaCadenaRestante = recargaCadena;
-                bool enganchado = false;
-                yield return LanzarCadena(r => enganchado = r);
-                if (enganchado && !Muerto) yield return GolpeMazo();
-                yield return Pausa();
-            }
-            else
-            {
-                CaminarHaciaJugador(velocidadCaminar, velocidadNaturalCaminar);
-                yield return null;
+                case Estado.Perseguir:
+                {
+                    float distancia = Mathf.Abs(DistanciaX);
+                    if (distancia <= alcanceMazo) CambiarEstado(Estado.GolpeMazo);
+                    else if (recargaCadenaRestante <= 0f && distancia >= distanciaMinCadena && distancia <= alcanceCadena)
+                        CambiarEstado(Estado.Cadena);
+                    else
+                    {
+                        CaminarHaciaJugador(velocidadCaminar, velocidadNaturalCaminar);
+                        yield return null;
+                    }
+                    break;
+                }
+
+                case Estado.GolpeMazo:
+                    yield return GolpeMazo();
+                    CambiarEstado(Estado.Pausa);
+                    break;
+
+                case Estado.Cadena:
+                {
+                    recargaCadenaRestante = recargaCadena;
+                    bool enganchado = false;
+                    yield return LanzarCadena(r => enganchado = r);
+                    CambiarEstado(enganchado && !Muerto ? Estado.GolpeMazo : Estado.Pausa);
+                    break;
+                }
+
+                case Estado.Pausa:
+                    yield return Pausa();
+                    CambiarEstado(Estado.Perseguir);
+                    break;
             }
         }
     }

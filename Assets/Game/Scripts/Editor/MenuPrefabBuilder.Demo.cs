@@ -71,6 +71,8 @@ namespace Game.EditorTools
             // su SwordHitbox contra la capa Enemy (como en la Zona 1) y PlayerAttack con hasSword.
             if (jugador != null) EquiparEspadaDemo(jugador);
 
+            ArmasEnSuelo(scene);
+
             // Cámara: Brain en la Main Camera + CinemachineCamera siguiendo al jugador, limitada a la sala.
             var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
             camGo.transform.position = new Vector3(0f, 0f, -10f);
@@ -190,6 +192,70 @@ namespace Game.EditorTools
             soAtk.FindProperty("heavyCooldown").floatValue = 0.9f;   // valores de la Zona 1
             soAtk.FindProperty("heavyKnockback").floatValue = 9f;
             soAtk.ApplyModifiedPropertiesWithoutUndo();
+
+            // Catálogo de armas (inventario de 2 huecos, recoger con E y cambiar con F).
+            ArmasInventario.AsignarCatalogo(ataque, ArmasInventario.CrearCatalogo());
+        }
+
+        // Armas en el suelo para probar el inventario (x en píxeles del arte, antes del primer enemigo).
+        private static readonly (_Scripts.Player.Attack.WeaponType tipo, string sprite, float xPx)[] DemoArmas =
+        {
+            (_Scripts.Player.Attack.WeaponType.TwinDaggers, "dagas_gemelas", 85f),
+            (_Scripts.Player.Attack.WeaponType.Axe, "hacha_del_verdugo", 105f),
+            (_Scripts.Player.Attack.WeaponType.Spear, "lanza_de_hueso", 125f),
+            (_Scripts.Player.Attack.WeaponType.Scythe, "guadana_maldita", 145f),
+        };
+
+        /// <summary>Pone (o rehace) las armas del suelo en la DemoScene abierta, sin tocar lo demás.</summary>
+        [MenuItem("Blood and Essence/Demo/Poner armas en el suelo de la DemoScene")]
+        public static void PonerArmasEnDemoAbierta()
+        {
+            if (EditorApplication.isPlaying) { Debug.LogError("Sal de Play Mode antes de poner las armas."); return; }
+            Scene scene = OpenScene(DemoScene, out bool wasClosed);
+            ArmasEnSuelo(scene);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            if (wasClosed) EditorSceneManager.CloseScene(scene, true);
+            Debug.Log("[Demo] armas en el suelo: dagas, hacha, lanza y guadaña (recoger con E, cambiar con F).");
+        }
+
+        private static void ArmasEnSuelo(Scene scene)
+        {
+            foreach (var root in scene.GetRootGameObjects())
+                if (root.name == "Armas_Suelo") Object.DestroyImmediate(root);
+
+            var padre = new GameObject("Armas_Suelo");
+            SceneManager.MoveGameObjectToScene(padre, scene);
+            int ground = LayerMask.GetMask("Ground");
+            foreach (var (tipo, spriteName, xPx) in DemoArmas)
+            {
+                Sprite sprite = null;
+                foreach (var a in AssetDatabase.LoadAllAssetsAtPath($"Assets/Game/Sprites/Player/Weapons/arma_{spriteName}.png"))
+                    if (a is Sprite s) { sprite = s; break; }
+                if (sprite == null) { Debug.LogError($"DemoScene: falta el sprite arma_{spriteName}."); continue; }
+
+                // Apoyada en el suelo: rayo hacia abajo desde lo alto de la sala hasta los colliders del piso.
+                float x = PixelArt.Px(xPx - DemoAncho * 0.5f);
+                Physics2D.SyncTransforms();
+                RaycastHit2D hit = Physics2D.Raycast(new Vector2(x, PixelArt.Px(DemoAlto * 0.5f)), Vector2.down, PixelArt.Px(DemoAlto), ground);
+                float suelo = hit.collider != null ? hit.point.y : PixelArt.Px(135f - 238f);
+
+                var go = new GameObject($"Arma_{tipo}");
+                go.transform.SetParent(padre.transform, false);
+                go.transform.position = new Vector3(x, suelo + sprite.bounds.extents.y - sprite.bounds.center.y + PixelArt.Px(2f), 0f);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = sprite;
+                sr.sortingOrder = 5;
+                var col = go.AddComponent<BoxCollider2D>();
+                col.isTrigger = true;
+                col.size = new Vector2(Mathf.Max(sprite.bounds.size.x, PixelArt.Px(16f)), Mathf.Max(sprite.bounds.size.y, PixelArt.Px(24f)));
+                col.offset = sprite.bounds.center;
+                var pickup = go.AddComponent<WeaponPickup>();
+                var so = new SerializedObject(pickup);
+                so.FindProperty("weaponToEquip").enumValueIndex = (int)tipo;
+                so.FindProperty("pickupSpriteRenderer").objectReferenceValue = sr;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
         }
 
         private static T Asegurar<T>(GameObject go) where T : Component
