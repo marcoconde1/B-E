@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c2a389515ebcf04ba726df3f90919b7, type: 3}
+  m_Name: Weapon_Espada
+  m_EditorClassIdentifier: Assembly-CSharp::_Scripts.Player.Attack.WeaponData
+  weaponType: 0
+  weaponName: Espada
+  lightDamage: 1
+  lightKnockback: 5
+  attackCooldown: 0.35
+  comboResetTime: 0.85
+  hitboxActiveDuration: 0.15
+  heavyDamage: 3
+  heavyKnockback: 10
+  chargeTimeRequired: 0.75
+  heavyCooldown: 0.6
