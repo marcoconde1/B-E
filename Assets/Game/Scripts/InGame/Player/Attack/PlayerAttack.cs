@@ -1,3 +1,4 @@
+using Game.Audio;
 using System;
 using _Scripts.Player.Attack;
 using Game.Combat;
@@ -62,8 +63,13 @@ namespace _Scripts.Player
         [SerializeField] private float heavyKnockback = 10f;
 
         [Header("Combo ligero")]
-        [Tooltip("Si vuelves a atacar antes de este tiempo sale el segundo golpe del combo (AttackLight2).")]
+        [Tooltip("Si vuelves a atacar antes de este tiempo sale el siguiente golpe del combo (AttackLight2 y AttackLight3).")]
         [SerializeField] private float comboResetTime = 0.6f;
+        [Tooltip("Tercer golpe (remate): multiplica el daño y el empuje del golpe ligero.")]
+        [SerializeField] private float finisherDamageMultiplier = 1.5f;
+        [SerializeField] private float finisherKnockbackMultiplier = 1.8f;
+        [Tooltip("Ventana de golpe del remate (empieza más tarde: primero alza la espada).")]
+        [SerializeField] private Vector2 finisherHitWindow = new Vector2(0.15f, 0.3f);
 
         [Header("Ventana de golpe (segundos desde que empieza el ataque, medidos con la espada)")]
         [SerializeField] private Vector2 lightHitWindow = new Vector2(0.08f, 0.25f);
@@ -88,7 +94,7 @@ namespace _Scripts.Player
         private int comboStep;
         private float lastLightTime = -10f;
         // Duración de las animaciones de la espada: las ventanas de golpe están medidas con ellas.
-        private const float SwordLight = 0.3333f, SwordLight2 = 0.3f, SwordHeavy = 0.45f;
+        private const float SwordLight = 0.3333f, SwordLight2 = 0.3f, SwordLight3 = 0.4f, SwordHeavy = 0.45f;
         private float trailTimer;
         private bool currentHeavy;
         private int runSlot;               // hueco con el arma de la run (la del Mercader)
@@ -99,6 +105,9 @@ namespace _Scripts.Player
         public WeaponConfig[] InventorySlots => inventorySlots;
         public int ActiveSlotIndex => activeSlotIndex;
         public WeaponConfig ActiveWeapon => inventorySlots[activeSlotIndex];
+        /// <summary>Está en un ataque o cargándolo (el Centinela lo usa para cubrirse con el escudo).</summary>
+        public bool IsAttacking => attackTimer >= 0f;
+        public bool IsCharging => isCharging;
 
         private void Start()
         {
@@ -272,11 +281,15 @@ namespace _Scripts.Player
                 }
                 else
                 {
-                    // Segundo golpe del combo si el anterior fue hace poco.
-                    bool segundo = comboStep == 1 && Time.time - lastLightTime <= comboResetTime;
-                    comboStep = segundo ? 0 : 1;
+                    // Combo de tres golpes: cada golpe seguido (antes de comboResetTime) pasa al siguiente.
+                    bool seguido = Time.time - lastLightTime <= comboResetTime;
+                    comboStep = seguido && comboStep < 2 ? comboStep + 1 : 0;
                     lastLightTime = Time.time;
-                    PerformAttack(lightDamage, lightCooldown, lightKnockback, segundo ? "attackLight2" : "attackLight", lightHitWindow);
+                    if (comboStep == 2)
+                        PerformAttack(Mathf.CeilToInt(lightDamage * finisherDamageMultiplier), lightCooldown,
+                            lightKnockback * finisherKnockbackMultiplier, "attackLight3", finisherHitWindow);
+                    else
+                        PerformAttack(lightDamage, lightCooldown, lightKnockback, comboStep == 1 ? "attackLight2" : "attackLight", lightHitWindow);
                 }
             }
         }
@@ -328,12 +341,15 @@ namespace _Scripts.Player
         {
             if (animator == null || animator.runtimeAnimatorController == null) return 1f;
             string accion = animTrigger == "attackHeavy" ? "AttackHeavy" : "AttackLight";
-            bool segundo = animTrigger == "attackLight2";
-            float referencia = animTrigger == "attackHeavy" ? SwordHeavy : segundo ? SwordLight2 : SwordLight;
+            // Golpe del combo: "" (primero), "2" o "3"; el clip de cada arma acaba en ese número.
+            string paso = animTrigger == "attackLight2" ? "2" : animTrigger == "attackLight3" ? "3" : "";
+            float referencia = animTrigger == "attackHeavy" ? SwordHeavy
+                : paso == "2" ? SwordLight2 : paso == "3" ? SwordLight3 : SwordLight;
             foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
             {
                 if (clip == null || !clip.name.StartsWith("Main_Character_" + accion)) continue;
-                if (clip.name.EndsWith("2") != segundo) continue;
+                bool termina = paso == "" ? !clip.name.EndsWith("2") && !clip.name.EndsWith("3") : clip.name.EndsWith(paso);
+                if (!termina) continue;
                 return Mathf.Clamp(clip.length / referencia, 0.5f, 2f);
             }
             return 1f;
@@ -389,6 +405,10 @@ namespace _Scripts.Player
         {
             cooldownTimer = cooldown;
             currentHeavy = animTrigger == "attackHeavy";
+            Sonido.Efecto(currentHeavy ? Sonido.Sfx.AtaqueFuerte : Sonido.Sfx.Ataque);
+            // Atacar hace ruido: el Oyente lo oye aunque estés quieto (High Concept).
+            PlayerMovement movement = GetComponent<PlayerMovement>();
+            if (movement != null) movement.MakeNoise(-1f, currentHeavy ? 0.6f : 0.4f);
             trailTimer = 0f;
             currentHitWindow = hitWindow * HitWindowScale(animTrigger);
             attackTimer = 0f;
@@ -402,6 +422,7 @@ namespace _Scripts.Player
                 EquipmentStats.WeaponStats weapon = EquipmentStats.Weapon(id);
                 bool heavy = animTrigger == "attackHeavy";
                 damage = heavy ? weapon.Damage * heavyMultiplier : weapon.Damage;
+                if (animTrigger == "attackLight3") damage = Mathf.CeilToInt(damage * finisherDamageMultiplier);
                 if (id == RunState.WeaponId && RunState.WeaponHits <= 0) damage = Mathf.Max(1, Mathf.CeilToInt(damage * 0.5f));
                 cooldownTimer = cooldown * weapon.Cooldown;
                 if (swordHitbox != null) swordHitbox.SetReach(weapon.ReachX, weapon.ReachY);
@@ -421,6 +442,7 @@ namespace _Scripts.Player
             {
                 animator.ResetTrigger("attackLight");
                 animator.ResetTrigger("attackLight2");
+                animator.ResetTrigger("attackLight3");
                 animator.ResetTrigger("attackHeavy");
                 animator.SetTrigger(animTrigger);
             }

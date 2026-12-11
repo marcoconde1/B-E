@@ -1,0 +1,455 @@
+{
+ "enemigo": "Gran Oyente",
+ "alto_aprox_px": 38,
+ "piezas": {
+  "gran_oyente_cabeza": {
+   "tamano": [
+    17,
+    10
+   ],
+   "pivote_px": [
+    3,
+    5
+   ],
+   "pivote_unity": [
+    0.2059,
+    0.45
+   ],
+   "articulaciones": {
+    "oreja": [
+     5,
+     2
+    ]
+   }
+  },
+  "gran_oyente_oreja_d": {
+   "tamano": [
+    6,
+    19
+   ],
+   "pivote_px": [
+    2,
+    17
+   ],
+   "pivote_unity": [
+    0.4167,
+    0.0789
+   ],
+   "articulaciones": {}
+  },
+  "gran_oyente_oreja_t": {
+   "tamano": [
+    6,
+    18
+   ],
+   "pivote_px": [
+    2,
+    16
+   ],
+   "pivote_unity": [
+    0.4167,
+    0.0833
+   ],
+   "articulaciones": {}
+  },
+  "gran_oyente_torso": {
+   "tamano": [
+    14,
+    14
+   ],
+   "pivote_px": [
+    5,
+    10
+   ],
+   "pivote_unity": [
+    0.3929,
+    0.25
+   ],
+   "articulaciones": {
+    "cuello": [
+     9,
+     4
+    ],
+    "hombro": [
+     7,
+     5
+    ],
+    "cadera": [
+     5,
+     10
+    ]
+   }
+  },
+  "gran_oyente_brazo": {
+   "tamano": [
+    7,
+    20
+   ],
+   "pivote_px": [
+    2,
+    2
+   ],
+   "pivote_unity": [
+    0.3571,
+    0.875
+   ],
+   "articulaciones": {}
+  },
+  "gran_oyente_pierna": {
+   "tamano": [
+    10,
+    21
+   ],
+   "pivote_px": [
+    2,
+    1
+   ],
+   "pivote_unity": [
+    0.25,
+    0.9286
+   ],
+   "articulaciones": {}
+  }
+ },
+ "huesos": [
+  {
+   "nombre": "brazo_t",
+   "pieza": "gran_oyente_brazo",
+   "padre": "torso",
+   "articulacion": "hombro",
+   "desplazamiento": [
+    -2,
+    0
+   ],
+   "trasero_tinte_9e9e9e": true
+  },
+  {
+   "nombre": "pierna_t",
+   "pieza": "gran_oyente_pierna",
+   "padre": "torso",
+   "articulacion": "cadera",
+   "desplazamiento": [
+    -2,
+    0
+   ],
+   "trasero_tinte_9e9e9e": true
+  },
+  {
+   "nombre": "oreja_t",
+   "pieza": "gran_oyente_oreja_t",
+   "padre": "cabeza",
+   "articulacion": "oreja",
+   "desplazamiento": [
+    -2,
+    0
+   ],
+   "trasero_tinte_9e9e9e": false
+  },
+  {
+   "nombre": "torso",
+   "pieza": "gran_oyente_torso",
+   "padre": null,
+   "articulacion": null,
+   "desplazamiento": [
+    0,
+    0
+   ],
+   "trasero_tinte_9e9e9e": false
+  },
+  {
+   "nombre": "pierna_d",
+   "pieza": "gran_oyente_pierna",
+   "padre": "torso",
+   "articulacion": "cadera",
+   "desplazamiento": [
+    1,
+    0
+   ],
+   "trasero_tinte_9e9e9e": false
+  },
+  {
+   "nombre": "brazo_d",
+   "pieza": "gran_oyente_brazo",
+   "padre": "torso",
+   "articulacion": "hombro",
+   "desplazamiento": [
+    1,
+    0
+   ],
+   "trasero_tinte_9e9e9e": false
+  },
+  {
+   "nombre": "cabeza",
+   "pieza": "gran_oyente_cabeza",
+   "padre": "torso",
+   "articulacion": "cuello",
+   "desplazamiento": [
+    1,
+    1
+   ],
+   "trasero_tinte_9e9e9e": false
+  },
+  {
+   "nombre": "oreja_d",
+   "pieza": "gran_oyente_oreja_d",
+   "padre": "cabeza",
+   "articulacion": "oreja",
+   "desplazamiento": [
+    1,
+    0
+   ],
+   "trasero_tinte_9e9e9e": false
+  }
+ ],
+ "orden_dibujo": [
+  "brazo_t",
+  "pierna_t",
+  "oreja_t",
+  "torso",
+  "pierna_d",
+  "brazo_d",
+  "cabeza",
+  "oreja_d"
+ ],
+ "angulos": "grados absolutos, positivo = antihorario; dx/dy = desplazamiento de la raíz en px",
+ "poses": {
+  "dormido_1": {
+   "dy": 10.0,
+   "torso": -60.0,
+   "cabeza": -40.0,
+   "oreja_d": -75.0,
+   "oreja_t": -85.0,
+   "brazo_d": 10.0,
+   "brazo_t": 0.0,
+   "pierna_d": 70.0,
+   "pierna_t": 55.0
+  },
+  "dormido_2": {
+   "dy": 10.0,
+   "torso": -62.0,
+   "cabeza": -42.0,
+   "oreja_d": -78.0,
+   "oreja_t": -88.0,
+   "brazo_d": 12.0,
+   "brazo_t": 2.0,
+   "pierna_d": 70.0,
+   "pierna_t": 55.0
+  },
+  "alerta": {
+   "dy": 6.0,
+   "torso": -20.0,
+   "cabeza": -8.0,
+   "oreja_d": 10.0,
+   "oreja_t": 25.0,
+   "brazo_d": 20.0,
+   "brazo_t": -10.0,
+   "pierna_d": 8.0,
+   "pierna_t": -6.0
+  },
+  "correr_1": {
+   "torso": -38.0,
+   "cabeza": -18.0,
+   "oreja_d": -35.0,
+   "oreja_t": -25.0,
+   "brazo_d": -40.0,
+   "brazo_t": 45.0,
+   "pierna_d": 40.0,
+   "pierna_t": -35.0,
+   "dy": 7.0
+  },
+  "correr_2": {
+   "dy": 7.0,
+   "torso": -40.0,
+   "cabeza": -20.0,
+   "oreja_d": -45.0,
+   "oreja_t": -35.0,
+   "brazo_d": 10.0,
+   "brazo_t": 0.0,
+   "pierna_d": 0.0,
+   "pierna_t": 0.0
+  },
+  "correr_3": {
+   "torso": -38.0,
+   "cabeza": -18.0,
+   "oreja_d": -35.0,
+   "oreja_t": -25.0,
+   "brazo_d": 45.0,
+   "brazo_t": -40.0,
+   "pierna_d": -35.0,
+   "pierna_t": 40.0,
+   "dy": 7.0
+  },
+  "correr_4": {
+   "dy": 7.0,
+   "torso": -40.0,
+   "cabeza": -20.0,
+   "oreja_d": -45.0,
+   "oreja_t": -35.0,
+   "brazo_d": 0.0,
+   "brazo_t": 10.0,
+   "pierna_d": 0.0,
+   "pierna_t": 0.0
+  },
+  "mordisco_1": {
+   "dx": -2.0,
+   "torso": -15.0,
+   "cabeza": 15.0,
+   "oreja_d": -10.0,
+   "oreja_t": 0.0,
+   "brazo_d": 60.0,
+   "brazo_t": 40.0,
+   "pierna_d": 20.0,
+   "pierna_t": -20.0,
+   "dy": 6.0
+  },
+  "mordisco_2": {
+   "dx": 4.0,
+   "torso": -45.0,
+   "cabeza": -25.0,
+   "oreja_d": -60.0,
+   "oreja_t": -50.0,
+   "brazo_d": 80.0,
+   "brazo_t": 70.0,
+   "pierna_d": 40.0,
+   "pierna_t": -40.0,
+   "dy": 7.0
+  },
+  "dano": {
+   "dx": -2.0,
+   "torso": -10.0,
+   "cabeza": 20.0,
+   "oreja_d": 30.0,
+   "oreja_t": 40.0,
+   "brazo_d": -30.0,
+   "brazo_t": -40.0,
+   "pierna_d": 10.0,
+   "pierna_t": -10.0,
+   "dy": 6.0
+  },
+  "agachado": {
+   "dx": -1,
+   "dy": 9,
+   "torso": -50,
+   "cabeza": -25,
+   "oreja_d": -70,
+   "oreja_t": -60,
+   "brazo_d": -20,
+   "brazo_t": -30,
+   "pierna_d": 70,
+   "pierna_t": 60
+  },
+  "salto": {
+   "dx": 3,
+   "dy": -4,
+   "torso": -60,
+   "cabeza": -30,
+   "oreja_d": -100,
+   "oreja_t": -95,
+   "brazo_d": 70,
+   "brazo_t": 60,
+   "pierna_d": -40,
+   "pierna_t": -55
+  },
+  "embestida": {
+   "dx": 7,
+   "dy": 7,
+   "torso": -45,
+   "cabeza": -25,
+   "oreja_d": -60,
+   "oreja_t": -50,
+   "brazo_d": 85,
+   "brazo_t": 75,
+   "pierna_d": 40,
+   "pierna_t": -40
+  }
+ },
+ "animaciones": {
+  "dormir": {
+   "secuencia": [
+    "dormido_1",
+    "dormido_2"
+   ],
+   "fotogramas_entre_claves_a_24fps": [
+    14,
+    14
+   ],
+   "bucle": true
+  },
+  "despertar": {
+   "secuencia": [
+    "dormido_1",
+    "alerta",
+    "alerta"
+   ],
+   "fotogramas_entre_claves_a_24fps": [
+    6,
+    3,
+    8
+   ],
+   "bucle": false
+  },
+  "perseguir": {
+   "secuencia": [
+    "correr_1",
+    "correr_2",
+    "correr_3",
+    "correr_4"
+   ],
+   "fotogramas_entre_claves_a_24fps": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "bucle": true
+  },
+  "ataque": {
+   "secuencia": [
+    "alerta",
+    "mordisco_1",
+    "mordisco_2",
+    "alerta"
+   ],
+   "fotogramas_entre_claves_a_24fps": [
+    4,
+    2,
+    6,
+    2
+   ],
+   "bucle": false
+  },
+  "dano": {
+   "secuencia": [
+    "alerta",
+    "dano",
+    "alerta"
+   ],
+   "fotogramas_entre_claves_a_24fps": [
+    2,
+    8,
+    2
+   ],
+   "bucle": false
+  },
+  "salto_embestida": {
+   "secuencia": [
+    "alerta",
+    "agachado",
+    "salto",
+    "embestida",
+    "alerta"
+   ],
+   "fotogramas_entre_claves_a_24fps": [
+    4,
+    6,
+    6,
+    4,
+    6
+   ],
+   "bucle": false
+  }
+ },
+ "cambios_de_pieza": {},
+ "basado_en": "Zona1/oyente (mismos huesos, poses y animaciones)",
+ "nota_zona2": "Detecta ruidos a más distancia (orejas más largas). Nueva animación salto_embestida: el desplazamiento horizontal del salto lo mueve la física/código; dx/dy de las poses solo es el gesto del cuerpo."
+}

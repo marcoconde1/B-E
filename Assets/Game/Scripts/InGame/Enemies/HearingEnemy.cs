@@ -25,6 +25,12 @@ public class HearingEnemy : MonoBehaviour
     [SerializeField] private float patrolDuration = 5f;
     [SerializeField] private float loseTargetTime = 2f;
 
+    [Header("Salto-embestida (Gran Oyente)")]
+    [Tooltip("Si el jugador está a menos de esto (y fuera de su alcance de mordisco) salta hacia él. 0 = no salta.")]
+    [SerializeField] private float distanciaEmbestida = 0f;
+    [SerializeField] private Vector2 fuerzaEmbestida = new Vector2(6f, 4f);
+    [SerializeField] private float recargaEmbestida = 2.5f;
+
     [Header("Animator")]
     [SerializeField] private Animator animator;
     [Tooltip("Velocidad (u/s) a la que la animación de caminar se ve sin patinar con velocidad de reproducción 1. " +
@@ -96,6 +102,14 @@ public class HearingEnemy : MonoBehaviour
     {
         if (player == null) return;
 
+        // Pegado a él (aunque vayas agachado y sin ruido): se despierta y ataca.
+        if (attack != null && attack.InRange(player.transform))
+        {
+            currentState = EnemyState.Chase;
+            stateTimer = loseTargetTime;
+            return;
+        }
+
         if (player.CurrentNoiseRadius > 0f)
         {
             float distanceToPlayer = Vector2.Distance(transform.position, player.transform.position);
@@ -163,9 +177,27 @@ public class HearingEnemy : MonoBehaviour
         FlipSprite(patrolDirection);
     }
 
+    private float embestidaTimer;
+    private float enEmbestida;
+
     private void HandleChase()
     {
         if (player == null) return;
+        if (embestidaTimer > 0f) embestidaTimer -= Time.fixedDeltaTime;
+        if (enEmbestida > 0f) { enEmbestida -= Time.fixedDeltaTime; return; } // en el aire: no frena el salto
+
+        float distX = player.transform.position.x - transform.position.x;
+        if (distanciaEmbestida > 0f && embestidaTimer <= 0f && Mathf.Abs(rb.linearVelocity.y) < 0.05f
+            && Mathf.Abs(distX) <= distanciaEmbestida && (attack == null || !attack.InRange(player.transform)))
+        {
+            float d = Mathf.Sign(distX);
+            FlipSprite(d);
+            rb.linearVelocity = new Vector2(d * fuerzaEmbestida.x, fuerzaEmbestida.y);
+            if (animator != null) animator.SetTrigger("salto"); // animación salto_embestida (Gran Oyente)
+            embestidaTimer = recargaEmbestida;
+            enEmbestida = 0.35f;
+            return;
+        }
 
         float dx = player.transform.position.x - transform.position.x;
         // Jugador justo encima o debajo: se queda quieto (si no, el signo de dx cambia cada frame y tiembla).

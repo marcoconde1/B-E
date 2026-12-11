@@ -108,6 +108,85 @@ namespace Game.EditorTools
             { "body/Muslo_L", -35f }, { "body/Muslo_L/Pierna_L", -10f },
         };
 
+        // Tercer golpe del combo (remate): alza la espada por encima de la cabeza y la baja de un tajo con paso al frente.
+        private static Dictionary<string, float> Alzar => new Dictionary<string, float>
+        {
+            { "body/torso", 10f }, { "body/torso/head", -4f },
+            { "body/torso/Arm_R", 150f }, { "body/torso/Arm_R/anteArm_R", -45f },
+            { "body/torso/Arm_L", -30f }, { "body/torso/Arm_L/anteArm_L", 20f },
+            { "body/Muslo_R", 15f }, { "body/Muslo_R/Pierna_R", -10f },
+            { "body/Muslo_L", -10f },
+        };
+
+        private static Dictionary<string, float> Tajo => new Dictionary<string, float>
+        {
+            { "body/torso", -15f }, { "body/torso/head", 8f },
+            { "body/torso/Arm_R", 35f }, { "body/torso/Arm_R/anteArm_R", -70f },
+            { "body/torso/Arm_L", -40f }, { "body/torso/Arm_L/anteArm_L", 30f },
+            { "body/Muslo_R", 45f }, { "body/Muslo_R/Pierna_R", -40f },
+            { "body/Muslo_L", -35f }, { "body/Muslo_L/Pierna_L", -5f },
+        };
+
+        private static Dictionary<string, float> TajoFin => Con(Tajo,
+            ("body/torso", -20f), ("body/torso/Arm_R", 10f), ("body/torso/Arm_R/anteArm_R", -65f));
+
+        // A mitad del tajo: el brazo baja por delante con la espada aún hacia arriba (se lee el arco).
+        private static Dictionary<string, float> TajoMitad => Con(Tajo,
+            ("body/torso", -5f), ("body/torso/Arm_R", 95f), ("body/torso/Arm_R/anteArm_R", -35f));
+
+        public const string ClipTercerGolpe = "Sword/Main_Character_AttackLightR3";
+        public const float DuracionTercerGolpe = 0.4f;
+
+        /// <summary>
+        /// Tercer golpe del combo ligero de la espada: clip Sword/Main_Character_AttackLightR3, estado
+        /// Main_Character_AttackLight3 con el trigger attackLight3 (desde cualquier estado) y vuelta a Idle.
+        /// Las demás armas lo cambian en su override (ArmasInventario).
+        /// </summary>
+        [MenuItem("Blood and Essence/Jugador/Crear tercer golpe del combo de espada")]
+        public static void CrearTercerGolpe()
+        {
+            var root = PrefabUtility.LoadPrefabContents(Prefab);
+            var reposo = new Dictionary<string, (Vector3 pos, Vector3 rot)>();
+            try
+            {
+                foreach (string h in Huesos)
+                {
+                    Transform t = root.transform.Find(h);
+                    if (t == null) { Debug.LogError($"Main_Character: falta el hueso {h}."); return; }
+                    reposo[h] = (t.localPosition, t.localEulerAngles);
+                }
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+
+            float bajo = -PixelArt.Px(3f);
+            var clip = Clip(ClipTercerGolpe, false, reposo, (0f, null, 0f), (0.07f, Alzar, 0f), (0.14f, Alzar, 0f),
+                (0.17f, TajoMitad, bajo * 0.5f), (0.2f, Tajo, bajo), (0.3f, TajoFin, bajo), (DuracionTercerGolpe, null, 0f));
+
+            var ac = AssetDatabase.LoadAssetAtPath<AnimatorController>(Controller);
+            if (ac.parameters.All(p => p.name != "attackLight3")) ac.AddParameter("attackLight3", AnimatorControllerParameterType.Trigger);
+            AnimatorStateMachine sm = ac.layers[0].stateMachine;
+            AnimatorState idle = sm.states.First(x => x.state.name == "Idle").state;
+            AnimatorState light = sm.states.First(x => x.state.name == "Main_Character_AttackLight").state;
+            var child = sm.states.FirstOrDefault(x => x.state.name == "Main_Character_AttackLight3");
+            AnimatorState st = child.state ?? sm.AddState("Main_Character_AttackLight3",
+                sm.states.First(x => x.state == light).position + new Vector3(0f, 120f, 0f));
+            st.motion = clip;
+            st.writeDefaultValues = light.writeDefaultValues;
+            st.speedParameterActive = true;
+            st.speedParameter = "attackSpeed";
+            foreach (var tr in st.transitions.ToArray()) st.RemoveTransition(tr);
+            foreach (var tr in sm.anyStateTransitions.Where(t => t.destinationState == st).ToArray()) sm.RemoveAnyStateTransition(tr);
+            var entrar = sm.AddAnyStateTransition(st);
+            entrar.hasExitTime = false; entrar.duration = 0f; entrar.canTransitionToSelf = false;
+            entrar.AddCondition(AnimatorConditionMode.If, 0f, "attackLight3");
+            entrar.AddCondition(AnimatorConditionMode.IfNot, 0f, "dead");
+            var salir = st.AddTransition(idle);
+            salir.hasExitTime = true; salir.exitTime = 1f; salir.duration = 0f;
+            EditorUtility.SetDirty(ac);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[Jugador] tercer golpe del combo creado (AttackLightR3, trigger attackLight3).");
+        }
+
         private static Dictionary<string, float> Con(Dictionary<string, float> d, params (string h, float g)[] cambios)
         {
             foreach (var (h, g) in cambios) d[h] = g;
@@ -373,7 +452,15 @@ namespace Game.EditorTools
 
         /// <summary>Vista previa: dibuja cada clip en varias fases sobre el prefab (para revisar las poses).</summary>
         [MenuItem("Blood and Essence/Jugador/Vista previa de animaciones (Logs)")]
-        public static void VistaPrevia()
+        public static void VistaPrevia() => VistaPrevia(null, "jugador_animaciones.png");
+
+        [MenuItem("Blood and Essence/Jugador/Vista previa del combo de espada (Logs)")]
+        public static void VistaPreviaCombo() => VistaPrevia(new[]
+        {
+            "Sword/Main_Character_AttackLightR", "Sword/Main_Character_AttackLightR2", "Sword/Main_Character_AttackLightR3",
+        }, "jugador_combo.png");
+
+        private static void VistaPrevia(string[] clipsFijos, string archivo)
         {
             string dir = System.Environment.GetEnvironmentVariable("CAPTURA_DIR");
             if (string.IsNullOrEmpty(dir)) dir = "Logs";
@@ -392,10 +479,10 @@ namespace Game.EditorTools
             cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(0.19f, 0.07f, 0.1f);
             var rt = new RenderTexture(160, 160, 24); cam.targetTexture = rt;
             string lista = System.Environment.GetEnvironmentVariable("CAPTURA_CLIPS");
-            string[] clips = string.IsNullOrEmpty(lista)
+            string[] clips = clipsFijos != null ? clipsFijos : string.IsNullOrEmpty(lista)
                 ? new[] { "Idle", "Walk", "Jump", "Hurt", "Death", "Crouch", "CrouchWalk", "Cast", "Lunge" }
                 : lista.Split(',');
-            float[] fases = { 0f, 0.25f, 0.5f, 0.75f, 1f };
+            float[] fases = { 0f, 0.2f, 0.35f, 0.5f, 0.75f, 1f };
             var hoja = new Texture2D(160 * fases.Length, 160 * clips.Length, TextureFormat.RGB24, false);
             for (int pasada = 0; pasada < 2; pasada++)
                 for (int c = 0; c < clips.Length; c++)
@@ -415,12 +502,12 @@ namespace Game.EditorTools
                     }
                 }
             hoja.Apply();
-            File.WriteAllBytes(Path.Combine(dir, "jugador_animaciones.png"), hoja.EncodeToPNG());
+            File.WriteAllBytes(Path.Combine(dir, archivo), hoja.EncodeToPNG());
             RenderTexture.active = null;
             Object.DestroyImmediate(go);
             Object.DestroyImmediate(cam.gameObject);
             UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(escena);
-            Debug.Log($"[Jugador] vista previa en {dir}/jugador_animaciones.png");
+            Debug.Log($"[Jugador] vista previa en {dir}/{archivo}");
         }
     }
 }

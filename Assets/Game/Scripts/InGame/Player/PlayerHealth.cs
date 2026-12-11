@@ -1,3 +1,4 @@
+using Game.Audio;
 using System;
 using System.Collections;
 using Game.Progress;
@@ -55,6 +56,8 @@ namespace _Scripts.Player
 
         public bool IsKnockedBack { get; private set; }
         public bool IsInvulnerable => isInvulnerable || abilityInvulnerable > 0;
+        /// <summary>Invulnerable por una habilidad (Embestida sangrienta): atraviesa a los enemigos.</summary>
+        public bool InvulnerableByAbility => abilityInvulnerable > 0;
         public bool IsDead => currentHealth <= 0;
         public int CurrentHealth => currentHealth;
         public int MaxHealth => useProgressHealth ? PlayerProgress.MaxHealth + RunState.TempMaxHealth : maxHealth;
@@ -88,6 +91,7 @@ namespace _Scripts.Player
             float protection = EquipmentStats.CurrentProtection;
             if (RunState.ArmorHits > 0) RunState.UseArmorHit();
             int finalDamage = Mathf.Max(1, Mathf.RoundToInt(damage * (1f - protection)));
+            Sonido.Efecto(Sonido.Sfx.DanoJugador);
 
             currentHealth = Mathf.Max(0, currentHealth - finalDamage);
             UpdateHealthUI();
@@ -221,6 +225,7 @@ namespace _Scripts.Player
         {
             if (dying) return;
             dying = true;
+            Sonido.Efecto(Sonido.Sfx.MuerteJugador);
             StartCoroutine(DeathSequence());
         }
 

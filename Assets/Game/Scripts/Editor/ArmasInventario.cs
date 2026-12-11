@@ -36,6 +36,15 @@ namespace Game.EditorTools
         // Clips de ataque del Animator base (espada) → nombre del clip de cada arma.
         private static readonly string[] ClipsAtaque = { "AttackLight", "AttackHeavy", "ChargeAttack" };
 
+        /// <summary>Solo rehace los override controllers de cada arma (no toca escenas: se puede usar en Play).</summary>
+        [MenuItem("Blood and Essence/Armas/Actualizar animaciones de las armas")]
+        public static void ActualizarOverrides()
+        {
+            CrearCatalogo();
+            AssetDatabase.SaveAssets();
+            Debug.Log("[Armas] override controllers actualizados (incluye el tercer golpe del combo).");
+        }
+
         [MenuItem("Blood and Essence/Armas/Configurar inventario de armas")]
         public static void Configurar()
         {
@@ -131,9 +140,13 @@ namespace Game.EditorTools
                 string accion = ClipsAtaque.FirstOrDefault(c => original.name == $"Main_Character_{c}R");
                 string extra = "";
                 if (accion == null && original.name == "Main_Character_AttackLightR2") { accion = "AttackLight"; extra = "2"; }
+                if (accion == null && original.name == "Main_Character_AttackLightR3") { accion = "AttackLight"; extra = "3"; }
                 if (accion == null) continue;
                 string clipPath = $"{Anims}{carpeta}/Main_Character_{accion}{sufijo}{extra}.anim";
                 var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath);
+                // Tercer golpe: si el arma no tiene el suyo, remata con su golpe pesado.
+                if (clip == null && extra == "3")
+                    clip = AssetDatabase.LoadAssetAtPath<AnimationClip>($"{Anims}{carpeta}/Main_Character_AttackHeavy{sufijo}.anim");
                 if (clip == null) { Debug.LogWarning($"[Armas] falta {clipPath}"); continue; }
                 pares[i] = new KeyValuePair<AnimationClip, AnimationClip>(original, clip);
             }

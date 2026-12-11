@@ -1,3 +1,4 @@
+using Game.Audio;
 using System.Collections;
 using UnityEngine;
 
@@ -32,7 +33,22 @@ namespace _Scripts.Player
         [Header("Noise Settings")]
         [SerializeField] private float _walkNoiseRadius = 2.5f;
         [SerializeField] private float _dashNoiseRadius = 3.5f;
-        public float CurrentNoiseRadius { get; private set; }
+        [Tooltip("Ruido de un ataque (lo oyen el Oyente y el Mago aunque estés quieto).")]
+        [SerializeField] private float _attackNoiseRadius = 3f;
+        private float _baseNoise;
+        private float _extraNoise;
+        private float _extraNoiseUntil;
+
+        /// <summary>Radio de ruido actual: andar o dash, o un ruido puntual como atacar (MakeNoise).</summary>
+        public float CurrentNoiseRadius => Mathf.Max(_baseNoise, Time.time < _extraNoiseUntil ? _extraNoise : 0f);
+
+        /// <summary>Hace ruido durante unos segundos (por ejemplo, al atacar). Sin radio usa el de ataque.</summary>
+        public void MakeNoise(float radius = -1f, float duration = 0.4f)
+        {
+            float r = radius > 0f ? radius : _attackNoiseRadius;
+            if (Time.time >= _extraNoiseUntil || r > _extraNoise) _extraNoise = r;
+            _extraNoiseUntil = Mathf.Max(_extraNoiseUntil, Time.time + duration);
+        }
 
         /// <summary>Multiplica la velocidad al andar (armaduras: Manto +10 %, Coraza -10 %).</summary>
         public float SpeedMultiplier => Game.Progress.EquipmentStats.CurrentArmor.Speed;
@@ -122,7 +138,7 @@ namespace _Scripts.Player
 
             if (_isDashing)
             {
-                CurrentNoiseRadius = _dashNoiseRadius;
+                _baseNoise = _dashNoiseRadius;
                 return;
             }
 
@@ -168,6 +184,7 @@ namespace _Scripts.Player
             if (_jumpPressed && _isGrounded && _rigidbody.linearVelocity.y <= 0.1f)
             {
                 _rigidbody.linearVelocity = new Vector2(_rigidbody.linearVelocity.x, _jumpForce);
+                Sonido.Efecto(Sonido.Sfx.Salto);
             }
             _jumpPressed = false;
 
@@ -179,11 +196,11 @@ namespace _Scripts.Player
 
             if (Mathf.Abs(movement.x) > 0.01f && _isGrounded && !silencioso)
             {
-                CurrentNoiseRadius = _walkNoiseRadius;
+                _baseNoise = _walkNoiseRadius;
             }
             else
             {
-                CurrentNoiseRadius = 0f;
+                _baseNoise = 0f;
             }
 
             _animator.SetBool("walking", movement.x != 0);
@@ -242,6 +259,7 @@ namespace _Scripts.Player
         {
             _isDashing = true;
             _canDash = false;
+            Sonido.Efecto(Sonido.Sfx.Dash);
             _dashCooldownTimer = _dashCooldown;
             _jumpPressed = false;
 

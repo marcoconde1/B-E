@@ -28,6 +28,15 @@ public class EnemyMeleeAttack : MonoBehaviour
     [Tooltip("Corazones que quita el golpe.")]
     [SerializeField] private int damage = 1;
 
+    [Header("Onda de choque (Centinela Corrupto)")]
+    [Tooltip("Fotogramas de la onda que sale por el suelo al golpear. Vacío = sin onda.")]
+    [SerializeField] private Sprite[] ondaChoque;
+    [SerializeField] private int danoOnda = 10;
+    [SerializeField] private float velocidadOnda = 5f;
+    [SerializeField] private float escalaOnda = 0.6f;
+    [Tooltip("Distancia que recorre la onda antes de deshacerse.")]
+    [SerializeField] private float alcanceOnda = 5f;
+
     [SerializeField] private Animator animator;
 
     public bool IsAttacking { get; private set; }
@@ -116,8 +125,22 @@ public class EnemyMeleeAttack : MonoBehaviour
         return (Vector2)transform.position + new Vector2(Mathf.Sign(transform.localScale.x) * attackRange * 0.7f, 0.43f);
     }
 
+    /// <summary>Onda pequeña por el suelo hacia donde mira (solo si tiene fotogramas de onda).</summary>
+    private void LanzarOnda()
+    {
+        if (ondaChoque == null || ondaChoque.Length == 0) return;
+        int dir = transform.localScale.x >= 0f ? 1 : -1;
+        Vector2 pie = transform.position;
+        var col = GetComponent<Collider2D>();
+        if (col != null) pie = new Vector2(col.bounds.center.x, col.bounds.min.y);
+        BossShockwave.Lanzar(pie + Vector2.right * dir * 0.5f, dir, ondaChoque, escalaOnda, velocidadOnda,
+            pie.x + dir * alcanceOnda, alcanceOnda / Mathf.Max(0.1f, velocidadOnda), true, danoOnda,
+            new Vector2(6f, 7f), playerLayer, 20);
+    }
+
     private void DoHit()
     {
+        LanzarOnda();
         Collider2D hit = Physics2D.OverlapCircle(HitCenter(), hitRadius, playerLayer);
         if (hit == null) return;
 

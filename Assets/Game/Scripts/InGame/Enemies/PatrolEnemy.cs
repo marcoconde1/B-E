@@ -32,6 +32,8 @@ public class PatrolEnemy : MonoBehaviour
     [Tooltip("Velocidad (u/s) a la que la animación de caminar se ve sin patinar con velocidad de reproducción 1. " +
              "El Animator recibe animSpeed = |velocidad| / este valor.")]
     [SerializeField] private float animNaturalSpeed = 0.6f;
+    [Tooltip("Velocidad de las animaciones al detectar, cargar y atacar (Mirón de Élite: ×2).")]
+    [SerializeField] private float multiplicadorAnimAlerta = 1f;
 
     [Header("Estado (solo lectura, para depurar)")]
     [SerializeField] private Estado estado = Estado.Patrulla;
@@ -42,6 +44,7 @@ public class PatrolEnemy : MonoBehaviour
     private Transform playerTransform;
     private float loseTimer;
     private Vector3 initialScale;
+    private EnemyPatrulla patrulla;
 
     public Estado EstadoActual => estado;
 
@@ -51,6 +54,7 @@ public class PatrolEnemy : MonoBehaviour
         attack = GetComponent<EnemyMeleeAttack>();
         if (animator == null) animator = GetComponentInChildren<Animator>();
         initialScale = transform.localScale;
+        patrulla = new EnemyPatrulla(rb);
     }
 
     private void Start()
@@ -110,6 +114,7 @@ public class PatrolEnemy : MonoBehaviour
         if (animator != null)
         {
             animator.SetBool("isChasing", estado != Estado.Patrulla);
+            animator.speed = estado != Estado.Patrulla ? multiplicadorAnimAlerta : 1f;
             animator.SetFloat("animSpeed", Mathf.Max(0.3f, Mathf.Abs(rb.linearVelocity.x) / animNaturalSpeed));
         }
     }
@@ -131,9 +136,16 @@ public class PatrolEnemy : MonoBehaviour
         float facingDirection = Mathf.Sign(transform.localScale.x);
         Vector2 origin = eyesPoint != null ? (Vector2)eyesPoint.position : (Vector2)transform.position;
         EnemyVision.Dibujar(origin, facingDirection, visionDistance);
-        if (!EnemyVision.VeAlJugador(origin, facingDirection, visionDistance)) return false;
+        if (!EnemyVision.VeAlJugador(origin, facingDirection, visionDistance) && !Pegado()) return false;
         loseTimer = loseTargetTime;
         return true;
+    }
+
+    /// <summary>Jugador pegado (a distancia de golpe, delante o detrás): lo nota aunque no lo vea y ataca.</summary>
+    private bool Pegado()
+    {
+        _Scripts.Player.PlayerMovement p = EnemyVision.Jugador;
+        return attack != null && p != null && p.isActiveAndEnabled && attack.InRange(p.transform);
     }
 
     private void Parar() => rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
@@ -146,7 +158,8 @@ public class PatrolEnemy : MonoBehaviour
         rb.linearVelocity = new Vector2(targetDirection.x * patrolSpeed, rb.linearVelocity.y);
         FlipSprite(targetDirection.x);
 
-        if (Mathf.Abs(currentTargetPoint.position.x - transform.position.x) < 0.5f)
+        if (Mathf.Abs(currentTargetPoint.position.x - transform.position.x) < 0.5f
+            || patrulla.DebeGirar(Mathf.Sign(targetDirection.x)))
             currentTargetPoint = currentTargetPoint == pointA ? pointB : pointA;
     }
 

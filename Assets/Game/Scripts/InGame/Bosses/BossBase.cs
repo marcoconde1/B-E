@@ -1,3 +1,4 @@
+using Game.Audio;
 using System.Collections;
 using Game.Loot;
 using Game.Progress;
@@ -45,6 +46,14 @@ public abstract class BossBase : MonoBehaviour
     [Tooltip("Paredes reales de la sala (para la embestida). Si se deja vacío, solo cuentan los límites de la arena.")]
     [SerializeField] protected LayerMask paredLayer;
 
+    [Header("Contacto")]
+    [Tooltip("Daño al jugador si se mete dentro del jefe (además lo echa fuera). 0 = solo lo empuja.")]
+    [SerializeField] protected int danoContacto = 10;
+    [Tooltip("Empujón al tocar el cuerpo del jefe (x hacia fuera, y hacia arriba).")]
+    [SerializeField] protected Vector2 empujeContacto = new Vector2(9f, 6f);
+    [Tooltip("Parte central del cuerpo que cuenta como contacto (fracción del collider del jefe).")]
+    [SerializeField] protected Vector2 nucleoContacto = new Vector2(0.6f, 0.8f);
+
     [Header("Inicio")]
     [Tooltip("Segundos desde que el jugador entra en la arena hasta que el jefe empieza a moverse (deja leer el cartel).")]
     [SerializeField] private float retrasoInicio = 1.5f;
@@ -68,6 +77,7 @@ public abstract class BossBase : MonoBehaviour
     protected bool enAccion;
 
     private Vector3 escalaInicial;
+    private Collider2D cuerpo;
     private string estadoActual;
 
     protected virtual void Awake()
@@ -76,6 +86,30 @@ public abstract class BossBase : MonoBehaviour
         if (animator == null) animator = GetComponentInChildren<Animator>();
         escalaInicial = transform.localScale;
         Vida = vidaMaxima;
+        foreach (Collider2D c in GetComponentsInChildren<Collider2D>())
+            if (!c.isTrigger) { cuerpo = c; break; }
+    }
+
+    /// <summary>
+    /// El jugador y los jefes no chocan (CapasFisica), así que podía quedarse dentro del jefe, donde sus golpes
+    /// (que salen hacia delante) no le daban. Ahora tocar el centro del jefe hace daño y lo echa hacia fuera.
+    /// </summary>
+    protected virtual void FixedUpdate()
+    {
+        if (!Activo || Muerto || cuerpo == null || player == null) return;
+        Bounds b = cuerpo.bounds;
+        Vector2 tam = new Vector2(b.size.x * nucleoContacto.x, b.size.y * nucleoContacto.y);
+        if (Physics2D.OverlapBox(b.center, tam, 0f, playerLayer) == null) return;
+
+        // Atravesarlo con la Embestida sangrienta o el dash sigue permitido.
+        var health = player.GetComponent<PlayerHealth>();
+        if (player.IsDashing || (health != null && health.InvulnerableByAbility)) return;
+
+        float dx = player.transform.position.x - b.center.x;
+        float fuera = Mathf.Abs(dx) > 0.05f ? Mathf.Sign(dx) : -Mirando;
+        Vector2 empuje = new Vector2(fuera * empujeContacto.x, empujeContacto.y);
+        // Parpadeando tras un golpe no recibe daño, pero igualmente sale del jefe.
+        if (!GolpearJugador(player, danoContacto, b.center, empuje)) player.Push(new Vector2(empuje.x, player.GetComponent<Rigidbody2D>().linearVelocity.y), 0.1f);
     }
 
     protected virtual void Start()
@@ -91,6 +125,7 @@ public abstract class BossBase : MonoBehaviour
         arena = desde;
         Activo = true;
         EstadoGeneral = EstadoJefe.Presentacion;
+        if (Sonido.ExisteMusica(Sonido.Musica.Jefe)) Sonido.PonerMusica(Sonido.Musica.Jefe, 1f);
         StartCoroutine(Empezar());
     }
 
@@ -117,6 +152,7 @@ public abstract class BossBase : MonoBehaviour
         if (!Activo) Activar(arena);
 
         Vida = Mathf.Max(0f, Vida - cantidad);
+        if (reaccionar) Sonido.Efecto(Sonido.Sfx.GolpeEnemigo);
         if (Vida <= 0f)
         {
             Morir();
@@ -142,6 +178,9 @@ public abstract class BossBase : MonoBehaviour
     {
         Muerto = true;
         EstadoGeneral = EstadoJefe.Muerto;
+        Sonido.Efecto(Sonido.Sfx.MuerteJefe);
+        if (Sonido.ExisteMusica(Sonido.Musica.Victoria)) Sonido.PonerMusica(Sonido.Musica.Victoria, 1.5f);
+        else Sonido.MusicaDeLaEscena();
         StopAllCoroutines();
         AlMorir();
         Mover(0f);
@@ -268,6 +307,7 @@ public abstract class BossBase : MonoBehaviour
         if (health != null)
         {
             if (health.IsInvulnerable) return false;
+            if (corazones > 0) Sonido.Efecto(Sonido.Sfx.GolpeJefe);
             if (corazones > 0) health.TakeDamage(corazones, origen);
             if (health.IsDead) return true;
         }

@@ -1,19 +1,22 @@
 using UnityEngine;
 using _Scripts.Player;
+using Game.Combat;
 
 /// <summary>
 /// Centinela de la Ciudadela, con máquina de estados:
 ///   Patrulla    → camina despacio entre PuntoA y PuntoB.              Si ve al jugador → Persecución.
 ///   Persecución → camina hacia el jugador y se planta a distancia.    Si puede golpear → Ataque.
 ///                                                                    Si lo pierde de vista loseTargetTime s → Patrulla.
+///                                                                    Si el jugador ataca de cerca y el escudo está listo → Bloqueo.
 ///   Ataque      → golpe pesado con anticipación larga (EnemyMeleeAttack). Al terminar → Persecución.
+///   Bloqueo     → se cubre con el escudo duracionBloqueo s: los golpes de frente no le hacen daño. → Persecución.
 /// Recibir un golpe (EnemyHealth) lo pone en Persecución mirando al jugador.
 /// Animator: isWalking (bool), animSpeed (float), ataque / dano / bloqueo (trigger).
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D), typeof(EnemyMeleeAttack))]
-public class SentinelEnemy : MonoBehaviour
+public class SentinelEnemy : MonoBehaviour, IBloqueaGolpes
 {
-    public enum Estado { Patrulla, Persecucion, Ataque }
+    public enum Estado { Patrulla, Persecucion, Ataque, Bloqueo }
 
     [Header("Movement")]
     [SerializeField] private float patrolSpeed = 1.2f;
@@ -26,6 +29,14 @@ public class SentinelEnemy : MonoBehaviour
     [SerializeField] private LayerMask playerLayer;
     [SerializeField] private Transform eyesPoint;
     [SerializeField] private float loseTargetTime = 2f;
+
+    [Header("Escudo")]
+    [Tooltip("Segundos cubierto (lo que dura la animación Centinela_Bloqueo).")]
+    [SerializeField] private float duracionBloqueo = 0.75f;
+    [Tooltip("Segundos hasta que puede volver a cubrirse.")]
+    [SerializeField] private float recargaBloqueo = 3f;
+    [Tooltip("Se cubre si el jugador ataca a esta distancia o menos (× alcance de su golpe).")]
+    [SerializeField] private float distanciaBloqueo = 1.6f;
 
     [Header("Animator")]
     [SerializeField] private Animator animator;
@@ -42,6 +53,10 @@ public class SentinelEnemy : MonoBehaviour
     private Transform currentTargetPoint;
     private Vector3 initialScale;
     private float loseTimer;
+    private float bloqueoTimer;
+    private float recargaBloqueoTimer;
+    private PlayerAttack playerAttack;
+    private EnemyPatrulla patrulla;
 
     public Estado EstadoActual => estado;
 
@@ -51,7 +66,9 @@ public class SentinelEnemy : MonoBehaviour
         attack = GetComponent<EnemyMeleeAttack>();
         if (animator == null) animator = GetComponentInChildren<Animator>();
         player = FindAnyObjectByType<PlayerMovement>();
+        if (player != null) playerAttack = player.GetComponent<PlayerAttack>();
         initialScale = transform.localScale;
+        patrulla = new EnemyPatrulla(rb);
     }
 
     private void Start()
@@ -73,10 +90,18 @@ public class SentinelEnemy : MonoBehaviour
             FlipSprite(player.transform.position.x - transform.position.x);
             attack.StartAttack();
         }
+        else if (nuevo == Estado.Bloqueo)
+        {
+            FlipSprite(player.transform.position.x - transform.position.x);
+            bloqueoTimer = duracionBloqueo;
+            if (animator != null) animator.SetTrigger("bloqueo");
+        }
     }
 
     private void Update()
     {
+        if (recargaBloqueoTimer > 0f) recargaBloqueoTimer -= Time.deltaTime;
+
         switch (estado)
         {
             case Estado.Patrulla:
@@ -89,7 +114,17 @@ public class SentinelEnemy : MonoBehaviour
                     loseTimer -= Time.deltaTime;
                     if (loseTimer <= 0f || player == null) { CambiarEstado(Estado.Patrulla); break; }
                 }
-                if (attack.CanAttack(player.transform)) CambiarEstado(Estado.Ataque);
+                if (DebeCubrirse()) CambiarEstado(Estado.Bloqueo);
+                else if (attack.CanAttack(player.transform)) CambiarEstado(Estado.Ataque);
+                break;
+
+            case Estado.Bloqueo:
+                bloqueoTimer -= Time.deltaTime;
+                if (bloqueoTimer <= 0f)
+                {
+                    recargaBloqueoTimer = recargaBloqueo;
+                    CambiarEstado(Estado.Persecucion);
+                }
                 break;
 
             case Estado.Ataque:
@@ -99,7 +134,7 @@ public class SentinelEnemy : MonoBehaviour
 
         if (animator != null)
         {
-            animator.SetBool("isWalking", estado != Estado.Ataque && Mathf.Abs(rb.linearVelocity.x) > 0.05f);
+            animator.SetBool("isWalking", estado != Estado.Ataque && estado != Estado.Bloqueo && Mathf.Abs(rb.linearVelocity.x) > 0.05f);
             animator.SetFloat("animSpeed", Mathf.Max(0.3f, Mathf.Abs(rb.linearVelocity.x) / animNaturalSpeed));
         }
     }
@@ -110,8 +145,32 @@ public class SentinelEnemy : MonoBehaviour
         {
             case Estado.Patrulla: Patrol(); break;
             case Estado.Persecucion: Perseguir(); break;
-            case Estado.Ataque: Parar(); break;
+            case Estado.Ataque:
+            case Estado.Bloqueo: Parar(); break;
         }
+    }
+
+    // ------------------------------------------------------------------ escudo
+
+    /// <summary>El jugador ataca (o carga el ataque) cerca y delante, y el escudo está listo.</summary>
+    private bool DebeCubrirse()
+    {
+        if (recargaBloqueoTimer > 0f || player == null || playerAttack == null) return false;
+        if (!playerAttack.IsAttacking && !playerAttack.IsCharging) return false;
+        float dx = player.transform.position.x - transform.position.x;
+        return Mathf.Abs(dx) <= attack.AttackRange * distanciaBloqueo && Mathf.Abs(dx) >= EnemyVision.ZonaMuerta;
+    }
+
+    /// <summary>EnemyHealth: cubierto, para los golpes que le llegan de frente (no los de la espalda).</summary>
+    public bool BloqueaGolpe(Vector2 direccionGolpe)
+    {
+        if (estado != Estado.Bloqueo) return false;
+        float mirando = Mathf.Sign(transform.localScale.x);
+        bool deFrente = Mathf.Abs(direccionGolpe.x) < 0.01f || Mathf.Sign(direccionGolpe.x) == -mirando;
+        if (!deFrente) return false;
+        Vector2 escudo = (Vector2)transform.position + new Vector2(mirando * 0.4f, 0.8f);
+        CombatFx.Chispas(escudo, CombatFx.Impacto, 8, 3f, new Vector2(-mirando, 0.4f), 80f, 0.25f);
+        return true;
     }
 
     // ------------------------------------------------------------------ acciones
@@ -121,9 +180,16 @@ public class SentinelEnemy : MonoBehaviour
         float facing = Mathf.Sign(transform.localScale.x);
         Vector2 origin = eyesPoint != null ? (Vector2)eyesPoint.position : (Vector2)transform.position;
         EnemyVision.Dibujar(origin, facing, visionDistance);
-        if (!EnemyVision.VeAlJugador(origin, facing, visionDistance)) return false;
+        if (!EnemyVision.VeAlJugador(origin, facing, visionDistance) && !Pegado()) return false;
         loseTimer = loseTargetTime;
         return true;
+    }
+
+    /// <summary>Jugador pegado (a distancia de golpe, delante o detrás): lo nota aunque no lo vea y ataca.</summary>
+    private bool Pegado()
+    {
+        PlayerMovement p = EnemyVision.Jugador;
+        return attack != null && p != null && p.isActiveAndEnabled && attack.InRange(p.transform);
     }
 
     private void Parar() => rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
@@ -150,7 +216,7 @@ public class SentinelEnemy : MonoBehaviour
         rb.linearVelocity = new Vector2(dir * patrolSpeed, rb.linearVelocity.y);
         FlipSprite(dir);
 
-        if (Mathf.Abs(dx) < 0.3f)
+        if (Mathf.Abs(dx) < 0.3f || patrulla.DebeGirar(dir))
             currentTargetPoint = currentTargetPoint == pointA ? pointB : pointA;
     }
 

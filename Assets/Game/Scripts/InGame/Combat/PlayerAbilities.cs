@@ -1,3 +1,4 @@
+using Game.Audio;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -206,6 +207,7 @@ namespace Game.Combat
 
             PlayerCorruption corruption = PlayerCorruption.Instance;
             if (corruption == null || !corruption.TrySpend(info.Cost)) return false;
+            Sonido.Efecto(Sonido.Sfx.Habilidad);
 
             _cooldowns[id] = info.Cooldown;
             switch (id)

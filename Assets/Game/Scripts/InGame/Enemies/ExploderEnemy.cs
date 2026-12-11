@@ -1,3 +1,4 @@
+using Game.Audio;
 using UnityEngine;
 using _Scripts.Player;
 
@@ -36,6 +37,14 @@ public class ExploderEnemy : MonoBehaviour
     [SerializeField] private float explosionForce = 12f;
     [SerializeField] private GameObject explosionEffectPrefab;
     [SerializeField] private int explosionDamage = 2;
+
+    [Header("Charco (Mago del Caos)")]
+    [Tooltip("Segundos que queda un charco dañino en el suelo tras explotar. 0 = sin charco.")]
+    [SerializeField] private float charcoDuracion = 0f;
+    [Tooltip("Daño por cada medio segundo dentro del charco.")]
+    [SerializeField] private int charcoDano = 5;
+    [Tooltip("Arte del charco (vfx_charco_caos_1-2). Vacío = se dibuja por código.")]
+    [SerializeField] private Sprite[] charcoFotogramas;
 
     [Header("Optional Animator")]
     [SerializeField] private Animator animator;
@@ -186,13 +195,27 @@ public class ExploderEnemy : MonoBehaviour
             CambiarEstado(Estado.Mecha);
     }
 
+    /// <summary>Centro del cuerpo (la explosión sale de ahí, no de los pies).</summary>
+    private Vector2 ExplosionCentro
+    {
+        get
+        {
+            var col = GetComponent<Collider2D>();
+            return col != null ? (Vector2)col.bounds.center : (Vector2)transform.position;
+        }
+    }
+
     private void Explode()
     {
+        Sonido.Efecto(Sonido.Sfx.Explosion);
 
+        // Con prefab de arte se usa ese; si no, la explosión en pixel art dibujada por código.
         if (explosionEffectPrefab != null)
-        {
             Instantiate(explosionEffectPrefab, transform.position, Quaternion.identity);
-        }
+        else
+            Game.Combat.FxExplosion.Crear(ExplosionCentro, explosionRadius);
+
+        if (charcoDuracion > 0f) Game.Combat.FxCharco.Crear(ExplosionCentro, explosionRadius, charcoDuracion, charcoDano, charcoFotogramas);
 
         Collider2D hitPlayer = Physics2D.OverlapCircle(transform.position, explosionRadius, playerLayer);
         if (hitPlayer != null)

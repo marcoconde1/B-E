@@ -81,6 +81,51 @@ namespace Game.EditorTools
             Debug.Log($"Jefes de la Zona 1 importados en {PrefabsFolder} (Jefe_Carcelero y Jefe_CaballeroAcorazado).");
         }
 
+        private const string SpritesZona2 = "Assets/Game/Sprites/Jefes/Zona2";
+
+        /// <summary>
+        /// Jefes de la Zona 2 con su propio rig (mismo formato): El Inquisidor Ciego (mandoble; barrido y salto con
+        /// onda) y El Rey Maldito (combo de espada; en fase 2, disparo de corrupción y lluvia de cristales).
+        /// </summary>
+        [MenuItem("Blood and Essence/Jefes/Importar jefes de la Zona 2 (Inquisidor y Rey)")]
+        public static void ImportZone2Menu()
+        {
+            var (inq, rey) = ImportZone2();
+            Debug.Log($"Jefes de la Zona 2 importados: {(inq != null ? inq.name : "falta el Inquisidor")}, {(rey != null ? rey.name : "falta el Rey")}.");
+        }
+
+        public static (GameObject inquisidor, GameObject rey) ImportZone2()
+        {
+            Sprite[] wave = ConfigureVfx();
+
+            GameObject inq = Import(new BossConfig
+            {
+                prefab = "Jefe_InquisidorCiego", shortName = "InquisidorCiego",
+                folder = $"{SpritesZona2}/minijefe_inquisidor_ciego", json = "inquisidor_rig.json",
+                ai = typeof(InquisidorBoss), footWidth = 1.1f,
+                data = new (string, object)[]
+                {
+                    ("nombre", "El Inquisidor Ciego"), ("vidaMaxima", 350f), ("dano", 20f), ("esencias", 3),
+                    ("ondaChoque", wave),
+                },
+            }, null);
+
+            GameObject rey = Import(new BossConfig
+            {
+                prefab = "Jefe_ReyMaldito", shortName = "ReyMaldito",
+                folder = $"{SpritesZona2}/jefe_rey_maldito", json = "rey_rig.json",
+                ai = typeof(ReyMalditoBoss), footWidth = 1.2f,
+                data = new (string, object)[]
+                {
+                    ("nombre", "El Rey Maldito"), ("vidaMaxima", 800f), ("dano", 25f), ("esencias", 6),
+                    ("ondaChoque", wave),
+                },
+            }, (go, visual) => Bind(go.GetComponent<ReyMalditoBoss>(), ("mano", Find(visual, "ai_d/mano"))));
+
+            AssetDatabase.SaveAssets();
+            return (inq, rey);
+        }
+
         // ================================================================== importación
 
         private static GameObject Import(BossConfig cfg, Action<GameObject, Transform> extra)
@@ -237,7 +282,7 @@ namespace Game.EditorTools
             float min = float.MaxValue;
             foreach (var kv in boneT)
             {
-                if (!kv.Key.StartsWith("pierna")) continue;
+                if (!kv.Key.StartsWith("pierna") && !kv.Key.StartsWith("pi_")) continue; // pi_d / pi_t: huesos del Rey (como el jugador)
                 var sr = kv.Value.GetComponent<SpriteRenderer>();
                 if (sr == null || sr.sprite == null) continue;
                 Sprite s = sr.sprite;
@@ -472,6 +517,9 @@ namespace Game.EditorTools
             }
             so.ApplyModifiedPropertiesWithoutUndo();
         }
+
+        /// <summary>Lee un JSON de rig (diccionarios, listas, números y texto) con el lector mínimo del importador.</summary>
+        public static object ParseJson(string json) => MiniJson.Parse(json);
 
         private static float Num(object o) => Convert.ToSingle(o, CultureInfo.InvariantCulture);
 
