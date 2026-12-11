@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Game/Scenes/MainMenu.unity
     guid: d705b54d9fab9174487e9a3525e56724
   - enabled: 1
+    path: Assets/Game/Scenes/Historia.unity
+    guid: 875b6e510819e8243a3a3dc45445784e
+  - enabled: 1
     path: Assets/Game/Scenes/Hub.unity
     guid: d505f33edf688426793a3f8d2559ac48
   - enabled: 1
