@@ -179,7 +179,8 @@ public abstract class BossBase : MonoBehaviour
         Muerto = true;
         EstadoGeneral = EstadoJefe.Muerto;
         Sonido.Efecto(Sonido.Sfx.MuerteJefe);
-        if (Sonido.ExisteMusica(Sonido.Musica.Victoria)) Sonido.PonerMusica(Sonido.Musica.Victoria, 1.5f);
+        // Al vencer al jefe suena la música del menú (la misma de la historia y el Hub).
+        if (Sonido.ExisteMusica(Sonido.Musica.Menu)) Sonido.PonerMusica(Sonido.Musica.Menu, 1.5f);
         else Sonido.MusicaDeLaEscena();
         StopAllCoroutines();
         AlMorir();

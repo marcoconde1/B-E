@@ -49,6 +49,7 @@ namespace Game.Story.EditorTools
             var cameraGo = new GameObject("Main Camera");
             cameraGo.tag = "MainCamera";
             Camera cam = cameraGo.AddComponent<Camera>();
+            cameraGo.AddComponent<AudioListener>(); // sin él no se oye la música
             cam.orthographic = true;
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = Black;

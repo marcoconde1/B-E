@@ -21,16 +21,16 @@ namespace Game.Audio
         public const string ColeccionMusica = "Musica";
         public const string ColeccionSfx = "Sfx";
 
-        /// <summary>Claves de música.</summary>
+        /// <summary>
+        /// Claves de música. La del menú suena también en la historia, en el Hub y al vencer a un jefe.
+        /// </summary>
         public static class Musica
         {
             public const string Menu = "menu";
-            public const string Hub = "hub";
             public const string Zona1 = "zona1";
             public const string Zona2 = "zona2";
             public const string Jefe = "jefe";
-            public const string Victoria = "victoria";
-            public static readonly string[] Todas = { Menu, Hub, Zona1, Zona2, Jefe, Victoria };
+            public static readonly string[] Todas = { Menu, Zona1, Zona2, Jefe };
         }
 
         /// <summary>Claves de efectos.</summary>
@@ -73,20 +73,43 @@ namespace Game.Audio
             }
             SceneManager.sceneLoaded -= AlCargarEscena;
             SceneManager.sceneLoaded += AlCargarEscena;
+            PausaEntrePistas.Crear(); // silencio de unos segundos al acabar cada vuelta de la música
+        }
+
+        /// <summary>
+        /// Música de la primera escena. sceneLoaded no siempre avisa de la escena con la que arranca el juego
+        /// (en el editor, con "Enter Play Mode Options" sin recargar el dominio), así que se pide aquí también.
+        /// Si ya la pidió AlCargarEscena, no se repite (PonerMusica ignora la misma clave).
+        /// </summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void MusicaInicial()
+        {
+            AsegurarOyente();
+            PonerMusica(MusicaDeEscena(SceneManager.GetActiveScene().name));
         }
 
         private static void AlCargarEscena(Scene escena, LoadSceneMode modo)
         {
             if (modo != LoadSceneMode.Single) return;
+            AsegurarOyente();
             PonerMusica(MusicaDeEscena(escena.name));
+        }
+
+        /// <summary>Sin AudioListener no se oye nada: si la escena no tiene, se le pone a su cámara.</summary>
+        private static void AsegurarOyente()
+        {
+            if (Object.FindAnyObjectByType<AudioListener>() != null) return;
+            Camera cam = Camera.main != null ? Camera.main : Object.FindAnyObjectByType<Camera>();
+            if (cam != null) cam.gameObject.AddComponent<AudioListener>();
+            else Debug.LogWarning("[Audio] La escena no tiene cámara ni AudioListener: no se oirá nada.");
         }
 
         /// <summary>Qué música suena en cada escena (por nombre de escena).</summary>
         public static string MusicaDeEscena(string escena)
         {
             string n = escena.ToLowerInvariant().Replace(" ", "");
-            if (n.Contains("menu")) return Musica.Menu;
-            if (n.Contains("hub")) return Musica.Hub;
+            // Menú, historia y Hub comparten la música del menú (no se corta al pasar de una a otra).
+            if (n.Contains("menu") || n.Contains("historia") || n.Contains("hub")) return Musica.Menu;
             // Zona 2 con su música; si aún no tiene archivo, suena la de la Zona 1.
             if (n.Contains("zona2")) return ExisteMusica(Musica.Zona2) ? Musica.Zona2 : Musica.Zona1;
             return Musica.Zona1; // Zona 1, DemoScene y cualquier nivel
