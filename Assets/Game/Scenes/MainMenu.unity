@@ -182,7 +182,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 8.4375
+  orthographic size: 6.875
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -701,7 +701,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3c29ad26f9c97243a1604e6b2181e2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.MainMenu.MainMenuController
-  _gameSceneName: Hub
+  _gameSceneName: Historia
   _firstSelected: {fileID: 1217991999}
   _optionsMenu: {fileID: 2032566256}
   _optionsButton: {fileID: 483935051}
@@ -2655,7 +2655,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -5}
+  m_AnchoredPosition: {x: 0, y: -5.0000153}
   m_SizeDelta: {x: -80, y: -58}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1916413318

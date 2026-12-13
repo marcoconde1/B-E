@@ -43,6 +43,13 @@ namespace Game.Combat
             "..O..",
         });
 
+        /// <summary>Chispa de 2 × 2 px en blanco (se tiñe con SpriteRenderer.color): golpes e impactos.</summary>
+        public static Sprite Spark => Get("spark", new[]
+        {
+            "WW",
+            "WW",
+        });
+
         /// <summary>Anillo (Estallido), 33 × 33 px. Se agranda por escala mientras dura el efecto.</summary>
         public static Sprite Ring
         {
@@ -84,6 +91,7 @@ namespace Game.Combat
                     'D' => Dark,
                     'M' => Mid,
                     'L' => Light,
+                    'W' => new Color32(0xff, 0xff, 0xff, 0xff),
                     _ => new Color32(0, 0, 0, 0),
                 };
                 texture.SetPixel(x, y, c);

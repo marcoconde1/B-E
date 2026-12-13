@@ -7,10 +7,18 @@ using UnityEngine;
 ///     que recorre el suelo y hay que saltar.
 ///   - Embestida con escudo: carga por la sala; si choca contra una pared queda aturdido 2-3 s (ventana de daño).
 ///   - Con el 50 % de vida acelera (×1,4) y encadena dos golpes pesados.
+/// Máquina de estados de combate:
+///   Perseguir   → camina hacia el jugador.             Cerca → GolpePesado. Lejos y embestida lista → Embestida.
+///   GolpePesado → golpe + onda de choque.               En fase 2 repite una vez; después → Pausa.
+///   Embestida   → carga hasta la pared o el tiempo máx.  Si se estrella → Aturdido; si no → Pausa.
+///   Aturdido    → tiempoAturdido s quieto (ventana de daño). → Pausa.
+///   Pausa       → quieto pausaEntreAtaques s.           → Perseguir.
 /// El impacto del golpe pesado (1,58 s) se midió en el rig: es cuando la espada toca el suelo.
 /// </summary>
 public class CaballeroBoss : BossBase
 {
+    public enum Estado { Perseguir, GolpePesado, Embestida, Aturdido, Pausa }
+
     [Header("Movimiento")]
     [SerializeField] private float velocidadCaminar = 1.0f;
     [Tooltip("Velocidad (u/s) a la que la animación de caminar no patina (medida en el rig: ~1,05).")]
@@ -56,10 +64,16 @@ public class CaballeroBoss : BossBase
     [Tooltip("Escala de los sprites de la cadena y la onda: 1 según la norma de PixelArt.")]
     [SerializeField] private float escalaArte = 1f;
 
+    [Header("Estado (solo lectura, para depurar)")]
+    [SerializeField] private Estado estado = Estado.Perseguir;
+
     public bool Fase2 { get; private set; }
-    public bool Aturdido { get; private set; }
+    public bool Aturdido => estado == Estado.Aturdido;
+    public Estado EstadoActual => estado;
 
     private float recargaEmbestidaRestante = 2f;
+    private int golpesSeguidos;
+    private bool chocoPared;
     private float Ritmo => Fase2 ? multiplicadorFase2 : 1f;
 
     protected override void AlRecibirDano()
@@ -71,34 +85,62 @@ public class CaballeroBoss : BossBase
         }
     }
 
+    private void CambiarEstado(Estado nuevo)
+    {
+        estado = nuevo;
+        if (nuevo == Estado.GolpePesado) golpesSeguidos = 0;
+    }
+
     protected override IEnumerator Combate()
     {
+        CambiarEstado(Estado.Perseguir);
         while (!Muerto)
         {
             recargaEmbestidaRestante -= Time.deltaTime;
+            // Reaccionando a un golpe (BossBase) o sin jugador: espera.
             if (player == null || enAccion)
             {
                 yield return null;
                 continue;
             }
 
-            float distancia = Mathf.Abs(DistanciaX);
-            if (distancia <= alcanceGolpe)
+            switch (estado)
             {
-                yield return GolpePesado();
-                if (Fase2 && !Muerto) yield return GolpePesado();
-                yield return Pausa();
-            }
-            else if (recargaEmbestidaRestante <= 0f && distancia >= distanciaMinEmbestida)
-            {
-                recargaEmbestidaRestante = recargaEmbestida;
-                yield return Embestida();
-                yield return Pausa();
-            }
-            else
-            {
-                CaminarHaciaJugador(velocidadCaminar, velocidadNaturalCaminar, Ritmo);
-                yield return null;
+                case Estado.Perseguir:
+                {
+                    float distancia = Mathf.Abs(DistanciaX);
+                    if (distancia <= alcanceGolpe) CambiarEstado(Estado.GolpePesado);
+                    else if (recargaEmbestidaRestante <= 0f && distancia >= distanciaMinEmbestida) CambiarEstado(Estado.Embestida);
+                    else
+                    {
+                        CaminarHaciaJugador(velocidadCaminar, velocidadNaturalCaminar, Ritmo);
+                        yield return null;
+                    }
+                    break;
+                }
+
+                case Estado.GolpePesado:
+                    yield return GolpePesado();
+                    golpesSeguidos++;
+                    // En fase 2 encadena dos golpes pesados.
+                    if (!(Fase2 && golpesSeguidos < 2 && !Muerto)) CambiarEstado(Estado.Pausa);
+                    break;
+
+                case Estado.Embestida:
+                    recargaEmbestidaRestante = recargaEmbestida;
+                    yield return Embestida();
+                    CambiarEstado(chocoPared ? Estado.Aturdido : Estado.Pausa);
+                    break;
+
+                case Estado.Aturdido:
+                    yield return Aturdimiento();
+                    CambiarEstado(Estado.Pausa);
+                    break;
+
+                case Estado.Pausa:
+                    yield return Pausa();
+                    CambiarEstado(Estado.Perseguir);
+                    break;
             }
         }
     }
@@ -157,15 +199,17 @@ public class CaballeroBoss : BossBase
         }
 
         Mover(0f);
-        if (ParedDelante(0.4f))
-        {
-            // Se estrella: rebota un poco y queda aturdido (ventana de daño).
-            rb.linearVelocity = new Vector2(-Mirando * 2f, 3f);
-            Aturdido = true;
-            Reproducir("aturdido"); // recibe daño (ventana de daño) pero sigue con la animación de aturdido
-            yield return new WaitForSeconds(tiempoAturdido);
-            Aturdido = false;
-        }
+        chocoPared = ParedDelante(0.4f);
+        enAccion = false;
+    }
+
+    // Se estrelló contra la pared: rebota un poco y queda aturdido (ventana de daño).
+    private IEnumerator Aturdimiento()
+    {
+        enAccion = true;
+        rb.linearVelocity = new Vector2(-Mirando * 2f, 3f);
+        Reproducir("aturdido"); // recibe daño (ventana de daño) pero sigue con la animación de aturdido
+        yield return new WaitForSeconds(tiempoAturdido);
         enAccion = false;
     }
 }

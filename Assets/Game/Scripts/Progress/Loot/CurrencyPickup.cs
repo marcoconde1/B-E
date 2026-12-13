@@ -1,3 +1,4 @@
+using Game.Audio;
 using System;
 using System.Collections.Generic;
 using Game.Progress;
@@ -128,6 +129,7 @@ namespace Game.Loot
         {
             if (currency == Currency.Cristales) RunState.AddCrystals(amount);
             else PlayerProgress.AddEssences(amount);
+            Sonido.Efecto(currency == Currency.Cristales ? Sonido.Sfx.Cristal : Sonido.Sfx.Esencia);
         }
 
         // ------------------------------------------------------------------ ciclo

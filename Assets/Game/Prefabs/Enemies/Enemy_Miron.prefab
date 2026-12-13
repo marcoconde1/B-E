@@ -1041,7 +1041,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae13842749f3e464d9e7e4b83fcabb42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Loot.EnemyLoot
-  _crystals: 50
+  _crystals: 5
   _crystalsPerPiece: 5
   _crystalPrefab: {fileID: 7209523251765130551, guid: 2d23eee382bdea741a4cf88a1723359f, type: 3}
   _spawnHeight: 0.5

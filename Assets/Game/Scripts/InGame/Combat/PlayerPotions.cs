@@ -1,3 +1,4 @@
+using Game.Audio;
 using System;
 using System.Collections.Generic;
 using _Scripts.Player;
@@ -91,6 +92,7 @@ namespace Game.Combat
             if (!Apply(id, boost)) return false;
 
             RunState.UsePotion(id); // también gasta la mejora de la Forja
+            Sonido.Efecto(Sonido.Sfx.Pocion);
             int left = RunState.PotionSlots().Count;
             if (Selected >= left) Selected = Mathf.Max(0, left - 1);
             Changed?.Invoke(id);

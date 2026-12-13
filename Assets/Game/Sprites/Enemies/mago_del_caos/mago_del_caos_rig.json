@@ -1,0 +1,421 @@
+{
+ "enemigo": "Mago del Caos",
+ "alto_aprox_px": 30,
+ "piezas": {
+  "mago_del_caos_sombrero": {
+   "tamano": [
+    12,
+    14
+   ],
+   "pivote_px": [
+    6,
+    12
+   ],
+   "pivote_unity": [
+    0.5417,
+    0.1071
+   ],
+   "articulaciones": {}
+  },
+  "mago_del_caos_cabeza": {
+   "tamano": [
+    11,
+    11
+   ],
+   "pivote_px": [
+    5,
+    9
+   ],
+   "pivote_unity": [
+    0.5,
+    0.1364
+   ],
+   "articulaciones": {
+    "sombrero": [
+     5,
+     1
+    ]
+   }
+  },
+  "mago_del_caos_torso": {
+   "tamano": [
+    19,
+    18
+   ],
+   "pivote_px": [
+    9,
+    15
+   ],
+   "pivote_unity": [
+    0.5,
+    0.1389
+   ],
+   "articulaciones": {
+    "cuello": [
+     9,
+     2
+    ],
+    "hombro": [
+     6,
+     7
+    ],
+    "cadera_d": [
+     11,
+     16
+    ],
+    "cadera_t": [
+     7,
+     16
+    ]
+   }
+  },
+  "mago_del_caos_torso_activa": {
+   "tamano": [
+    19,
+    18
+   ],
+   "pivote_px": [
+    9,
+    15
+   ],
+   "pivote_unity": [
+    0.5,
+    0.1389
+   ],
+   "articulaciones": {
+    "cuello": [
+     9,
+     2
+    ],
+    "hombro": [
+     6,
+     7
+    ],
+    "cadera_d": [
+     11,
+     16
+    ],
+    "cadera_t": [
+     7,
+     16
+    ]
+   }
+  },
+  "mago_del_caos_capa": {
+   "tamano": [
+    14,
+    15
+   ],
+   "pivote_px": [
+    7,
+    1
+   ],
+   "pivote_unity": [
+    0.5357,
+    0.9
+   ],
+   "articulaciones": {}
+  },
+  "mago_del_caos_brazo": {
+   "tamano": [
+    5,
+    9
+   ],
+   "pivote_px": [
+    1,
+    1
+   ],
+   "pivote_unity": [
+    0.3,
+    0.8333
+   ],
+   "articulaciones": {
+    "mano": [
+     2,
+     6
+    ]
+   }
+  },
+  "mago_del_caos_fosforo": {
+   "tamano": [
+    5,
+    9
+   ],
+   "pivote_px": [
+    2,
+    6
+   ],
+   "pivote_unity": [
+    0.5,
+    0.2778
+   ],
+   "articulaciones": {}
+  },
+  "mago_del_caos_pie": {
+   "tamano": [
+    8,
+    7
+   ],
+   "pivote_px": [
+    2,
+    1
+   ],
+   "pivote_unity": [
+    0.3125,
+    0.7857
+   ],
+   "articulaciones": {}
+  }
+ },
+ "huesos": [
+  {
+   "nombre": "capa",
+   "pieza": "mago_del_caos_capa",
+   "padre": "torso",
+   "articulacion": "cuello",
+   "desplazamiento": [
+    -3,
+    1
+   ],
+   "trasero_tinte_9e9e9e": false
+  },
+  {
+   "nombre": "brazo_t",
+   "pieza": "mago_del_caos_brazo",
+   "padre": "torso",
+   "articulacion": "hombro",
+   "desplazamiento": [
+    -1,
+    0
+   ],
+   "trasero_tinte_9e9e9e": true
+  },
+  {
+   "nombre": "pie_t",
+   "pieza": "mago_del_caos_pie",
+   "padre": "torso",
+   "articulacion": "cadera_t",
+   "desplazamiento": [
+    0,
+    -1
+   ],
+   "trasero_tinte_9e9e9e": true
+  },
+  {
+   "nombre": "pie_d",
+   "pieza": "mago_del_caos_pie",
+   "padre": "torso",
+   "articulacion": "cadera_d",
+   "desplazamiento": [
+    0,
+    -1
+   ],
+   "trasero_tinte_9e9e9e": false
+  },
+  {
+   "nombre": "torso",
+   "pieza": "mago_del_caos_torso",
+   "padre": null,
+   "articulacion": null,
+   "desplazamiento": [
+    0,
+    0
+   ],
+   "trasero_tinte_9e9e9e": false
+  },
+  {
+   "nombre": "cabeza",
+   "pieza": "mago_del_caos_cabeza",
+   "padre": "torso",
+   "articulacion": "cuello",
+   "desplazamiento": [
+    1,
+    0
+   ],
+   "trasero_tinte_9e9e9e": false
+  },
+  {
+   "nombre": "sombrero",
+   "pieza": "mago_del_caos_sombrero",
+   "padre": "cabeza",
+   "articulacion": "sombrero",
+   "desplazamiento": [
+    0,
+    1
+   ],
+   "trasero_tinte_9e9e9e": false
+  },
+  {
+   "nombre": "fosforo",
+   "pieza": "mago_del_caos_fosforo",
+   "padre": "brazo_d",
+   "articulacion": "mano",
+   "desplazamiento": [
+    0,
+    0
+   ],
+   "trasero_tinte_9e9e9e": false
+  },
+  {
+   "nombre": "brazo_d",
+   "pieza": "mago_del_caos_brazo",
+   "padre": "torso",
+   "articulacion": "hombro",
+   "desplazamiento": [
+    7,
+    0
+   ],
+   "trasero_tinte_9e9e9e": false
+  }
+ ],
+ "orden_dibujo": [
+  "capa",
+  "brazo_t",
+  "pie_t",
+  "pie_d",
+  "torso",
+  "cabeza",
+  "sombrero",
+  "fosforo",
+  "brazo_d"
+ ],
+ "angulos": "grados absolutos, positivo = antihorario; dx/dy = desplazamiento de la raíz en px",
+ "poses": {
+  "caminar_1": {
+   "torso": 4.0,
+   "cabeza": 6.0,
+   "sombrero": 8.0,
+   "capa": 8.0,
+   "brazo_d": 60.0,
+   "fosforo": -20.0,
+   "brazo_t": -20.0,
+   "pie_d": 20.0,
+   "pie_t": -15.0,
+   "dy": 10.0
+  },
+  "caminar_2": {
+   "torso": 0.0,
+   "cabeza": 0.0,
+   "sombrero": -2.0,
+   "capa": 2.0,
+   "brazo_d": 50.0,
+   "fosforo": -10.0,
+   "brazo_t": -10.0,
+   "pie_d": 0.0,
+   "pie_t": 0.0,
+   "dy": 11.0
+  },
+  "caminar_3": {
+   "torso": -4.0,
+   "cabeza": -6.0,
+   "sombrero": -8.0,
+   "capa": -4.0,
+   "brazo_d": 40.0,
+   "fosforo": 0.0,
+   "brazo_t": 0.0,
+   "pie_d": -15.0,
+   "pie_t": 20.0,
+   "dy": 10.0
+  },
+  "caminar_4": {
+   "torso": 0.0,
+   "cabeza": 0.0,
+   "sombrero": 2.0,
+   "capa": 2.0,
+   "brazo_d": 50.0,
+   "fosforo": -10.0,
+   "brazo_t": -10.0,
+   "pie_d": 0.0,
+   "pie_t": 0.0,
+   "dy": 11.0
+  },
+  "parpadeo_a": {
+   "torso": 0.0,
+   "cabeza": 10.0,
+   "sombrero": 20.0,
+   "capa": 10.0,
+   "brazo_d": 150.0,
+   "fosforo": -150.0,
+   "brazo_t": -150.0,
+   "pie_d": 10.0,
+   "pie_t": -10.0,
+   "dy": 10.0
+  },
+  "parpadeo_b": {
+   "torso": 0.0,
+   "cabeza": -10.0,
+   "sombrero": -20.0,
+   "capa": -5.0,
+   "brazo_d": 160.0,
+   "fosforo": -160.0,
+   "brazo_t": -160.0,
+   "pie_d": -10.0,
+   "pie_t": 10.0,
+   "dy": 10.0
+  },
+  "dano": {
+   "dx": -2.0,
+   "torso": 12.0,
+   "cabeza": 20.0,
+   "sombrero": 35.0,
+   "capa": 20.0,
+   "brazo_d": 100.0,
+   "fosforo": -60.0,
+   "brazo_t": -60.0,
+   "pie_d": 10.0,
+   "pie_t": -10.0,
+   "dy": 10.0
+  }
+ },
+ "animaciones": {
+  "caminar": {
+   "secuencia": [
+    "caminar_1",
+    "caminar_2",
+    "caminar_3",
+    "caminar_4"
+   ],
+   "fotogramas_entre_claves_a_24fps": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "bucle": true
+  },
+  "parpadeo_antes_de_explotar": {
+   "secuencia": [
+    "parpadeo_a",
+    "parpadeo_b"
+   ],
+   "fotogramas_entre_claves_a_24fps": [
+    3,
+    3
+   ],
+   "bucle": true
+  },
+  "dano": {
+   "secuencia": [
+    "caminar_2",
+    "dano",
+    "caminar_2"
+   ],
+   "fotogramas_entre_claves_a_24fps": [
+    2,
+    8,
+    2
+   ],
+   "bucle": false
+  }
+ },
+ "cambios_de_pieza": {
+  "parpadeo_a": {
+   "torso": "torso_activa"
+  },
+  "parpadeo_b": {
+   "torso": "torso"
+  }
+ },
+ "basado_en": "Zona1/mago_explosivo (mismos huesos, poses y animaciones)",
+ "nota_zona2": "Igual que el Mago Explosivo. Al detonar deja VFX/vfx_charco_caos.png en el suelo durante 2 s (zona de daño)."
+}

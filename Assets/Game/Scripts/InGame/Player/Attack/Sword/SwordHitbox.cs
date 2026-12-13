@@ -79,6 +79,8 @@ public class SwordHitbox : MonoBehaviour
 
             float facingDir = Mathf.Sign(transform.root.localScale.x);
             CombatUtil.Damage(target, damage, new Vector2(facingDir, 0.3f), currentKnockback);
+            CombatFx.Chispas(other.bounds.center, fire ? new Color(1f, 0.55f, 0.15f) : CombatFx.Impacto,
+                fire ? 8 : 6, 3.5f, new Vector2(facingDir, 0.3f), 100f, 0.25f);
 
             if (fire) BurnEffect.Apply(target, PlayerPotions.BurnDamagePerSecond, PlayerPotions.BurnDuration);
 

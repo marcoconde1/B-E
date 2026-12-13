@@ -1,4 +1,12 @@
+using Game.Audio;
 using UnityEngine;
+
+/// <summary>Un enemigo que puede cubrirse (el Centinela con su escudo): si devuelve true, el golpe no hace daño.</summary>
+public interface IBloqueaGolpes
+{
+    /// <param name="direccionGolpe">Hacia dónde empuja el golpe (del atacante hacia el enemigo).</param>
+    bool BloqueaGolpe(Vector2 direccionGolpe);
+}
 
 /// <summary>
 /// Vida de un enemigo (la espada del jugador llama TakeDamage).
@@ -51,7 +59,12 @@ public class EnemyHealth : MonoBehaviour
     {
         if (IsDead) return;
 
+        // Cubierto con el escudo y golpeado de frente: no hace daño.
+        var escudo = GetComponent<IBloqueaGolpes>();
+        if (escudo != null && escudo.BloqueaGolpe(knockbackDirection)) { Sonido.Efecto(Sonido.Sfx.Bloqueo); return; }
+
         currentHealth -= damage;
+        Sonido.Efecto(currentHealth <= 0 ? Sonido.Sfx.MuerteEnemigo : Sonido.Sfx.GolpeEnemigo);
 
         var attack = GetComponent<EnemyMeleeAttack>();
         if (attack != null) attack.Cancel();

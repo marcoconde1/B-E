@@ -1,3 +1,4 @@
+using Game.Audio;
 using System;
 using TMPro;
 using UnityEngine;
@@ -139,6 +140,7 @@ namespace Game.UI
 
         protected void ShowMessage(string text, bool good)
         {
+            if (good) Sonido.Efecto(Sonido.Sfx.Compra);
             if (_message == null) return;
             _message.text = text;
             _message.color = good ? UiColors.Essence : UiColors.Blood;
