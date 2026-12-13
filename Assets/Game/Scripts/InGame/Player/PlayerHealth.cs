@@ -124,16 +124,6 @@ namespace _Scripts.Player
             Die();
         }
 
-        /// <summary>Muerte inmediata (caer al vacío, DeathZone): ignora escudo e invulnerabilidad.</summary>
-        public void InstantKill()
-        {
-            if (dying || currentHealth <= 0) return;
-            currentHealth = 0;
-            UpdateHealthUI();
-            Changed?.Invoke();
-            Die();
-        }
-
         // ------------------------------------------------------------------ curar y efectos
 
         /// <summary>Recupera vida sin pasar del máximo. Devuelve cuánto curó.</summary>

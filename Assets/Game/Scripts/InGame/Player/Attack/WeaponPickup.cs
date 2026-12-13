@@ -29,7 +29,6 @@ public class WeaponPickup : MonoBehaviour
                 if (droppedWeapon != null)
                 {
                     weaponToEquip = droppedWeapon.weaponType;
-                    // El sprite del arma (mismo tamaño de píxel que el mundo); el icono es de la UI.
                     Sprite suelo = droppedWeapon.weaponSprite != null ? droppedWeapon.weaponSprite : droppedWeapon.weaponIcon;
                     if (pickupSpriteRenderer != null && suelo != null)
                     {
@@ -50,7 +49,6 @@ public class WeaponPickup : MonoBehaviour
         if (playerAttack != null && playerInRange == null)
         {
             playerInRange = playerAttack;
-            playerInRange.SetPickupInRange(true);
         }
     }
 
@@ -59,16 +57,6 @@ public class WeaponPickup : MonoBehaviour
         PlayerAttack playerAttack = other.GetComponentInParent<PlayerAttack>();
         if (playerAttack != null && playerAttack == playerInRange)
         {
-            playerInRange.SetPickupInRange(false);
-            playerInRange = null;
-        }
-    }
-
-    private void OnDestroy()
-    {
-        if (playerInRange != null)
-        {
-            playerInRange.SetPickupInRange(false);
             playerInRange = null;
         }
     }
