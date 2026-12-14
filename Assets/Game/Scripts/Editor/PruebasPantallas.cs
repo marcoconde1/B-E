@@ -190,6 +190,10 @@ namespace Game.EditorTools
         {
             if (!EnPlay()) return;
             const System.Reflection.BindingFlags F = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            foreach (var ph in Object.FindObjectsByType<_Scripts.Player.PlayerHealth>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                Debug.Log($"[HUD] PlayerHealth en {ph.gameObject.scene.name}/{ph.name} activo={ph.gameObject.activeInHierarchy} enabled={ph.enabled}");
+            for (int i = 0; i < UnityEngine.SceneManagement.SceneManager.sceneCount; i++)
+                Debug.Log("[HUD] escena cargada: " + UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).name);
             foreach (PlayerHud h in Object.FindObjectsByType<PlayerHud>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 var t = typeof(PlayerHud);

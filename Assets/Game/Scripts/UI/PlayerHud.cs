@@ -68,7 +68,7 @@ namespace Game.UI
         private static readonly string[] NoInventario =
         {
             "MarcoVida", "RellenoVida", "EstelaVida", "IconoVida", "VidaNumero",
-            "MarcoCorrupcion", "RellenoCorrupcion", "EstelaCorrupcion", "IconoCorrupcion",
+            "MarcoCorrupcion", "RellenoCorrupcion", "EstelaCorrupcion", "IconoCorrupcion", "EsenciaNumero",
             "Escudo", "AceiteFuego", "Drenar",
         };
         private bool _ocultado;
@@ -149,17 +149,7 @@ namespace Game.UI
             int current = _player.CurrentHealth;
             int max = _player.MaxHealth;
             SetBar(_health, current, max);
-            if (_vidaTexto != null && _health.frame != null)
-            {
-                string txt = $"{Mathf.Max(0, current)}/{max}";
-                if (_vidaTexto.text != txt)
-                {
-                    _vidaTexto.text = txt;
-                    _vidaTexto.rectTransform.sizeDelta = new Vector2(Mathf.Ceil(_vidaTexto.GetPreferredValues(txt).x) + 2, 9);
-                }
-                _vidaTexto.rectTransform.anchoredPosition = new Vector2(
-                    _health.frame.anchoredPosition.x + _health.frame.sizeDelta.x + 3, _vidaTexto.rectTransform.anchoredPosition.y);
-            }
+            NumeroJunto(_vidaTexto, _health, current, max);
 
             if (_trailValue < 0f || current > _trailValue) _trailValue = current;
             if (_lastHealth >= 0 && current < _lastHealth) _trailTimer = _trailDelay;
@@ -176,8 +166,24 @@ namespace Game.UI
         private void UpdateCorruption()
         {
             PlayerCorruption corruption = PlayerCorruption.Instance;
-            if (corruption == null) SetBar(_corruption, 0, PlayerProgress.MaxCorruption);
-            else SetBar(_corruption, corruption.Current, corruption.Max);
+            int current = corruption != null ? corruption.Current : 0;
+            int max = corruption != null ? corruption.Max : PlayerProgress.MaxCorruption;
+            SetBar(_corruption, current, max);
+            NumeroJunto(_esenciaTexto, _corruption, current, max);
+        }
+
+        /// <summary>"actual/máximo" a la derecha de la barra (se mueve con ella cuando crece el máximo).</summary>
+        private static void NumeroJunto(TMP_Text texto, Bar barra, int current, int max)
+        {
+            if (texto == null || barra.frame == null) return;
+            string txt = $"{Mathf.Max(0, current)}/{max}";
+            if (texto.text != txt)
+            {
+                texto.text = txt;
+                texto.rectTransform.sizeDelta = new Vector2(Mathf.Ceil(texto.GetPreferredValues(txt).x) + 2, 9);
+            }
+            texto.rectTransform.anchoredPosition = new Vector2(
+                barra.frame.anchoredPosition.x + barra.frame.sizeDelta.x + 3, texto.rectTransform.anchoredPosition.y);
         }
 
         private static void SetBar(Bar bar, int current, int max)
@@ -238,6 +244,7 @@ namespace Game.UI
 
         private Slot _weapon2;
         private TMP_Text _vidaTexto;
+        private TMP_Text _esenciaTexto;
 
         private void UpdateEquipment()
         {
@@ -330,6 +337,8 @@ namespace Game.UI
 
             // Vida en número, a la derecha de la barra (se mueve con ella al subir la vida máxima).
             _vidaTexto = Texto(pantalla, modelo, "VidaNumero", "", 15, 6, UiColors.Bone);
+            // Esencia (barra de corrupción) igual, a la derecha de su barra.
+            _esenciaTexto = Texto(pantalla, modelo, "EsenciaNumero", "", 15, 16, UiColors.Bone);
 
             for (int i = 0; i < 3; i++)
             {
