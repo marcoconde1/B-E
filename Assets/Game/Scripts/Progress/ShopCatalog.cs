@@ -137,6 +137,9 @@ namespace Game.Progress
                 new ShopItem("guadana_maldita", "Guadaña maldita", ShopCategory.Armas,
                     "Golpe en arco que alcanza a varios enemigos.",
                     "Daño: 15\nVelocidad: Media\nHits: 45", 8),
+                new ShopItem("arco_espinas", "Arco de espinas", ShopCategory.Armas,
+                    "Dispara flechas desde lejos. El tercer disparo es una ráfaga de tres.",
+                    "Daño: 8 por flecha\nVelocidad: Media\nAlcance: A distancia\nHits: 70", 10),
 
                 // --- Armaduras (se desbloquean aquí y se compran al Mercader) ---
                 new ShopItem("armadura_sangre", "Armadura de sangre", ShopCategory.Armaduras,

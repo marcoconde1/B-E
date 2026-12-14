@@ -36,25 +36,25 @@ MonoBehaviour:
     - Key: golpe_enemigo
       Clip: {fileID: 0}
     - Key: bloqueo
-      Clip: {fileID: 0}
+      Clip: {fileID: 8300000, guid: 63a68464a13c74f2d9fb95ad4cc2d92c, type: 3}
     - Key: muerte_enemigo
       Clip: {fileID: 0}
     - Key: explosion
       Clip: {fileID: 0}
     - Key: dano_jugador
-      Clip: {fileID: 0}
+      Clip: {fileID: 8300000, guid: 4a41d01788b0c4dd6bd072195f3ae601, type: 3}
     - Key: muerte_jugador
-      Clip: {fileID: 0}
+      Clip: {fileID: 8300000, guid: ffe76f56c646c40969a3b815ac49364d, type: 3}
     - Key: salto
-      Clip: {fileID: 0}
+      Clip: {fileID: 8300000, guid: 8c3380078b8534f0ea83c81b7f865734, type: 3}
     - Key: dash
-      Clip: {fileID: 0}
+      Clip: {fileID: 8300000, guid: 8205530b686e247d59b187316a059693, type: 3}
     - Key: cristal
-      Clip: {fileID: 0}
+      Clip: {fileID: 8300000, guid: 00d830615b9dd4089bb2bc744bb8cec4, type: 3}
     - Key: esencia
-      Clip: {fileID: 0}
+      Clip: {fileID: 8300000, guid: f47ea50bcf67a4cd1ac03ed784fb5bd0, type: 3}
     - Key: pocion
-      Clip: {fileID: 0}
+      Clip: {fileID: 8300000, guid: 11ec74a5643314433a97df9a7b81cb80, type: 3}
     - Key: habilidad
       Clip: {fileID: 0}
     - Key: golpe_jefe
@@ -62,4 +62,222 @@ MonoBehaviour:
     - Key: muerte_jefe
       Clip: {fileID: 0}
     - Key: compra
+      Clip: {fileID: 8300000, guid: 1f7d3194570e449f5889775c9fdc5a26, type: 3}
+    - Key: armadura_rota
+      Clip: {fileID: 8300000, guid: 479e1852054284e4aba0502d338d8f27, type: 3}
+    - Key: ataque_espada_sangre
+      Clip: {fileID: 8300000, guid: ca998335d7b024caf96d6756a5d13c83, type: 3}
+    - Key: ataque_fuerte_espada_sangre
+      Clip: {fileID: 8300000, guid: bab3f2efbc75247a1885be0ef4a4397f, type: 3}
+    - Key: ataque_dagas_gemelas
+      Clip: {fileID: 8300000, guid: c1d947975fae5429db57a721a4aaab92, type: 3}
+    - Key: ataque_fuerte_dagas_gemelas
+      Clip: {fileID: 8300000, guid: 9075a1db4f48f4526a59bae814860ad2, type: 3}
+    - Key: ataque_hacha_verdugo
+      Clip: {fileID: 8300000, guid: da098de03664c48d5819880ea671878d, type: 3}
+    - Key: ataque_fuerte_hacha_verdugo
+      Clip: {fileID: 8300000, guid: b1d6bfb0271be49839d47a159bbcacea, type: 3}
+    - Key: ataque_lanza_hueso
+      Clip: {fileID: 8300000, guid: 5811c0cadff70489f89bf626750ad2db, type: 3}
+    - Key: ataque_fuerte_lanza_hueso
+      Clip: {fileID: 8300000, guid: 8c1f35e68b42e4c66a4adf446acd4a17, type: 3}
+    - Key: ataque_guadana_maldita
+      Clip: {fileID: 8300000, guid: ab184b08e22c74b0bbc10f4d5b368048, type: 3}
+    - Key: ataque_fuerte_guadana_maldita
+      Clip: {fileID: 8300000, guid: 2f76110b9f02d4aa284c4baada8602fa, type: 3}
+    - Key: ataque_arco_espinas
+      Clip: {fileID: 8300000, guid: 277eb24e1a6094b35983d23613a27f86, type: 3}
+    - Key: ataque_fuerte_arco_espinas
+      Clip: {fileID: 8300000, guid: e1b7b363a5c984b1eae87414c00a13fb, type: 3}
+    - Key: ataque_espada_sangre_2
+      Clip: {fileID: 8300000, guid: 8451cc1d3d8014b0794da447cfca4241, type: 3}
+    - Key: ataque_espada_sangre_3
+      Clip: {fileID: 8300000, guid: f518879e21436466394334b6ce3ad1b1, type: 3}
+    - Key: ataque_dagas_gemelas_2
+      Clip: {fileID: 8300000, guid: 19b231c8b562f43c89673c98d3811132, type: 3}
+    - Key: ataque_dagas_gemelas_3
+      Clip: {fileID: 8300000, guid: 65621da8d48e6402f9f971136215bd85, type: 3}
+    - Key: ataque_hacha_verdugo_2
+      Clip: {fileID: 8300000, guid: a0f5eb16b058d418ebfb1b0f1a49e477, type: 3}
+    - Key: ataque_hacha_verdugo_3
+      Clip: {fileID: 8300000, guid: f42454b4c7c2c4c8494ad005eb31a129, type: 3}
+    - Key: ataque_lanza_hueso_2
+      Clip: {fileID: 8300000, guid: 0abe37e63b18542319a8d94719573f5a, type: 3}
+    - Key: ataque_lanza_hueso_3
+      Clip: {fileID: 8300000, guid: 4bb9003321ee747a99c89b0e2c2251d1, type: 3}
+    - Key: ataque_guadana_maldita_2
+      Clip: {fileID: 8300000, guid: 0740fe3fb18d24c9c92681025d1eeb64, type: 3}
+    - Key: ataque_guadana_maldita_3
+      Clip: {fileID: 8300000, guid: 2eebf49e156b44cc1951fc4a8d2b81be, type: 3}
+    - Key: ataque_arco_espinas_2
+      Clip: {fileID: 8300000, guid: e615acb3d89b24d2a9b05cb892a77c66, type: 3}
+    - Key: ataque_arco_espinas_3
+      Clip: {fileID: 8300000, guid: dbf4698800b1b4167984554827951898, type: 3}
+    - Key: golpe_miron
+      Clip: {fileID: 8300000, guid: a055209508eb74c2dbd12f6abc226778, type: 3}
+    - Key: muerte_miron
+      Clip: {fileID: 8300000, guid: 85ec462f3f7d54c2f98bf33f12bef9c8, type: 3}
+    - Key: ataque_miron
+      Clip: {fileID: 8300000, guid: fc787c73dea034c3690bb1044c48a66b, type: 3}
+    - Key: golpe_oyente
+      Clip: {fileID: 8300000, guid: 281da15c7068b49f9881e34f21a3d2df, type: 3}
+    - Key: muerte_oyente
+      Clip: {fileID: 8300000, guid: 3a209f647bff744c5b86d7a4f6b4d76e, type: 3}
+    - Key: ataque_oyente
+      Clip: {fileID: 8300000, guid: 959b466bc8010443ca832c989be98116, type: 3}
+    - Key: golpe_centinela
+      Clip: {fileID: 8300000, guid: 1c0d91bf3132840b5afd0777d90c8baf, type: 3}
+    - Key: muerte_centinela
+      Clip: {fileID: 8300000, guid: 43b23f44f16dc488abfd511df98d8bc9, type: 3}
+    - Key: ataque_centinela
+      Clip: {fileID: 8300000, guid: 365124233dcbd4f4eb942736867b7a21, type: 3}
+    - Key: golpe_mago_explosivo
+      Clip: {fileID: 8300000, guid: ca8631c7626bc40098db53eb7c1d5297, type: 3}
+    - Key: muerte_mago_explosivo
+      Clip: {fileID: 8300000, guid: 74b279eaf36ad457abc6ca233e1f8c46, type: 3}
+    - Key: ataque_mago_explosivo
+      Clip: {fileID: 8300000, guid: c2a9ccc0ef4b041fcbdac1308f4c055e, type: 3}
+    - Key: golpe_miron_elite
       Clip: {fileID: 0}
+    - Key: muerte_miron_elite
+      Clip: {fileID: 0}
+    - Key: ataque_miron_elite
+      Clip: {fileID: 0}
+    - Key: golpe_gran_oyente
+      Clip: {fileID: 0}
+    - Key: muerte_gran_oyente
+      Clip: {fileID: 0}
+    - Key: ataque_gran_oyente
+      Clip: {fileID: 0}
+    - Key: golpe_centinela_corrupto
+      Clip: {fileID: 0}
+    - Key: muerte_centinela_corrupto
+      Clip: {fileID: 0}
+    - Key: ataque_centinela_corrupto
+      Clip: {fileID: 0}
+    - Key: golpe_mago_caos
+      Clip: {fileID: 0}
+    - Key: muerte_mago_caos
+      Clip: {fileID: 0}
+    - Key: ataque_mago_caos
+      Clip: {fileID: 0}
+    - Key: golpe_caballero_acorazado
+      Clip: {fileID: 8300000, guid: fbc15884f9d624324b9f283efc2edb6e, type: 3}
+    - Key: muerte_caballero_acorazado
+      Clip: {fileID: 8300000, guid: 1a40947385958434392c27ee04f0176f, type: 3}
+    - Key: ataque_caballero_acorazado
+      Clip: {fileID: 8300000, guid: be66d06b403514642a1201a384a4462d, type: 3}
+    - Key: golpe_carcelero
+      Clip: {fileID: 8300000, guid: d50e32037f4cc4106a1d7f72901c41ce, type: 3}
+    - Key: muerte_carcelero
+      Clip: {fileID: 8300000, guid: 28cccfec7663f4a6f98cc1709dd7abc1, type: 3}
+    - Key: ataque_carcelero
+      Clip: {fileID: 8300000, guid: 5731c7069bee044d3a451fbf23dc0bae, type: 3}
+    - Key: golpe_inquisidor_ciego
+      Clip: {fileID: 8300000, guid: 72f5bf40cb36043739b046aa00fc205e, type: 3}
+    - Key: muerte_inquisidor_ciego
+      Clip: {fileID: 8300000, guid: 6472d3cf553104f56b73d8b479b88cdf, type: 3}
+    - Key: ataque_inquisidor_ciego
+      Clip: {fileID: 8300000, guid: 2296990df8075475c9aaa9b81ea44aad, type: 3}
+    - Key: golpe_rey_maldito
+      Clip: {fileID: 8300000, guid: bf3a57c42a83644f3b07f1fde687c441, type: 3}
+    - Key: muerte_rey_maldito
+      Clip: {fileID: 8300000, guid: a17eb5a6ce8b1444c818a7e35050aae7, type: 3}
+    - Key: ataque_rey_maldito
+      Clip: {fileID: 8300000, guid: 1f5e9caf85d6e48e286f8275454ee5d2, type: 3}
+    - Key: alerta_miron
+      Clip: {fileID: 8300000, guid: 82a03ba9ac78347a68d4cb4dc6dbc8d8, type: 3}
+    - Key: alerta_oyente
+      Clip: {fileID: 8300000, guid: 06440ed6516fb4a1db27b0e679978aba, type: 3}
+    - Key: alerta_centinela
+      Clip: {fileID: 8300000, guid: 864c63952d5234f2e8f6c38f62a553c2, type: 3}
+    - Key: alerta_mago_explosivo
+      Clip: {fileID: 8300000, guid: 3070098ac76574e96a977758930abddb, type: 3}
+    - Key: paso_1
+      Clip: {fileID: 8300000, guid: b42efac7987364031a5e31642e07a1e6, type: 3}
+    - Key: paso_2
+      Clip: {fileID: 8300000, guid: 65ae8a36d99f442c7922b4dd20a58a04, type: 3}
+    - Key: paso_3
+      Clip: {fileID: 8300000, guid: 0578a4bf902de4e05b7898517d20a926, type: 3}
+    - Key: habilidad_disparo_corrupcion
+      Clip: {fileID: 8300000, guid: 20a4e6b5c96bc4192b6feb57f81eea19, type: 3}
+    - Key: habilidad_embestida_sangrienta
+      Clip: {fileID: 8300000, guid: cedeb18f19daa4e7398904b0642183b6, type: 3}
+    - Key: habilidad_estallido
+      Clip: {fileID: 8300000, guid: 403362caaa5bd45f788cbc95f3b43fe2, type: 3}
+    - Key: habilidad_drenar
+      Clip: {fileID: 8300000, guid: 6253627da332147d291e38cb43be1afd, type: 3}
+    - Key: habilidad_lluvia_cristales
+      Clip: {fileID: 8300000, guid: ebd4c4ddd89ad484287724c4c2ba3569, type: 3}
+    - Key: paso_4
+      Clip: {fileID: 8300000, guid: 93b359ac3195d4963832d2735e392a0e, type: 3}
+    - Key: paso_5
+      Clip: {fileID: 8300000, guid: fcf603e6c8c34470e89f9ad2b5cda8c3, type: 3}
+    - Key: paso_6
+      Clip: {fileID: 8300000, guid: f909f87dcec424f82acad1719b3dc82d, type: 3}
+    - Key: paso_7
+      Clip: {fileID: 8300000, guid: 37f2aa3b3fa70459694f79edf62005ea, type: 3}
+    - Key: paso_8
+      Clip: {fileID: 8300000, guid: 06e12deeafd6146a0b9b0135d1f62ab7, type: 3}
+    - Key: cristal_1
+      Clip: {fileID: 8300000, guid: 9717b00b878d043a8a9a4471ba2cbc8f, type: 3}
+    - Key: cristal_2
+      Clip: {fileID: 8300000, guid: 56518a78be291471e8cee3f002c2156a, type: 3}
+    - Key: cristal_3
+      Clip: {fileID: 8300000, guid: ab9c1b5dbb840415d953dd3221544d2e, type: 3}
+    - Key: cristal_4
+      Clip: {fileID: 8300000, guid: c3412998f8eb146f7be2dabb3a320416, type: 3}
+    - Key: cristal_5
+      Clip: {fileID: 8300000, guid: bf6ccd8cbd4fb4fa0abc583c42d79f93, type: 3}
+    - Key: salto_1
+      Clip: {fileID: 8300000, guid: 24fe7bd96ce28449088abdc1ee14707d, type: 3}
+    - Key: salto_2
+      Clip: {fileID: 8300000, guid: cc477ab9c7d874b0e939f8e143210d5d, type: 3}
+    - Key: salto_3
+      Clip: {fileID: 8300000, guid: af9b8452c102b4ebd97c4eaa8c072104, type: 3}
+    - Key: salto_4
+      Clip: {fileID: 8300000, guid: d5bc9be27611e4d41b30cd922927f71e, type: 3}
+    - Key: salto_5
+      Clip: {fileID: 8300000, guid: e149f88b2665e42d295a4ba2579e49dc, type: 3}
+    - Key: salto_6
+      Clip: {fileID: 8300000, guid: 67ae4661b98a143ae89f86eb01c6f067, type: 3}
+    - Key: jefe_carcelero_mazo
+      Clip: {fileID: 8300000, guid: 57ee2914661dc4c119bfa7890b53f4a0, type: 3}
+    - Key: jefe_carcelero_cadena
+      Clip: {fileID: 8300000, guid: ba05635612b44425cb180c518d21c01c, type: 3}
+    - Key: jefe_carcelero_enganche
+      Clip: {fileID: 8300000, guid: fbe29a0eec61044bf818fbc9af493b94, type: 3}
+    - Key: jefe_caballero_golpe
+      Clip: {fileID: 8300000, guid: e9b7c1e72f3204b908585f0319039416, type: 3}
+    - Key: jefe_caballero_carga
+      Clip: {fileID: 8300000, guid: debb0161bfb3b4a458ce8b809c56aee2, type: 3}
+    - Key: jefe_caballero_embestida
+      Clip: {fileID: 8300000, guid: c9859e5880e5748e7920bff6b1095511, type: 3}
+    - Key: jefe_caballero_choque
+      Clip: {fileID: 8300000, guid: aca828de8291b4c8a8e65926e3d5561b, type: 3}
+    - Key: jefe_inquisidor_barrido
+      Clip: {fileID: 8300000, guid: 012977fe9b13747589823576d9a069fc, type: 3}
+    - Key: jefe_inquisidor_salto
+      Clip: {fileID: 8300000, guid: 3e7bf99411f094bf582de622eba7b82f, type: 3}
+    - Key: jefe_inquisidor_aterrizaje
+      Clip: {fileID: 8300000, guid: 8d9079d80eec94b49ad6c7b0044a01d4, type: 3}
+    - Key: jefe_rey_tajo
+      Clip: {fileID: 8300000, guid: 7e270a1e4899546a69c71a3a3d0000f0, type: 3}
+    - Key: jefe_rey_tajo_final
+      Clip: {fileID: 8300000, guid: dd5f1879627324c9fbf732838ef80969, type: 3}
+    - Key: jefe_rey_disparo
+      Clip: {fileID: 8300000, guid: 931043a1ef00741b687093071fa50a88, type: 3}
+    - Key: jefe_rey_lluvia
+      Clip: {fileID: 8300000, guid: cc70aa86831c74c5ebeaa3e0433bc62e, type: 3}
+    - Key: jefe_rey_cristal
+      Clip: {fileID: 8300000, guid: 9dae1d776c2b04e3bb4213a5aa09f0da, type: 3}
+    - Key: jefe_rey_fase2
+      Clip: {fileID: 8300000, guid: c7596511923e740878d80684770f59b1, type: 3}
+    - Key: ui_mover
+      Clip: {fileID: 8300000, guid: 32a23fa3bb2554d9884cae07ca2bad85, type: 3}
+    - Key: ui_aceptar
+      Clip: {fileID: 8300000, guid: a179c3e4ee88d4735a7ff8b3ce386e05, type: 3}
+    - Key: ui_volver
+      Clip: {fileID: 8300000, guid: 30906fa225a7a429ea51be85d37ccd60, type: 3}
+    - Key: historia_letra
+      Clip: {fileID: 8300000, guid: 8bca4cf262ad84e7ba581c300825b184, type: 3}

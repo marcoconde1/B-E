@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c830a0ad8f20248e4b272e3e25b4fe7c, type: 3}
+  m_Name: ArtePantallas
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ArtePantallas
+  fuentePeque: {fileID: 11400000, guid: 38bb15965491c4f128b217774d642919, type: 2}
+  fuenteTitulo: {fileID: 11400000, guid: faa2557f5c74e4e29b4f8d542eccc585, type: 2}
+  logo: {fileID: 21300000, guid: 51d653db4ef6b654996bf7fd0b3d9ac6, type: 3}
+  tramado:
+  - {fileID: 21300000, guid: 3c33eb6886a30431e86aeaa4a91c9e92, type: 3}
+  - {fileID: 21300000, guid: 21a06dd05a61d4c39b8f1aae3a5d6696, type: 3}
+  - {fileID: 21300000, guid: 08199f8f6981945eabe70fd9648c8517, type: 3}
+  - {fileID: 21300000, guid: 398963f78cc43488abf3f1bc18f90af0, type: 3}
+  - {fileID: 21300000, guid: 7f42f8480fdda423b8dfc20a326ae2be, type: 3}
+  - {fileID: 21300000, guid: 44fe960fca3ab4bb28ae2301dc5e4f66, type: 3}
+  - {fileID: 21300000, guid: d5b6670bd76b6485d9a3601eb58405ab, type: 3}
+  - {fileID: 21300000, guid: 500766310ee684425987e961aba866f9, type: 3}
+  - {fileID: 21300000, guid: c5acdb581931841f082e9b422e51fc8a, type: 3}
+  - {fileID: 21300000, guid: a1233e4d70fe6421cb829bc2192a41d3, type: 3}
+  - {fileID: 21300000, guid: 478d0f408ee1943a1b3fa53b4d495f8e, type: 3}
+  - {fileID: 21300000, guid: 5423ad1e95ee3429eb9a292539603e09, type: 3}
+  - {fileID: 21300000, guid: d7edf86fda7b94d8e81fa3b774e02d6e, type: 3}
+  - {fileID: 21300000, guid: 8c73482c74a98434088860dd24aeb585, type: 3}
+  - {fileID: 21300000, guid: e8710e0068edc47d09aabc947749f58c, type: 3}
+  - {fileID: 21300000, guid: bd0633ca208b84a92b8bb3c564dc4cb5, type: 3}
+  - {fileID: 21300000, guid: ef7b9dbf0736e4bd08c0102a8c0b6d71, type: 3}
+  oscurecer: {fileID: 21300000, guid: 5d19b339f1a304227896e34d36d3410f, type: 3}
+  iconoCristal: {fileID: 21300000, guid: 1def5d4cb5f364976bd814d4fcba67fa, type: 3}
+  iconoEsencia: {fileID: 21300000, guid: 0e7e245b24c23428f8f3fc1759fc1bea, type: 3}
+  cristalCarga:
+  - {fileID: 21300000, guid: 6d6fef29217b14898b66cc0a4a6e2e1f, type: 3}
+  - {fileID: 21300000, guid: 1aa34b19fa0204fab8cb0598f7ea0b6e, type: 3}
+  - {fileID: 21300000, guid: 425ecc698cdf646d2970d545b5618a4e, type: 3}
+  - {fileID: 21300000, guid: a46c2d150bde5477ea2d96d2480cdb57, type: 3}
+  consejos:
+  - "CONSEJO: LOS CRISTALES SE PIERDEN AL MORIR. G\xC1STALOS."
+  - 'CONSEJO: LAS ESENCIAS NO SE PIERDEN. MEJORA EN LOS ALTARES.'
+  - 'CONSEJO: PUEDES LLEVAR DOS ARMAS. CAMBIA CON F.'
+  - 'CONSEJO: LA FORJA REPARA EL ARMA QUE LLEVAS EN LA MANO.'
+  - 'CONSEJO: UN ARMA SIN GOLPES SE ROMPE. VIGILA SU BARRA.'
+  muerteTitulo: {fileID: 21300000, guid: acea73d3931244c4ca5bdda6cbdec6b8, type: 3}
+  victoriaFondo: {fileID: 21300000, guid: 5bc40f0e458a84bbeaa52ebeafff5b4b, type: 3}
+  victoriaTitulo1: {fileID: 21300000, guid: 5e6d54f658ff14ce29d7f1f76b904c18, type: 3}
+  victoriaTitulo2: {fileID: 21300000, guid: 63762061fe5104085bc5be33f7668e87, type: 3}
+  creditosTitulo: {fileID: 21300000, guid: 36b7fb081abe94fbd89f05aa0c5f34d2, type: 3}
+  creditosGracias: {fileID: 21300000, guid: ad75e16a7c75b4f6ba7b9a02f9cc2b75, type: 3}
+  creditos:
+  - titulo: DESARROLLADO POR
+    nombres:
+    - CARLOS DANIEL GUTIERREZ MIRANDA
+    - MARCO ANTONIO CCONDE VALDEZ
+    - ANGEL
+  - titulo: AGRADECIMIENTOS
+    nombres:
+    - TODOS LOS QUE PROBARON EL JUEGO
+  marcoSangre: {fileID: 21300000, guid: 433f5ff66ed8045ccbbb4800760df12d, type: 3}
+  siNormal: {fileID: 21300000, guid: e43f63c3bca4e48f9bc7ee71ceb44413, type: 3}
+  siHover: {fileID: 21300000, guid: 9af6aadca01634c3293ad917d6aa9db1, type: 3}
+  siPulsado: {fileID: 21300000, guid: 37ff79c176d324e8689b4a80722d704b, type: 3}
+  noNormal: {fileID: 21300000, guid: 8adb9920f6a8c437785ebaf56ad906fb, type: 3}
+  noHover: {fileID: 21300000, guid: 4ee3c04a473e74d77a79be5cdd2003a6, type: 3}
+  noPulsado: {fileID: 21300000, guid: 4f8c196d38d2d4633be02ad59a5ad0a6, type: 3}
+  avisoNormal: {fileID: 21300000, guid: 2704960d91ce94330a5818b364fa61ad, type: 3}
+  avisoPeligro: {fileID: 21300000, guid: f6ac9a1b4882945c6909b2bcd309eff0, type: 3}
+  avisoEsencia: {fileID: 21300000, guid: 499980b06541947a3b96d4330bb837a4, type: 3}
+  tecla: {fileID: 21300000, guid: bd9dc6443e0f54318a0776ea8f3cf9b4, type: 3}
+  jefeMarco: {fileID: 21300000, guid: 701b598d853a84ae8834a5fff0c19b91, type: 3}
+  jefeRelleno: {fileID: 21300000, guid: 05251a652d56843ac97a1c3a2fb3d800, type: 3}
+  estela: {fileID: 21300000, guid: 7e89b775d7a59401cbabc46d8bc6bf63, type: 3}
+  vineta: {fileID: 21300000, guid: 5a13b0926132b49aea58101229d63b89, type: 3}

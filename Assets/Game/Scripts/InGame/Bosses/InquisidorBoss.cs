@@ -1,4 +1,5 @@
 using System.Collections;
+using Game.Audio;
 using UnityEngine;
 
 /// <summary>
@@ -157,7 +158,7 @@ public class InquisidorBoss : BossBase
         Mover(0f);
         MirarAlJugador();
         Reproducir("barrido");
-        yield return new WaitForSeconds(golpeBarrido);
+        yield return EsperarSonando(golpeBarrido, Sonido.Sfx.InquisidorBarrido, 0.36f);
         if (Golpear(offsetBarrido.x, offsetBarrido.y, tamanoBarrido, danoBarrido, empujeBarrido))
             Game.Combat.CombatFx.Chispas((Vector2)transform.position + new Vector2(offsetBarrido.x * Mirando * 1.4f, offsetBarrido.y),
                 Game.Combat.CombatFx.Impacto, 8, 3f);
@@ -173,6 +174,7 @@ public class InquisidorBoss : BossBase
         Mirar(objetivoX - transform.position.x);
         Reproducir("salto_onda");
         yield return new WaitForSeconds(despegue);
+        Sonido.Jefe(Sonido.Sfx.InquisidorSalto);
 
         float destino = transform.position.x + Mathf.Clamp(objetivoX - transform.position.x, -distanciaMaxSalto, distanciaMaxSalto);
         if (arena != null) destino = Mathf.Clamp(destino, arena.Izquierda, arena.Derecha);
@@ -185,6 +187,7 @@ public class InquisidorBoss : BossBase
         while (t < vuelo) { t += Time.deltaTime; rb.linearVelocity = new Vector2(vx, rb.linearVelocity.y); yield return null; }
         Mover(0f);
 
+        Sonido.Jefe(Sonido.Sfx.InquisidorAterrizaje);
         Golpear(0f, tamanoCaida.y * 0.5f, tamanoCaida, danoCaida, empujeCaida);
         Vector2 pie = transform.position;
         foreach (int lado in new[] { -1, 1 })

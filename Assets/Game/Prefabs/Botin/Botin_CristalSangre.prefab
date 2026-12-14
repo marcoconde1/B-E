@@ -123,10 +123,10 @@ MonoBehaviour:
   _groundOffset: 0.15
   _pickupDelay: 0.35
   _pickupRadius: 0.4
-  _magnetRadius: 1.5
+  _magnetRadius: 2.5
   _magnetSpeed: 9
   _playerTag: Player
-  _requiresAction: 1
+  _requiresAction: 0
   _actionRadius: 0.9
   _indicator: {fileID: 7219074425293021795}
 --- !u!1 &7219074425293021795

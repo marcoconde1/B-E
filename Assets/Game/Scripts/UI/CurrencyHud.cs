@@ -25,8 +25,11 @@ namespace Game.UI
         private float _crystalsFlash;
         private float _essencesFlash;
 
+        private bool _colocado;
+
         private void OnEnable()
         {
+            if (!_colocado) ColocarComoMaqueta();
             RunState.Changed += Refresh;
             PlayerProgress.Changed += Refresh;
             _lastCrystals = _lastEssences = -1;
@@ -58,6 +61,54 @@ namespace Game.UI
                 _lastEssences = essences;
                 if (_essencesText != null) _essencesText.text = essences.ToString();
             }
+            ColocarEsencias();
+        }
+
+        // ------------------------------------------------------------------ colocación (hud_maqueta_480x270)
+
+        /// <summary>
+        /// Como la maqueta: debajo de las barras, sin marco. Cristal en (6, 27) y la cantidad en hueso; luego la
+        /// esencia y su cantidad en morado, 7 px después del número de cristales.
+        /// </summary>
+        private void ColocarComoMaqueta()
+        {
+            _colocado = true;
+            Grupo(_crystalsGroup, 6, 17);
+            Grupo(_essencesGroup, 40, 50);
+        }
+
+        // El grupo en (0, 0) y sus hijos en coordenadas del lienzo: icono a su tamaño, cantidad a la izquierda.
+        private static void Grupo(GameObject grupo, float xIcono, float xTexto)
+        {
+            if (grupo == null) return;
+            ((RectTransform)grupo.transform).anchoredPosition = Vector2.zero;
+            foreach (Transform hijo in grupo.transform)
+            {
+                var r = (RectTransform)hijo;
+                if (hijo.name == "Marco") hijo.gameObject.SetActive(false);
+                else if (hijo.name == "Icono")
+                {
+                    UnityEngine.UI.Image img = hijo.GetComponent<UnityEngine.UI.Image>();
+                    if (img != null && img.sprite != null) r.sizeDelta = img.sprite.rect.size;
+                    r.anchoredPosition = new Vector2(xIcono, -27);
+                }
+                else if (hijo.TryGetComponent(out TMP_Text t))
+                {
+                    t.alignment = TextAlignmentOptions.TopLeft;
+                    r.anchoredPosition = new Vector2(xTexto, -26); // mayúsculas en y = 28
+                    r.sizeDelta = new Vector2(40, 9);
+                }
+            }
+        }
+
+        // Las esencias van detrás del número de cristales (o al principio si no se muestran).
+        private void ColocarEsencias()
+        {
+            if (_essencesGroup == null) return;
+            float x = 6f;
+            if (_showCrystals && _crystalsText != null)
+                x = 17f + Mathf.Ceil(_crystalsText.GetPreferredValues(_crystalsText.text).x) + 7f;
+            ((RectTransform)_essencesGroup.transform).anchoredPosition = new Vector2(Mathf.Round(x - 40f), 0f);
         }
 
         private void Update()
@@ -68,7 +119,7 @@ namespace Game.UI
             _essencesFlash = Mathf.Max(0f, _essencesFlash - dt);
 
             if (_crystalsText != null) _crystalsText.color = _crystalsFlash > 0f ? UiColors.Blood : UiColors.Bone;
-            if (_essencesText != null) _essencesText.color = _essencesFlash > 0f ? UiColors.Essence : UiColors.Bone;
+            if (_essencesText != null) _essencesText.color = _essencesFlash > 0f ? UiColors.Bone : UiColors.Essence;
         }
     }
 }

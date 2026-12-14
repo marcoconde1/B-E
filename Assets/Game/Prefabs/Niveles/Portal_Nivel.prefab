@@ -185,6 +185,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.LevelPortal
   _sceneName: Zona 1
-  _startsNewRun: 1
+  _startsNewRun: 0
   _indicator: {fileID: 644292656805918031}
   _playerTag: Player

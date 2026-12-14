@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Game.Audio;
 using Game.Combat;
 using UnityEngine;
 
@@ -81,6 +82,17 @@ public class ReyMalditoBoss : BossBase
     private bool corrupcionPendiente;
     private float Ritmo => Fase2 ? multiplicadorFase2 : 1f;
 
+    // Jefe final: al caer, la pantalla de victoria ("La maldición se rompe") y luego los créditos.
+    protected override void AlMorir() => Game.UI.Pantallas.Victoria(4f);
+
+    protected override void AlReiniciar()
+    {
+        Fase2 = false;
+        corrupcionPendiente = false;
+        recargaDisparosRestante = recargaLluviaRestante = 0f;
+        estado = Estado.Perseguir;
+    }
+
     protected override void AlRecibirDano()
     {
         if (!Fase2 && Vida <= VidaMaxima * umbralFase2)
@@ -161,7 +173,8 @@ public class ReyMalditoBoss : BossBase
         float t = 0f;
         for (int i = 0; i < golpesCombo.Length && !Muerto; i++)
         {
-            yield return new WaitForSeconds((golpesCombo[i] - t) / v);
+            bool ultimo = i == golpesCombo.Length - 1;
+            yield return EsperarSonando((golpesCombo[i] - t) / v, ultimo ? Sonido.Sfx.ReyTajoFinal : Sonido.Sfx.ReyTajo, 0.27f);
             t = golpesCombo[i];
             Golpear(offsetGolpe.x, offsetGolpe.y, tamanoGolpe, danoGolpe, empujeGolpe);
             if (i == golpesCombo.Length - 1) LanzarOnda(Mirando, v);
@@ -191,6 +204,7 @@ public class ReyMalditoBoss : BossBase
 
             Vector2 boca = mano != null ? (Vector2)mano.position : (Vector2)transform.position + new Vector2(0.8f * Mirando, 2f);
             CombatFx.Chispas(boca, ArteJefes.Brillo, 6, 1.5f);
+            Sonido.Jefe(Sonido.Sfx.ReyDisparo);
             Vector2 objetivo = player.GetComponent<Collider2D>() is Collider2D c ? (Vector2)c.bounds.center : (Vector2)player.transform.position;
             Vector2 dir = (objetivo - boca).normalized;
             for (int i = 0; i < cristalesPorRafaga; i++)
@@ -211,6 +225,7 @@ public class ReyMalditoBoss : BossBase
         Mover(0f);
         MirarAlJugador();
         Reproducir("lluvia_cristales");
+        Sonido.Jefe(Sonido.Sfx.ReyLluvia);
         yield return new WaitForSeconds(invocar);
         CombatFx.Chispas((Vector2)transform.position + Vector2.up * 2.6f, ArteJefes.Magenta, 12, 3f, Vector2.up, 120f, 0.5f);
 
@@ -252,6 +267,7 @@ public class ReyMalditoBoss : BossBase
         enAccion = true;
         Mover(0f);
         Reproducir("transicion_fase2");
+        Sonido.Jefe(Sonido.Sfx.ReyFase2);
         float dur = DuracionDe("transicion_fase2");
         var srs = GetComponentsInChildren<SpriteRenderer>();
         var origen = new Color[srs.Length];

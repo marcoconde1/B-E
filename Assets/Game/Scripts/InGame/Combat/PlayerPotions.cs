@@ -79,6 +79,15 @@ namespace Game.Combat
             }
 
             if (Input.GetKeyDown(_useKey)) UseSelected();
+
+            // 1, 2 y 3 (como los números del HUD): toma directamente la poción de ese hueco.
+            for (int i = 0; i < RunState.MaxPotions && i < count; i++)
+            {
+                if (!Input.GetKeyDown(KeyCode.Alpha1 + i) && !Input.GetKeyDown(KeyCode.Keypad1 + i)) continue;
+                Selected = i;
+                UseSelected();
+                break;
+            }
         }
 
         public bool UseSelected()

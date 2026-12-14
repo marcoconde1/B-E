@@ -434,7 +434,6 @@ GameObject:
   - component: {fileID: 2627143768515244171}
   - component: {fileID: 4856827044808450961}
   - component: {fileID: 8758962651268900578}
-  - component: {fileID: 7119662106723618699}
   m_Layer: 3
   m_Name: Sword
   m_TagString: Untagged
@@ -554,21 +553,6 @@ CapsuleCollider2D:
   m_Offset: {x: -0.0000000037252903, y: 0}
   m_Size: {x: 0.29400006, y: 1.122}
   m_Direction: 0
---- !u!114 &7119662106723618699
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1637524612856502411}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2199f3df5918a104fad9856fdef23e9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwordHitbox
-  enemyLayer:
-    serializedVersion: 2
-    m_Bits: 64
 --- !u!1 &2310719308925552024
 GameObject:
   m_ObjectHideFlags: 0
@@ -1020,8 +1004,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.03329069, y: -0.021773089}
-  m_Size: {x: 0.6525184, y: 1.1655471}
+  m_Offset: {x: -0.03329069, y: 0.128226911}
+  m_Size: {x: 0.6525184, y: 1.4655471}
   m_Direction: 0
 --- !u!114 &6161374929743844098
 MonoBehaviour:
@@ -1606,11 +1590,6 @@ GameObject:
   - component: {fileID: 1513086848565957526}
   - component: {fileID: 4294660252352929918}
   - component: {fileID: 4352824533377329313}
-  - component: {fileID: 7123632977835162501}
-  - component: {fileID: 6801377207750212678}
-  - component: {fileID: 31263494719766816}
-  - component: {fileID: 6725604459491697663}
-  - component: {fileID: 4274200493709375615}
   m_Layer: 3
   m_Name: Main_Character
   m_TagString: Player
@@ -1764,220 +1743,7 @@ MonoBehaviour:
   _crouchHeightRatio: 0.65
   _walkNoiseRadius: 2.5
   _dashNoiseRadius: 3.5
---- !u!114 &7123632977835162501
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8422857154850486107}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8dc439fae5d5b104eb9d28926527f930, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Scripts.Player.PlayerAttack
-  swordHitbox: {fileID: 0}
-  animator: {fileID: 8422857154850486109}
-  useEquippedWeaponStoreStats: 1
-  storeHeavyMultiplier: 3
-  attackKey: 120
-  switchWeaponKey: 118
-  chargeAnimDelay: 0.15
-  attackInputBuffer: 0.18
-  swordConfig:
-    weaponName: Espada
-    weaponType: 0
-    weaponIcon: {fileID: 0}
-    handVisualObjects: []
-    chargeTimeRequired: 1.5
-    chargedTintColor: {r: 1, g: 0.9, b: 0.4, a: 1}
-    useCustomHitbox: 0
-    hitboxOffset: {x: 0.8, y: 0}
-    hitboxSize: {x: 1.2, y: 1}
-    lightDamage: 1
-    lightCooldown: 0.28
-    lightKnockback: 4
-    comboResetTime: 0.9
-    lightHitWindow1: {x: 0.08, y: 0.25}
-    lightHitWindow2: {x: 0.08, y: 0.25}
-    heavyDamage: 3
-    heavyCooldown: 0.7
-    heavyKnockback: 10
-    heavyHitWindow: {x: 0.15, y: 0.32}
-    heavyHitCount: 1
-    heavyMultiHitInterval: 0.12
-    heavyForwardImpulse: 0
-  extraWeapons:
-  - weaponName: 
-    weaponType: 0
-    weaponIcon: {fileID: 0}
-    handVisualObjects: []
-    chargeTimeRequired: 0
-    chargedTintColor: {r: 0, g: 0, b: 0, a: 0}
-    useCustomHitbox: 0
-    hitboxOffset: {x: 0, y: 0}
-    hitboxSize: {x: 0, y: 0}
-    lightDamage: 0
-    lightCooldown: 0
-    lightKnockback: 0
-    comboResetTime: 0
-    lightHitWindow1: {x: 0, y: 0}
-    lightHitWindow2: {x: 0, y: 0}
-    heavyDamage: 0
-    heavyCooldown: 0
-    heavyKnockback: 0
-    heavyHitWindow: {x: 0, y: 0}
-    heavyHitCount: 0
-    heavyMultiHitInterval: 0
-    heavyForwardImpulse: 0
-  - weaponName: 
-    weaponType: 0
-    weaponIcon: {fileID: 0}
-    handVisualObjects: []
-    chargeTimeRequired: 0
-    chargedTintColor: {r: 0, g: 0, b: 0, a: 0}
-    useCustomHitbox: 0
-    hitboxOffset: {x: 0, y: 0}
-    hitboxSize: {x: 0, y: 0}
-    lightDamage: 0
-    lightCooldown: 0
-    lightKnockback: 0
-    comboResetTime: 0
-    lightHitWindow1: {x: 0, y: 0}
-    lightHitWindow2: {x: 0, y: 0}
-    heavyDamage: 0
-    heavyCooldown: 0
-    heavyKnockback: 0
-    heavyHitWindow: {x: 0, y: 0}
-    heavyHitCount: 0
-    heavyMultiHitInterval: 0
-    heavyForwardImpulse: 0
-  - weaponName: 
-    weaponType: 0
-    weaponIcon: {fileID: 0}
-    handVisualObjects: []
-    chargeTimeRequired: 0
-    chargedTintColor: {r: 0, g: 0, b: 0, a: 0}
-    useCustomHitbox: 0
-    hitboxOffset: {x: 0, y: 0}
-    hitboxSize: {x: 0, y: 0}
-    lightDamage: 0
-    lightCooldown: 0
-    lightKnockback: 0
-    comboResetTime: 0
-    lightHitWindow1: {x: 0, y: 0}
-    lightHitWindow2: {x: 0, y: 0}
-    heavyDamage: 0
-    heavyCooldown: 0
-    heavyKnockback: 0
-    heavyHitWindow: {x: 0, y: 0}
-    heavyHitCount: 0
-    heavyMultiHitInterval: 0
-    heavyForwardImpulse: 0
-  - weaponName: 
-    weaponType: 0
-    weaponIcon: {fileID: 0}
-    handVisualObjects: []
-    chargeTimeRequired: 0
-    chargedTintColor: {r: 0, g: 0, b: 0, a: 0}
-    useCustomHitbox: 0
-    hitboxOffset: {x: 0, y: 0}
-    hitboxSize: {x: 0, y: 0}
-    lightDamage: 0
-    lightCooldown: 0
-    lightKnockback: 0
-    comboResetTime: 0
-    lightHitWindow1: {x: 0, y: 0}
-    lightHitWindow2: {x: 0, y: 0}
-    heavyDamage: 0
-    heavyCooldown: 0
-    heavyKnockback: 0
-    heavyHitWindow: {x: 0, y: 0}
-    heavyHitCount: 0
-    heavyMultiHitInterval: 0
-    heavyForwardImpulse: 0
---- !u!114 &6801377207750212678
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8422857154850486107}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42ab888dd0afff74ea309578f06d7661, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Scripts.Player.PlayerHealth
-  useProgressHealth: 1
-  maxHealth: 5
-  invulnerabilityDuration: 1.2
-  knockbackForce: 8
-  knockbackDuration: 0.2
-  hubScene: Hub
-  deathDelay: 1.4
-  healthIcons:
-  - {fileID: 0}
---- !u!114 &31263494719766816
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8422857154850486107}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0fcbc28e55f76ce4b86e6ea3706f303f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.Combat.PlayerCorruption
-  _perHit: 5
---- !u!114 &6725604459491697663
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8422857154850486107}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c5d1a6766551a82439a0ecc53e4815e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.Combat.PlayerPotions
-  _selectKey: 113
-  _useKey: 114
---- !u!114 &4274200493709375615
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8422857154850486107}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e89b05112318a054f955eb5730e1eefa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.Combat.PlayerAbilities
-  _slotOneKey: 122
-  _slotTwoKey: 118
-  _shotDamage: 15
-  _shotSpeed: 9
-  _shotLifetime: 1.2
-  _shotSprite: {fileID: 0}
-  _dashDamage: 10
-  _dashDistance: 2.4
-  _dashDuration: 0.2
-  _dashKnockback: 6
-  _burstDamage: 20
-  _burstRadius: 1.6
-  _burstKnockback: 12
-  _drainPercent: 0.5
-  _rainDamage: 12
-  _rainCount: 5
-  _rainStart: 0.8
-  _rainSpacing: 0.6
-  _rainHeight: 3
-  _rainSpeed: 12
-  _rainStagger: 0.08
-  _rainSprite: {fileID: 0}
+  _attackNoiseRadius: 3
 --- !u!1 &8422857154893822268
 GameObject:
   m_ObjectHideFlags: 0

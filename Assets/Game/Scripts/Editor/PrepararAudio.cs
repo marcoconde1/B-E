@@ -47,6 +47,32 @@ namespace Game.EditorTools
             }
         }
 
+        /// <summary>
+        /// Al recompilar: si el código tiene claves nuevas que aún no están en el AudioDatabase (p. ej. se añadieron los
+        /// archivos antes de compilar el código que los usa), lo rellena. Sin esto esos sonidos no suenan.
+        /// </summary>
+        [UnityEditor.Callbacks.DidReloadScripts]
+        private static void AlRecompilar()
+        {
+            EditorApplication.delayCall += () =>
+            {
+                if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+                var db = AssetDatabase.LoadAssetAtPath<AudioClipDataModel>(RutaBase);
+                if (db == null || db.Collections == null || FaltanClaves(db, Sonido.ColeccionSfx, Sonido.Sfx.Todas) ||
+                    FaltanClaves(db, Sonido.ColeccionMusica, Sonido.Musica.Todas))
+                    Preparar(false);
+            };
+        }
+
+        private static bool FaltanClaves(AudioClipDataModel db, string coleccion, string[] claves)
+        {
+            var col = db.Collections.Find(c => c != null && c.CollectionName == coleccion);
+            if (col == null || col.Clips == null) return true;
+            foreach (string clave in claves)
+                if (!col.Clips.Exists(x => x != null && x.Key == clave)) return true;
+            return false;
+        }
+
         private static void Preparar(bool seleccionar)
         {
             Carpeta(CarpetaMusica); Carpeta(CarpetaSfx); Carpeta(CarpetaResources);

@@ -56,6 +56,7 @@ public class ExploderEnemy : MonoBehaviour
     [SerializeField] private Estado estado = Estado.Reposo;
 
     private Rigidbody2D rb;
+    private EnemyJump salto;
     private Vector3 initialScale;
     private float chaseTimer;
     private float fuseTimer;
@@ -65,6 +66,7 @@ public class ExploderEnemy : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        salto = GetComponent<EnemyJump>();
         if (animator == null) animator = GetComponentInChildren<Animator>();
         if (player == null) player = FindAnyObjectByType<PlayerMovement>();
         initialScale = transform.localScale;
@@ -76,6 +78,7 @@ public class ExploderEnemy : MonoBehaviour
     private void CambiarEstado(Estado nuevo)
     {
         if (nuevo == estado || estado == Estado.Explosion) return;
+        if (estado == Estado.Reposo && nuevo == Estado.Persecucion) Sonido.Alerta(gameObject); // te acaba de detectar
         estado = nuevo;
         switch (nuevo)
         {
@@ -141,6 +144,7 @@ public class ExploderEnemy : MonoBehaviour
 
     private void ChasePlayer()
     {
+        if (salto != null) salto.Perseguir(player.transform);
         float dx = player.transform.position.x - transform.position.x;
         // Jugador justo encima o debajo: quieto, sin girarse a cada frame.
         if (Mathf.Abs(dx) < EnemyVision.ZonaMuerta)
@@ -207,7 +211,7 @@ public class ExploderEnemy : MonoBehaviour
 
     private void Explode()
     {
-        Sonido.Efecto(Sonido.Sfx.Explosion);
+        Sonido.DeEnemigo(gameObject, "ataque", Sonido.Sfx.Explosion);
 
         // Con prefab de arte se usa ese; si no, la explosión en pixel art dibujada por código.
         if (explosionEffectPrefab != null)

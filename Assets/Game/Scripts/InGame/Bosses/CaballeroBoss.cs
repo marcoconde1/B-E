@@ -1,4 +1,5 @@
 using System.Collections;
+using Game.Audio;
 using UnityEngine;
 
 /// <summary>
@@ -75,6 +76,15 @@ public class CaballeroBoss : BossBase
     private int golpesSeguidos;
     private bool chocoPared;
     private float Ritmo => Fase2 ? multiplicadorFase2 : 1f;
+
+    protected override void AlReiniciar()
+    {
+        Fase2 = false;
+        golpesSeguidos = 0;
+        chocoPared = false;
+        recargaEmbestidaRestante = 2f;
+        estado = Estado.Perseguir;
+    }
 
     protected override void AlRecibirDano()
     {
@@ -160,7 +170,7 @@ public class CaballeroBoss : BossBase
         float ritmo = Ritmo;
         Reproducir("golpe_pesado", ritmo);
 
-        yield return new WaitForSeconds(impactoGolpe / ritmo);
+        yield return EsperarSonando(impactoGolpe / ritmo, Sonido.Sfx.CaballeroGolpe, 0.28f);
         Golpear(offsetGolpe.x, offsetGolpe.y, tamanoGolpe, danoGolpe, empujeGolpe);
 
         // La onda nace donde la espada toca el suelo y recorre la sala hasta la pared.
@@ -181,7 +191,9 @@ public class CaballeroBoss : BossBase
         float ritmo = Ritmo;
 
         // Se prepara (alza el escudo) y sale disparado hacia donde estaba el jugador.
+        Sonido.Jefe(Sonido.Sfx.CaballeroCarga);
         yield return ReproducirYEsperar("embestida_inicio", ritmo);
+        Sonido.Jefe(Sonido.Sfx.CaballeroEmbestida);
 
         float velocidad = velocidadEmbestida * ritmo;
         Reproducir("embestida_carrera", velocidad / velocidadNaturalCarrera);
@@ -200,6 +212,7 @@ public class CaballeroBoss : BossBase
 
         Mover(0f);
         chocoPared = ParedDelante(0.4f);
+        if (chocoPared) Sonido.Jefe(Sonido.Sfx.CaballeroChoque);
         enAccion = false;
     }
 

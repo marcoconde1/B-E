@@ -29,6 +29,9 @@ namespace Game.UI
 
         public static bool IsPaused { get; private set; }
 
+        /// <summary>Texto del diálogo de "Abandonar run" (maqueta_confirmacion).</summary>
+        public const string TextoAbandonar = "PERDERÁS TODOS LOS CRISTALES,\nLAS POCIONES Y LAS MEJORAS\nTEMPORALES DE ESTA RUN.";
+
         private void Awake()
         {
             EnsureEventSystem();
@@ -71,8 +74,8 @@ namespace Game.UI
 
             if (pausePressed)
             {
-                if (IsPaused) Resume();
-                else Pause();
+                if (IsPaused) { Game.Audio.Sonido.MenuVolver(); Resume(); }
+                else { Game.Audio.Sonido.MenuAceptar(); Pause(); }
                 return;
             }
 
@@ -116,12 +119,24 @@ namespace Game.UI
                 _panel.SetActive(true);
         }
 
+        // "Abandonar run": primero pregunta (se pierden los Cristales, las pociones y las mejoras de la run).
         private void GoToMainMenu()
+        {
+            _panel.SetActive(false);
+            Pantallas.Confirmar("¿ABANDONAR LA RUN?", TextoAbandonar, AbandonRun, () =>
+            {
+                if (!IsPaused) return;
+                _panel.SetActive(true);
+                if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(_mainMenuButton.gameObject);
+            });
+        }
+
+        private void AbandonRun()
         {
             Time.timeScale = 1f;
             IsPaused = false;
             RunState.ResetRun();
-            SceneManager.LoadScene(_mainMenuScene);
+            Pantallas.CargarEscena(_mainMenuScene);
         }
 
         private void Quit()

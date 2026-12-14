@@ -1094,7 +1094,7 @@ MonoBehaviour:
   maxHeightDifference: 1.0844419
   windup: 0.25
   duration: 0.58
-  cooldown: 1
+  cooldown: 0.35
   hitPoint: {fileID: 1278158892749309976}
   hitRadius: 0.36148065
   hitForce: 7

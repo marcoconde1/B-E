@@ -33,12 +33,18 @@ namespace Game.MainMenu
 
         public void Open()
         {
+            // Los créditos son los de la maqueta (Pantallas): este panel ya no se muestra.
+            Game.UI.Pantallas.Creditos(Close);
+            return;
+#pragma warning disable CS0162
+
             gameObject.SetActive(true);
             LayoutRebuilder.ForceRebuildLayoutImmediate(_content);
 
             _offset = 0f;
             _ignoreInputThisFrame = true; // para que el Enter/clic que abrió el panel no cuente
             ApplyPosition();
+#pragma warning restore CS0162
         }
 
         public void Close()

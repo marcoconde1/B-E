@@ -34,7 +34,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1944561104885371817, guid: 5bb5785159adabc48911ef02fb9b5e23, type: 3}
       propertyPath: cooldown
-      value: 0.5
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 1944561104885371817, guid: 5bb5785159adabc48911ef02fb9b5e23, type: 3}
       propertyPath: duration

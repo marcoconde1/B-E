@@ -97,6 +97,8 @@ namespace Game.Progress
                     "Golpea desde más lejos.", 80, 50),
                 new MerchantItem("guadana_maldita", "Guadaña maldita", MerchantItemKind.Arma,
                     "Golpe en arco que alcanza a varios enemigos.", 100, 45),
+                new MerchantItem("arco_espinas", "Arco de espinas", MerchantItemKind.Arma,
+                    "Dispara flechas desde lejos. El tercer disparo es una ráfaga de tres.", 150, 70),
 
                 new MerchantItem("armadura_sangre", "Armadura de sangre", MerchantItemKind.Armadura,
                     "La armadura inicial del guerrero.", 0, 20, forSale: false),

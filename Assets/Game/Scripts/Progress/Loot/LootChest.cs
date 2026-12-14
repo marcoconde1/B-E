@@ -30,6 +30,7 @@ namespace Game.Loot
 
         private void Awake()
         {
+            IndicadorE.Igualar(_indicator);
             GetComponent<Collider2D>().isTrigger = true;
             if (_renderer == null) _renderer = GetComponentInChildren<SpriteRenderer>();
             if (_renderer != null && _closed != null) _renderer.sprite = _closed;

@@ -9,6 +9,10 @@ namespace _Scripts.Player
         [Header("Movement Settings")]
         [SerializeField] private float _speed = 3f;
         [SerializeField] private float _sneakSpeed = 1.5f;
+        [Tooltip("Velocidad al caminar mientras cargas un ataque (fracción de la normal). La animación de andar va igual de lenta.")]
+        [SerializeField, Range(0.1f, 1f)] private float _velocidadCargando = 0.4f;
+        [Tooltip("Segundos entre pasos al caminar (agachado no suenan: es el modo silencioso).")]
+        [SerializeField] private float _intervaloPasos = 0.3f;
         [SerializeField] private float _jumpForce = 12f;
         [SerializeField] [Range(0f, 1f)] private float _jumpCutMultiplier = 0.45f;
         [SerializeField] private Animator _animator;
@@ -69,6 +73,16 @@ namespace _Scripts.Player
         private bool _jumpPressed;
         private bool _jumpReleased;
         private bool _isSneaking;
+        private float _pasoTimer;
+        private bool _hasWalkSpeedParam;
+#if UNITY_EDITOR
+        /// <summary>Solo para los menús de prueba: simula mantener pulsada una dirección (-1, 0, 1).</summary>
+        public static float PruebaAndar;
+#endif
+        private PlayerAttack _ataque;
+
+        /// <summary>Cargando un ataque (espada o arco): anda lento.</summary>
+        private bool Cargando => _ataque != null && _ataque.IsCharging;
         private bool _isDashing;
         private bool _canDash = true;
         private float _dashCooldownTimer;
@@ -87,6 +101,8 @@ namespace _Scripts.Player
             _originalGravity = _rigidbody.gravityScale;
             _hasDashParam = HasAnimatorParameter("isDashing");
             _hasCrouchParam = HasAnimatorParameter("isCrouching");
+            _hasWalkSpeedParam = HasAnimatorParameter("walkSpeed");
+            _ataque = GetComponent<PlayerAttack>();
             if (_bodyCollider == null) _bodyCollider = GetComponent<CapsuleCollider2D>();
             if (_bodyCollider != null)
             {
@@ -104,10 +120,11 @@ namespace _Scripts.Player
 
             if (_isDashing) return;
 
-            float horizontal = 0f;
-            if (Input.GetKey(KeyCode.RightArrow)) horizontal += 1f;
-            if (Input.GetKey(KeyCode.LeftArrow)) horizontal -= 1f;
-            _movement.x = horizontal;
+            // A/D, flechas y mando (eje "Horizontal" del Input Manager).
+            _movement.x = Input.GetAxisRaw("Horizontal");
+#if UNITY_EDITOR
+            if (PruebaAndar != 0f) _movement.x = PruebaAndar; // menús de prueba del editor
+#endif
             _isSneaking = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
 
             if (Input.GetButtonDown("Jump"))
@@ -181,13 +198,14 @@ namespace _Scripts.Player
             }
 
             bool silencioso = _isSneaking || IsCrouching;
-            float currentSpeed = (silencioso ? _sneakSpeed : _speed) * SpeedMultiplier;
+            float lento = Cargando ? _velocidadCargando : 1f;
+            float currentSpeed = (silencioso ? _sneakSpeed : _speed) * SpeedMultiplier * lento;
             _rigidbody.linearVelocity = new Vector2(movement.x * currentSpeed, _rigidbody.linearVelocity.y);
 
             if (_jumpPressed && _isGrounded && _rigidbody.linearVelocity.y <= 0.1f)
             {
                 _rigidbody.linearVelocity = new Vector2(_rigidbody.linearVelocity.x, _jumpForce);
-                Sonido.Efecto(Sonido.Sfx.Salto);
+                Sonido.Salto();
             }
             _jumpPressed = false;
 
@@ -200,13 +218,21 @@ namespace _Scripts.Player
             if (Mathf.Abs(movement.x) > 0.01f && _isGrounded && !silencioso)
             {
                 _baseNoise = _walkNoiseRadius;
+                _pasoTimer -= Time.fixedDeltaTime;
+                if (_pasoTimer <= 0f)
+                {
+                    Sonido.Paso();
+                    _pasoTimer = _intervaloPasos / Mathf.Max(0.3f, SpeedMultiplier * lento);
+                }
             }
             else
             {
                 _baseNoise = 0f;
+                _pasoTimer = 0.08f; // al arrancar, el primer paso casi enseguida
             }
 
             _animator.SetBool("walking", movement.x != 0);
+            if (_hasWalkSpeedParam) _animator.SetFloat("walkSpeed", Cargando ? _velocidadCargando : 1f);
             _animator.SetBool("isGrounded", _isGrounded);
 
             if (movement.x != 0)

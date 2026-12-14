@@ -1,4 +1,5 @@
 using System.Collections;
+using Game.Audio;
 using UnityEngine;
 
 /// <summary>
@@ -68,14 +69,22 @@ public class CarceleroBoss : BossBase
         cadena = BossChain.Crear(eslabon, grillete, escalaArte, 20);
     }
 
-    private void OnDestroy()
+    protected override void OnDestroy()
     {
+        base.OnDestroy();
         if (cadena != null) Destroy(cadena.gameObject);
     }
 
     protected override void AlMorir()
     {
         if (cadena != null) cadena.Ocultar();
+    }
+
+    protected override void AlReiniciar()
+    {
+        if (cadena != null) cadena.Ocultar();
+        recargaCadenaRestante = 1.5f;
+        estado = Estado.Perseguir;
     }
 
     private void CambiarEstado(Estado nuevo) => estado = nuevo;
@@ -145,7 +154,7 @@ public class CarceleroBoss : BossBase
         MirarAlJugador();
         Reproducir("golpe_mazo");
 
-        yield return new WaitForSeconds(impactoMazo);
+        yield return EsperarSonando(impactoMazo, Sonido.Sfx.CarceleroMazo, 0.2f);
         Golpear(offsetGolpe.x, offsetGolpe.y, tamanoGolpe, danoMazo, empujeMazo);
         Vector2 suelo = (Vector2)transform.position + new Vector2(offsetGolpe.x * Mirando, 0f);
         BossShockwave.Lanzar(suelo, Mirando, ondaChoque, escalaArte, 0f, suelo.x, 0.35f, false, 0, Vector2.zero, playerLayer, 20);
@@ -162,7 +171,7 @@ public class CarceleroBoss : BossBase
         Reproducir("lanzar_cadena");
 
         float t = 0f;
-        bool enganchado = false;
+        bool enganchado = false, sonoCadena = false;
         Vector2 direccion = Vector2.right * Mirando;
         float largoMax = alcanceCadena;
         Rigidbody2D playerRb = player != null ? player.GetComponent<Rigidbody2D>() : null;
@@ -186,6 +195,8 @@ public class CarceleroBoss : BossBase
                 yield return null;
                 continue;
             }
+
+            if (!sonoCadena) { sonoCadena = true; Sonido.Jefe(Sonido.Sfx.CarceleroCadena); }
 
             Vector2 punta;
             if (enganchado)
@@ -228,6 +239,7 @@ public class CarceleroBoss : BossBase
                 {
                     enganchado = true;
                     resultado(true);
+                    Sonido.Jefe(Sonido.Sfx.CarceleroEnganche);
                 }
             }
 

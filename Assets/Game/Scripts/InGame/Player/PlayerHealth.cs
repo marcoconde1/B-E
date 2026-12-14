@@ -71,6 +71,8 @@ namespace _Scripts.Player
             allSprites = GetComponentsInChildren<SpriteRenderer>(true);
             animator = GetComponentInChildren<Animator>();
             UpdateHealthUI();
+            // Lo que se ve de la armadura y las pociones (paleta, escudo, brasas).
+            if (GetComponent<EfectosEquipo>() == null) gameObject.AddComponent<EfectosEquipo>();
         }
         
         
@@ -249,14 +251,15 @@ namespace _Scripts.Player
             }
             yield return new WaitForSeconds(deathDelay);
 
-            RunState.ResetRun();
+            // Pantalla "HAS MUERTO" (Cristales que se pierden, Esencias que se quedan); con E, vuelta al Hub.
             bool hubInBuild = !string.IsNullOrEmpty(hubScene) && Application.CanStreamedLevelBeLoaded(hubScene);
-            if (hubInBuild) SceneManager.LoadScene(hubScene);
-            else
+            string destino = hubInBuild ? hubScene : SceneManager.GetActiveScene().name;
+            if (!hubInBuild) Debug.LogWarning($"PlayerHealth: la escena '{hubScene}' no está en Build Settings; se recarga la actual.");
+            Game.UI.Pantallas.Muerte(RunState.Crystals, PlayerProgress.Essences, () =>
             {
-                Debug.LogWarning($"PlayerHealth: la escena '{hubScene}' no está en Build Settings; se recarga la actual.");
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-            }
+                RunState.ResetRun();
+                Game.UI.Pantallas.CargarEscena(destino);
+            });
         }
     }
 }

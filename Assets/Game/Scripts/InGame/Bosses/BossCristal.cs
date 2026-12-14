@@ -59,6 +59,7 @@ public class BossCristal : MonoBehaviour
 
         if (y <= 0f)
         {
+            Game.Audio.Sonido.Jefe(Game.Audio.Sonido.Sfx.ReyCristal);
             Game.Combat.CombatFx.Chispas(new Vector2(transform.position.x, sueloY + PixelArt.Px(3f)), ArteJefes.Brillo, 10, 3.5f,
                 Vector2.up, 150f, 0.35f);
             Destroy(gameObject);

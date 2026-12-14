@@ -33,6 +33,7 @@ namespace Game.UI
 
         private void Awake()
         {
+            IndicadorE.Igualar(_indicator);
             GetComponent<Collider2D>().isTrigger = true;
             if (_indicator != null) _indicator.SetActive(false);
         }
@@ -52,8 +53,9 @@ namespace Game.UI
 
         private void Update()
         {
+            // Si hay un arma en el suelo bajo el jugador, la E es para recogerla (no abre la tienda).
             bool canOpen = _playersInside > 0 && _shop != null && !_shop.IsOpen &&
-                           !PauseMenu.IsPaused && !UiModal.BlocksInput;
+                           !PauseMenu.IsPaused && !UiModal.BlocksInput && !WeaponPickup.JugadorEncima;
 
             if (_indicator != null && _indicator.activeSelf != canOpen)
                 _indicator.SetActive(canOpen);

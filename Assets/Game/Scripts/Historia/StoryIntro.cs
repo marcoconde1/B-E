@@ -42,6 +42,9 @@ namespace Game.Story
         [Tooltip("transicion_tramado_00..16 en orden. Vacío = fundido normal a negro.")]
         [SerializeField] private Sprite[] _ditherFrames;
 
+        [Tooltip("Logo del juego (menu_titulo). Si está puesto, la página de título muestra el logo en vez del texto.")]
+        [SerializeField] private Sprite _logo;
+
         [Header("Ritmo")]
         [SerializeField] private float _charactersPerSecond = 28f;
         [Tooltip("Pausa extra tras . ! ? (segundos).")]
@@ -60,10 +63,16 @@ namespace Game.Story
         [SerializeField] private string _nextScene = "Hub";
 
         private bool _skipping;
+        private Image _logoImage;
 
         private void Start()
         {
+            // Si se llega con el juego en pausa (Time.timeScale = 0), la transición se quedaba congelada en el primer
+            // paso del tramado y el texto se veía como puntos sueltos. La historia usa tiempo real y quita la pausa.
+            if (Time.timeScale != 1f) Debug.Log($"[Historia] Time.timeScale era {Time.timeScale}: se pone a 1.");
+            Time.timeScale = 1f;
             if (_continueHint != null) _continueHint.SetActive(false);
+            CrearLogo();
             StartCoroutine(Play());
         }
 
@@ -86,7 +95,8 @@ namespace Game.Story
             {
                 ShowPage(_pages[i]);
                 yield return Transition(false);
-                yield return TypeText(_pages[i].isTitle ? _title : _body);
+                bool conLogo = _pages[i].isTitle && _logoImage != null;
+                if (!conLogo) yield return TypeText(_pages[i].isTitle ? _title : _body);
                 yield return WaitForAdvance();
                 yield return Transition(true);
             }
@@ -101,7 +111,7 @@ namespace Game.Story
 
         private IEnumerator LoadNext()
         {
-            if (Application.CanStreamedLevelBeLoaded(_nextScene)) SceneManager.LoadScene(_nextScene);
+            if (Application.CanStreamedLevelBeLoaded(_nextScene)) Game.UI.Pantallas.CargarEscena(_nextScene);
             else Debug.LogError($"StoryIntro: la escena '{_nextScene}' no está en Build Settings (Build Profiles > Scene List).");
             yield break;
         }
@@ -117,10 +127,17 @@ namespace Game.Story
                 if (hasImage) _picture.rectTransform.sizeDelta = page.image.rect.size;
             }
 
+            bool logo = page.isTitle && _logoImage != null;
+            if (_logoImage != null) _logoImage.gameObject.SetActive(logo);
+
             if (_title != null)
             {
-                _title.gameObject.SetActive(page.isTitle);
-                if (page.isTitle) _title.text = page.text;
+                _title.gameObject.SetActive(page.isTitle && !logo);
+                if (page.isTitle)
+                {
+                    _title.text = page.text;
+                    _title.maxVisibleCharacters = 0; // se escribe después del fundido (si no, se ve entero antes)
+                }
             }
 
             if (_body != null)
@@ -129,6 +146,7 @@ namespace Game.Story
                 if (!page.isTitle)
                 {
                     _body.text = page.text;
+                    _body.maxVisibleCharacters = 0; // se escribe después del fundido (si no, se ve entero antes)
                     // Sin ilustración el texto baja al centro de la pantalla.
                     RectTransform rect = _body.rectTransform;
                     rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, hasImage ? -150f : -95f);
@@ -151,8 +169,7 @@ namespace Game.Story
                 text.maxVisibleCharacters = shown + 1;
 
                 char c = text.textInfo.characterInfo[shown].character;
-                if (_typeSound != null && !char.IsWhiteSpace(c) && _soundEvery > 0 && shown % _soundEvery == 0)
-                    _typeSound.Play();
+                if (!char.IsWhiteSpace(c) && _soundEvery > 0 && shown % _soundEvery == 0) SonarLetra();
 
                 float wait = delay;
                 if (c == '.' || c == '!' || c == '?') wait += _sentencePause;
@@ -168,7 +185,7 @@ namespace Game.Story
                         yield return null; // que la misma pulsación no pase también de página
                         yield break;
                     }
-                    t += Time.deltaTime;
+                    t += Time.unscaledDeltaTime;
                     yield return null;
                 }
             }
@@ -181,7 +198,7 @@ namespace Game.Story
             while (!AdvancePressed())
             {
                 // El indicador parpadea cada 0,5 s.
-                blink += Time.deltaTime;
+                blink += Time.unscaledDeltaTime;
                 if (_continueHint != null) _continueHint.SetActive(blink % 1f < 0.5f);
                 yield return null;
             }
@@ -195,7 +212,7 @@ namespace Game.Story
             for (int i = 0; i <= steps; i++)
             {
                 SetCover(toBlack ? i / (float)steps : 1f - i / (float)steps);
-                yield return new WaitForSeconds(_ditherStep);
+                yield return new WaitForSecondsRealtime(_ditherStep);
             }
         }
 
@@ -218,6 +235,55 @@ namespace Game.Story
                 _transition.color = c;
                 _transition.enabled = amount > 0f;
             }
+        }
+
+        private AudioClip _letra;
+
+        /// <summary>
+        /// Sonido de escritura: el AudioSource de "Type Sound" si lo pones; si no, "historia_letra" del AudioDatabase
+        /// con un tono un poco distinto en cada letra (que no suene a máquina).
+        /// </summary>
+        private void SonarLetra()
+        {
+            if (_typeSound == null)
+            {
+                _letra = Game.Audio.Sonido.ClipSfx(Game.Audio.Sonido.Sfx.HistoriaLetra);
+                if (_letra == null) return;
+                _typeSound = gameObject.AddComponent<AudioSource>();
+                _typeSound.playOnAwake = false;
+                _typeSound.spatialBlend = 0f;
+            }
+            _typeSound.pitch = UnityEngine.Random.Range(0.92f, 1.1f);
+            _typeSound.volume = Game.Audio.Sonido.VolumenEfectos;
+            if (_letra != null) _typeSound.PlayOneShot(_letra);
+            else _typeSound.Play();
+        }
+
+        /// <summary>Imagen del logo, centrada en la pantalla de 480 × 270 a 1 píxel por píxel (oculta hasta su página).</summary>
+        private void CrearLogo()
+        {
+            if (_logo == null)
+            {
+                var arte = Resources.Load<Game.UI.ArtePantallas>("ArtePantallas");
+                if (arte != null) _logo = arte.logo;
+            }
+            if (_logo == null) return;
+            Transform padre = _title != null ? _title.transform.parent : _body != null ? _body.transform.parent : null;
+            if (padre == null) return;
+            var go = new GameObject("Logo", typeof(RectTransform));
+            go.layer = padre.gameObject.layer;
+            var r = (RectTransform)go.transform;
+            r.SetParent(padre, false);
+            r.anchorMin = r.anchorMax = r.pivot = new Vector2(0.5f, 0.5f);
+            r.anchoredPosition = Vector2.zero;
+            r.sizeDelta = _logo.rect.size;
+            _logoImage = go.AddComponent<Image>();
+            _logoImage.sprite = _logo;
+            _logoImage.raycastTarget = false;
+            // Debajo de la transición (que siempre tapa todo).
+            if (_transition != null && _transition.transform.parent == padre)
+                r.SetSiblingIndex(_transition.transform.GetSiblingIndex());
+            go.SetActive(false);
         }
 
         private static bool AdvancePressed() =>

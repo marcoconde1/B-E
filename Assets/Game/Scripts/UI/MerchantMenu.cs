@@ -154,7 +154,13 @@ namespace Game.UI
 
             if (IsEquipped(item))
             {
-                ShowMessage("Ya lo llevas equipado.", false);
+                ShowMessage(item.kind == MerchantItemKind.Arma ? "Ya llevas esta arma." : "Ya lo llevas equipado.", false);
+                return;
+            }
+
+            if (item.kind == MerchantItemKind.Arma && WeaponPickup.CompraEnSuelo(item.id))
+            {
+                ShowMessage("Ya está en el suelo: ve a recogerla.", false);
                 return;
             }
 
@@ -167,14 +173,25 @@ namespace Game.UI
             switch (item.kind)
             {
                 case MerchantItemKind.Pocion: RunState.AddPotion(item.id); break;
-                case MerchantItemKind.Arma: RunState.EquipWeapon(item.id, item.maxHits); break;
+                case MerchantItemKind.Arma: SoltarArma(item); break;
                 default: RunState.EquipArmor(item.id, item.maxHits); break;
             }
-            ShowMessage($"Compraste {item.displayName}.", true);
+            ShowMessage(item.kind != MerchantItemKind.Arma ? $"Compraste {item.displayName}."
+                : RunState.HasFreeWeaponSlot ? $"Compraste {item.displayName}. Está en el suelo: pasa por encima."
+                : $"Compraste {item.displayName}. Pulsa E encima para cambiarla.", true);
+        }
+
+        // El Mercader deja el arma en el suelo delante del jugador; se equipa al pasar por encima.
+        private static void SoltarArma(MerchantItem item)
+        {
+            // El arma tal cual (el mismo arte que en la mano), no el icono de la tienda.
+            var jugador = FindAnyObjectByType<_Scripts.Player.PlayerAttack>();
+            Sprite sprite = jugador != null ? jugador.SpriteDeArma(item.id) : null;
+            WeaponPickup.SoltarCompra(item.id, item.maxHits, sprite);
         }
 
         private static bool IsEquipped(MerchantItem item) =>
-            (item.kind == MerchantItemKind.Arma && RunState.WeaponId == item.id) ||
+            (item.kind == MerchantItemKind.Arma && RunState.HasWeapon(item.id)) ||
             (item.kind == MerchantItemKind.Armadura && RunState.ArmorId == item.id);
 
         private void Refresh()
@@ -227,7 +244,9 @@ namespace Game.UI
                 case MerchantItemKind.Pocion:
                     return $"Llevas {RunState.TotalPotions}/{RunState.MaxPotions} pociones";
                 case MerchantItemKind.Arma:
-                    return IsEquipped(item) ? "La llevas equipada" : $"{item.maxHits} hits, sustituye tu arma";
+                    return IsEquipped(item) ? "Ya la llevas"
+                        : RunState.HasFreeWeaponSlot ? $"{item.maxHits} hits, segunda arma"
+                        : $"{item.maxHits} hits, cambia la de la mano";
                 default:
                     return IsEquipped(item) ? "La llevas equipada" : $"{item.maxHits} hits, sustituye tu armadura";
             }

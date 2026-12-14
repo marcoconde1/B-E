@@ -69,6 +69,14 @@ public abstract class BossBase : MonoBehaviour
     /// <summary>Se lanza al morir (por ejemplo, para abrir la salida de la arena).</summary>
     public event System.Action Murio;
 
+    /// <summary>El jefe con el que se está luchando (la barra de vida del HUD lo sigue). Null si no hay combate.</summary>
+    public static BossBase Actual { get; private set; }
+
+    protected virtual void OnDestroy()
+    {
+        if (Actual == this) Actual = null;
+    }
+
     protected Rigidbody2D rb;
     protected PlayerMovement player;
     protected BossArena arena;
@@ -77,6 +85,9 @@ public abstract class BossBase : MonoBehaviour
     protected bool enAccion;
 
     private Vector3 escalaInicial;
+    private Vector3 posicionInicial;
+    private SpriteRenderer[] sprites;
+    private Color[] coloresIniciales;
     private Collider2D cuerpo;
     private string estadoActual;
 
@@ -85,6 +96,10 @@ public abstract class BossBase : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         if (animator == null) animator = GetComponentInChildren<Animator>();
         escalaInicial = transform.localScale;
+        posicionInicial = transform.position;
+        sprites = GetComponentsInChildren<SpriteRenderer>(true);
+        coloresIniciales = new Color[sprites.Length];
+        for (int i = 0; i < sprites.Length; i++) coloresIniciales[i] = sprites[i].color;
         Vida = vidaMaxima;
         foreach (Collider2D c in GetComponentsInChildren<Collider2D>())
             if (!c.isTrigger) { cuerpo = c; break; }
@@ -124,6 +139,7 @@ public abstract class BossBase : MonoBehaviour
         if (Activo || Muerto) return;
         arena = desde;
         Activo = true;
+        Actual = this;
         EstadoGeneral = EstadoJefe.Presentacion;
         if (Sonido.ExisteMusica(Sonido.Musica.Jefe)) Sonido.PonerMusica(Sonido.Musica.Jefe, 1f);
         StartCoroutine(Empezar());
@@ -141,6 +157,32 @@ public abstract class BossBase : MonoBehaviour
     /// <summary>Máquina de estados de combate de cada jefe (un estado por acción). Debe terminar cuando Muerto sea true.</summary>
     protected abstract IEnumerator Combate();
 
+    /// <summary>
+    /// Lo llama la arena cuando el jugador sale de la sala a mitad del combate: el jefe vuelve a su sitio con toda
+    /// la vida, como al principio, y espera a que vuelva a entrar.
+    /// </summary>
+    public void Reiniciar()
+    {
+        if (Muerto || !Activo) return;
+        StopAllCoroutines();
+        AlReiniciar();
+        Activo = false;
+        enAccion = false;
+        if (Actual == this) Actual = null;
+        EstadoGeneral = EstadoJefe.Inactivo;
+        Vida = vidaMaxima;
+        if (rb != null) rb.linearVelocity = Vector2.zero;
+        transform.position = posicionInicial;
+        transform.localScale = escalaInicial;
+        for (int i = 0; i < sprites.Length; i++) if (sprites[i] != null) sprites[i].color = coloresIniciales[i];
+        Reproducir("reposo");
+        Sonido.MusicaDeLaEscena();
+        Debug.Log($"{nombre}: el jugador salió de la sala, se reinicia.");
+    }
+
+    /// <summary>Para volver al estado inicial (fase, recargas, efectos propios) al reiniciar el combate.</summary>
+    protected virtual void AlReiniciar() { }
+
     // ------------------------------------------------------------------ daño y muerte
 
     public void RecibirDano(float cantidad) => RecibirDano(cantidad, true);
@@ -152,7 +194,10 @@ public abstract class BossBase : MonoBehaviour
         if (!Activo) Activar(arena);
 
         Vida = Mathf.Max(0f, Vida - cantidad);
-        if (reaccionar) Sonido.Efecto(Sonido.Sfx.GolpeEnemigo);
+        if (reaccionar) Sonido.DeEnemigo(gameObject, "golpe", Sonido.Sfx.GolpeEnemigo);
+        Collider2D col = GetComponentInChildren<Collider2D>();
+        Vector3 cabeza = col != null ? new Vector3(col.bounds.center.x, col.bounds.max.y, 0f) : transform.position;
+        Game.UI.Pantallas.Numero(cabeza, Mathf.RoundToInt(cantidad), Game.UI.Pantallas.TipoNumero.Dano);
         if (Vida <= 0f)
         {
             Morir();
@@ -178,7 +223,7 @@ public abstract class BossBase : MonoBehaviour
     {
         Muerto = true;
         EstadoGeneral = EstadoJefe.Muerto;
-        Sonido.Efecto(Sonido.Sfx.MuerteJefe);
+        Sonido.DeEnemigo(gameObject, "muerte", Sonido.Sfx.MuerteJefe);
         // Al vencer al jefe suena la música del menú (la misma de la historia y el Hub).
         if (Sonido.ExisteMusica(Sonido.Musica.Menu)) Sonido.PonerMusica(Sonido.Musica.Menu, 1.5f);
         else Sonido.MusicaDeLaEscena();
@@ -234,6 +279,16 @@ public abstract class BossBase : MonoBehaviour
     {
         Reproducir(estado, velocidad);
         yield return new WaitForSeconds(DuracionDe(estado) / Mathf.Max(0.01f, velocidad));
+    }
+
+    /// <summary>Espera hasta el impacto de un ataque y hace sonar su sonido 'adelanto' segundos antes, para que el
+    /// golpe del sonido (que empieza con el aire que corta) coincida con el impacto.</summary>
+    protected IEnumerator EsperarSonando(float espera, string clave, float adelanto)
+    {
+        float a = Mathf.Clamp(adelanto, 0f, espera);
+        if (espera - a > 0f) yield return new WaitForSeconds(espera - a);
+        Sonido.Jefe(clave);
+        if (a > 0f) yield return new WaitForSeconds(a);
     }
 
     protected float DuracionDe(string estado)
@@ -308,7 +363,6 @@ public abstract class BossBase : MonoBehaviour
         if (health != null)
         {
             if (health.IsInvulnerable) return false;
-            if (corazones > 0) Sonido.Efecto(Sonido.Sfx.GolpeJefe);
             if (corazones > 0) health.TakeDamage(corazones, origen);
             if (health.IsDead) return true;
         }

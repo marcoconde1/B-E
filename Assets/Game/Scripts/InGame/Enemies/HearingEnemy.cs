@@ -1,3 +1,4 @@
+using Game.Audio;
 using UnityEngine;
 using _Scripts.Player;
 
@@ -38,6 +39,7 @@ public class HearingEnemy : MonoBehaviour
     [SerializeField] private float animNaturalSpeed = 3.7f;
 
     private Rigidbody2D rb;
+    private EnemyJump salto;
     private EnemyMeleeAttack attack;
     private EnemyState currentState = EnemyState.Crouched;
     private Vector2 homePosition;
@@ -49,6 +51,7 @@ public class HearingEnemy : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        salto = GetComponent<EnemyJump>();
         attack = GetComponent<EnemyMeleeAttack>();
         if (animator == null) animator = GetComponentInChildren<Animator>();
         if (player == null) player = FindAnyObjectByType<PlayerMovement>();
@@ -60,8 +63,14 @@ public class HearingEnemy : MonoBehaviour
         homePosition = transform.position;
     }
 
+    private EnemyState estadoAnterior = EnemyState.Crouched;
+
     private void Update()
     {
+        // Te acaba de oír (o le has pegado): pasa a perseguirte.
+        if (currentState == EnemyState.Chase && estadoAnterior != EnemyState.Chase) Sonido.Alerta(gameObject);
+        estadoAnterior = currentState;
+
         if (attack == null || !attack.IsAttacking)
         {
             ListenToPlayer();
@@ -172,6 +181,9 @@ public class HearingEnemy : MonoBehaviour
             patrolDirection = -1;
         else if (transform.position.x <= homePosition.x - patrolRange)
             patrolDirection = 1;
+        // Parado en el borde de un vacío que no puede saltar: da la vuelta en vez de quedarse ahí.
+        if (salto != null && salto.ParadoEnBorde && salto.IsGrounded)
+            patrolDirection = -(int)Mathf.Sign(transform.localScale.x);
 
         rb.linearVelocity = new Vector2(patrolDirection * patrolSpeed, rb.linearVelocity.y);
         FlipSprite(patrolDirection);
@@ -183,6 +195,7 @@ public class HearingEnemy : MonoBehaviour
     private void HandleChase()
     {
         if (player == null) return;
+        if (salto != null) salto.Perseguir(player.transform);
         if (embestidaTimer > 0f) embestidaTimer -= Time.fixedDeltaTime;
         if (enEmbestida > 0f) { enEmbestida -= Time.fixedDeltaTime; return; } // en el aire: no frena el salto
 

@@ -207,7 +207,7 @@ namespace Game.Combat
 
             PlayerCorruption corruption = PlayerCorruption.Instance;
             if (corruption == null || !corruption.TrySpend(info.Cost)) return false;
-            Sonido.Efecto(Sonido.Sfx.Habilidad);
+            Sonido.Habilidad(id);
 
             _cooldowns[id] = info.Cooldown;
             switch (id)

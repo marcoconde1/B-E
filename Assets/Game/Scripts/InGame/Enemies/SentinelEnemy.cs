@@ -1,3 +1,4 @@
+using Game.Audio;
 using UnityEngine;
 using _Scripts.Player;
 using Game.Combat;
@@ -48,6 +49,7 @@ public class SentinelEnemy : MonoBehaviour, IBloqueaGolpes
     [SerializeField] private Estado estado = Estado.Patrulla;
 
     private Rigidbody2D rb;
+    private EnemyJump salto;
     private EnemyMeleeAttack attack;
     private PlayerMovement player;
     private Transform currentTargetPoint;
@@ -57,12 +59,15 @@ public class SentinelEnemy : MonoBehaviour, IBloqueaGolpes
     private float recargaBloqueoTimer;
     private PlayerAttack playerAttack;
     private EnemyPatrulla patrulla;
+    /// <summary>Se recrea si falta: al recompilar en Play Unity no conserva esta clase y Awake no vuelve a ejecutarse.</summary>
+    private EnemyPatrulla Patrulla => patrulla ??= new EnemyPatrulla(rb);
 
     public Estado EstadoActual => estado;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        salto = GetComponent<EnemyJump>();
         attack = GetComponent<EnemyMeleeAttack>();
         if (animator == null) animator = GetComponentInChildren<Animator>();
         player = FindAnyObjectByType<PlayerMovement>();
@@ -84,6 +89,7 @@ public class SentinelEnemy : MonoBehaviour, IBloqueaGolpes
     private void CambiarEstado(Estado nuevo)
     {
         if (nuevo == estado) return;
+        if (estado == Estado.Patrulla) Sonido.Alerta(gameObject); // te acaba de detectar
         estado = nuevo;
         if (nuevo == Estado.Ataque)
         {
@@ -197,6 +203,7 @@ public class SentinelEnemy : MonoBehaviour, IBloqueaGolpes
     private void Perseguir()
     {
         if (player == null) { Parar(); return; }
+        if (salto != null) salto.Perseguir(player.transform);
         float dx = player.transform.position.x - transform.position.x;
         // Jugador justo encima o debajo: quieto, sin girarse a cada frame.
         if (Mathf.Abs(dx) < EnemyVision.ZonaMuerta) { Parar(); return; }
@@ -216,7 +223,7 @@ public class SentinelEnemy : MonoBehaviour, IBloqueaGolpes
         rb.linearVelocity = new Vector2(dir * patrolSpeed, rb.linearVelocity.y);
         FlipSprite(dir);
 
-        if (Mathf.Abs(dx) < 0.3f || patrulla.DebeGirar(dir))
+        if (Mathf.Abs(dx) < 0.3f || Patrulla.DebeGirar(dir))
             currentTargetPoint = currentTargetPoint == pointA ? pointB : pointA;
     }
 

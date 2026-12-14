@@ -11,8 +11,11 @@ namespace Game.MainMenu
     /// </summary>
     public class MainMenuController : MonoBehaviour
     {
-        [Tooltip("Nombre EXACTO de la escena a la que lleva Jugar (el Hub) (debe estar en Build Profiles > Scene List).")]
+        [Tooltip("Nombre EXACTO de la escena con la que empieza una partida nueva (la Historia) (debe estar en Build Profiles > Scene List).")]
         [SerializeField] private string _gameSceneName = "Hub";
+
+        [Tooltip("Escena a la que lleva Continuar una partida que ya existe (se salta la historia).")]
+        [SerializeField] private string _hubSceneName = "Hub";
 
         [Tooltip("Botón que aparece seleccionado al abrir el menú (Jugar).")]
         [SerializeField] private GameObject _firstSelected;
@@ -63,6 +66,7 @@ namespace Game.MainMenu
 
             // Mientras se ven los créditos o las opciones no tocamos la selección de los botones.
             if (_creditsPanel != null && _creditsPanel.gameObject.activeSelf) return;
+            if (Pantallas.Abierta) return;
             if (_optionsMenu != null && _optionsMenu.IsOpen) return;
 
             // Si el jugador hace clic en el fondo se pierde la selección:
@@ -81,9 +85,21 @@ namespace Game.MainMenu
 
         // ---- Funciones para el OnClick() de cada botón ----
 
+        /// <summary>Jugar: abre la pantalla de partidas (tres ranuras: continuar, nueva o borrar).</summary>
         public void Play()
         {
-            SceneManager.LoadScene(_gameSceneName);
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+            Pantallas.Partidas(Jugar, () => Select(_lastSelected != null ? _lastSelected : _firstSelected));
+        }
+
+        private void Jugar(int ranura, bool nueva)
+        {
+            if (nueva) Game.Progress.PlayerProgress.NuevaPartida(ranura);
+            else Game.Progress.PlayerProgress.Usar(ranura);
+            Game.Progress.RunState.ResetRun(); // la run empieza limpia al entrar en una partida
+            // Partida nueva: con la historia; continuar: directo al Hub.
+            bool hub = !nueva && Application.CanStreamedLevelBeLoaded(_hubSceneName);
+            Pantallas.CargarEscena(hub ? _hubSceneName : _gameSceneName);
         }
 
         public void Options()

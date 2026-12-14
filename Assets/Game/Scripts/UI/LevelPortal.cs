@@ -14,8 +14,8 @@ namespace Game.UI
         [Tooltip("Nombre EXACTO de la escena a cargar (debe estar en Build Profiles > Scene List).")]
         [SerializeField] private string _sceneName = "Zona 1";
 
-        [Tooltip("Empieza una run nueva al cruzar (sin Cristales ni pociones, equipo inicial). Actívalo en la salida del Hub.")]
-        [SerializeField] private bool _startsNewRun = true;
+        [Tooltip("Borra el inventario de la run al cruzar (sin Cristales ni pociones, equipo inicial). Apagado: el inventario va contigo entre el Hub y las zonas y solo se pierde al morir.")]
+        [SerializeField] private bool _startsNewRun = false;
 
         [Tooltip("Indicador \"E\" (indicador_interactuar) que flota sobre la puerta.")]
         [SerializeField] private GameObject _indicator;
@@ -27,6 +27,7 @@ namespace Game.UI
 
         private void Awake()
         {
+            IndicadorE.Igualar(_indicator);
             GetComponent<Collider2D>().isTrigger = true;
             if (_indicator != null) _indicator.SetActive(false);
         }
@@ -43,7 +44,7 @@ namespace Game.UI
                 _loading = true;
                 if (_startsNewRun) RunState.ResetRun();
                 Time.timeScale = 1f;
-                SceneManager.LoadScene(_sceneName);
+                Pantallas.CargarEscena(_sceneName);
             }
         }
 

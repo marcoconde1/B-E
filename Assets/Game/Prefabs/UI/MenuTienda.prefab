@@ -330,7 +330,7 @@ MonoBehaviour:
   m_StartCorner: 0
   m_StartAxis: 0
   m_CellSize: {x: 20, y: 30}
-  m_Spacing: {x: 6, y: 4}
+  m_Spacing: {x: 3, y: 4}
   m_Constraint: 1
   m_ConstraintCount: 6
 --- !u!1 &458777062883377758
@@ -6030,7 +6030,7 @@ MonoBehaviour:
   m_StartCorner: 0
   m_StartAxis: 0
   m_CellSize: {x: 20, y: 30}
-  m_Spacing: {x: 6, y: 4}
+  m_Spacing: {x: 3, y: 4}
   m_Constraint: 1
   m_ConstraintCount: 6
 --- !u!1 &6568028531922427181
@@ -6576,7 +6576,7 @@ MonoBehaviour:
   m_StartCorner: 0
   m_StartAxis: 0
   m_CellSize: {x: 20, y: 30}
-  m_Spacing: {x: 6, y: 4}
+  m_Spacing: {x: 3, y: 4}
   m_Constraint: 1
   m_ConstraintCount: 6
 --- !u!1 &7109928979435975265

@@ -98,6 +98,15 @@ MonoBehaviour:
     stats: "Da\xF1o: 15\nVelocidad: Media\nHits: 45"
     icon: {fileID: 21300000, guid: e1ef73fe78f14441f9e9d54d6b8c5317, type: 3}
     levelCosts: 08000000
+  - id: arco_espinas
+    displayName: Arco de espinas
+    category: 2
+    description: "Dispara flechas desde lejos. El tercer disparo es una r\xE1faga
+      de tres."
+    stats: "Da\xF1o: 8 por flecha\nVelocidad: Media\nAlcance: A distancia\nHits:
+      70"
+    icon: {fileID: 21300000, guid: 541cfcddbd2f6447097b5388ba84dcbf, type: 3}
+    levelCosts: 0a000000
   - id: armadura_sangre
     displayName: Armadura de sangre
     category: 3

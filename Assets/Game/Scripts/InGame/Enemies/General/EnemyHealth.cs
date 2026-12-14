@@ -64,7 +64,9 @@ public class EnemyHealth : MonoBehaviour
         if (escudo != null && escudo.BloqueaGolpe(knockbackDirection)) { Sonido.Efecto(Sonido.Sfx.Bloqueo); return; }
 
         currentHealth -= damage;
-        Sonido.Efecto(currentHealth <= 0 ? Sonido.Sfx.MuerteEnemigo : Sonido.Sfx.GolpeEnemigo);
+        if (currentHealth <= 0) Sonido.DeEnemigo(gameObject, "muerte", Sonido.Sfx.MuerteEnemigo);
+        else Sonido.DeEnemigo(gameObject, "golpe", Sonido.Sfx.GolpeEnemigo);
+        Game.UI.Pantallas.Numero(Cabeza(), damage, Game.UI.Pantallas.TipoNumero.Dano);
 
         var attack = GetComponent<EnemyMeleeAttack>();
         if (attack != null) attack.Cancel();
@@ -97,6 +99,7 @@ public class EnemyHealth : MonoBehaviour
     {
         if (IsDead || damage <= 0) return;
         currentHealth -= damage;
+        Game.UI.Pantallas.Numero(Cabeza(), damage, Game.UI.Pantallas.TipoNumero.Dano);
         if (currentHealth <= 0)
         {
             Die();
@@ -106,6 +109,13 @@ public class EnemyHealth : MonoBehaviour
     }
 
     private float dotFlashTimer;
+
+    // Encima de la cabeza (para el número de daño).
+    private Vector3 Cabeza()
+    {
+        var col = GetComponent<Collider2D>();
+        return col != null ? new Vector3(col.bounds.center.x, col.bounds.max.y, 0f) : transform.position;
+    }
 
     private void LateUpdate()
     {

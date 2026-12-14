@@ -51,6 +51,7 @@ namespace Game.Progress
             { "hacha_verdugo", new WeaponStats(18, 1.5f) },
             { "lanza_hueso", new WeaponStats(12, 1f, reachX: 1.4f) },          // más alcance
             { "guadana_maldita", new WeaponStats(15, 1f, 1.15f, 1.6f) },       // golpe en arco
+            { "arco_espinas", new WeaponStats(8, 1f) },                        // daño por flecha (a distancia)
         };
 
         private static readonly Dictionary<string, ArmorStats> Armors = new Dictionary<string, ArmorStats>

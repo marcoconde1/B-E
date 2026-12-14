@@ -2,7 +2,8 @@ using UnityEngine;
 
 /// <summary>
 /// Ayuda para patrullar sin quedarse atascado (Mirón, Centinela):
-///   - Borde: si delante no hay suelo (fin de la plataforma), da la vuelta en vez de caerse o empujar al vacío.
+///   - Borde: si delante no hay suelo (fin de la plataforma), da la vuelta en vez de caerse o empujar al vacío,
+///     salvo que haya un hueco que pueda saltar (EnemyJump lo salta).
 ///   - Atasco: si quiere andar pero lleva tiempoAtasco s sin moverse (pared que no puede saltar), da la vuelta.
 /// Así un punto de patrulla que quedó fuera de su plataforma ya no lo deja empujando contra la pared.
 /// </summary>
@@ -14,6 +15,7 @@ public class EnemyPatrulla
     private readonly Rigidbody2D rb;
     private readonly Collider2D cuerpo;
     private readonly int suelo;
+    private readonly EnemyJump salto;
     private float atasco;
 
     public EnemyPatrulla(Rigidbody2D rb)
@@ -22,6 +24,7 @@ public class EnemyPatrulla
         foreach (var c in rb.GetComponents<Collider2D>())
             if (!c.isTrigger) { cuerpo = c; break; }
         suelo = LayerMask.GetMask("Ground");
+        salto = rb.GetComponent<EnemyJump>();
     }
 
     /// <summary>¿Debe dar la vuelta andando en dirección dir (±1)? Llamar en FixedUpdate mientras patrulla.</summary>
@@ -35,7 +38,9 @@ public class EnemyPatrulla
         if (enSuelo)
         {
             Vector2 punta = new Vector2(dir > 0 ? b.max.x + 0.1f : b.min.x - 0.1f, b.min.y + 0.05f);
-            if (!Physics2D.Raycast(punta, Vector2.down, Sondeo, suelo)) { atasco = 0f; return true; }
+            // Sin suelo delante: da la vuelta, salvo que sea un hueco que puede saltar (EnemyJump salta).
+            if (!Physics2D.Raycast(punta, Vector2.down, Sondeo, suelo) && (salto == null || !salto.PuedeCruzar(dir)))
+            { atasco = 0f; return true; }
         }
 
         if (Mathf.Abs(rb.linearVelocity.x) < 0.05f) atasco += Time.fixedDeltaTime;

@@ -8,7 +8,8 @@ namespace _Scripts.Player.Attack
         TwinDaggers,
         Scythe,
         Axe,
-        Spear
+        Spear,
+        Bow     // arco: dispara flechas (al final para no cambiar los valores guardados de las demás)
     }
 
     [CreateAssetMenu(fileName = "NewWeaponData", menuName = "Combat/Weapon Data")]

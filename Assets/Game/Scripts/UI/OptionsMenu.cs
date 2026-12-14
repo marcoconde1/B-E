@@ -100,6 +100,7 @@ namespace Game.UI
 
             if (UiInput.Back)
             {
+                Game.Audio.Sonido.MenuVolver();
                 Close();
                 return;
             }

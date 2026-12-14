@@ -369,7 +369,7 @@ namespace Game.EditorTools
             RectTransform grid = Box(parent, "Rejilla_" + name, x, y, 160, 32);
             GridLayoutGroup layout = grid.gameObject.AddComponent<GridLayoutGroup>();
             layout.cellSize = new Vector2(20, 30);
-            layout.spacing = new Vector2(6, 4);
+            layout.spacing = new Vector2(3, 4); // 6 armas (con el arco) caben sin pisar el detalle
             layout.startCorner = GridLayoutGroup.Corner.UpperLeft;
             layout.startAxis = GridLayoutGroup.Axis.Horizontal;
             layout.childAlignment = TextAnchor.UpperLeft;

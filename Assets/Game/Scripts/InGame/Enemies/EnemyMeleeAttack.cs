@@ -1,3 +1,4 @@
+using Game.Audio;
 using UnityEngine;
 
 /// <summary>
@@ -87,6 +88,7 @@ public class EnemyMeleeAttack : MonoBehaviour
         IsAttacking = true;
         hitDone = false;
         timer = 0f;
+        Sonido.DeEnemigo(gameObject, "ataque", null);
         if (animator != null) animator.SetTrigger("ataque");
     }
 

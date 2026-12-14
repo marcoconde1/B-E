@@ -758,7 +758,14 @@ namespace Game.EditorTools
                     var viejo = AssetDatabase.LoadAllAssetsAtPath($"{UI}/{spriteViejo}.png").OfType<Sprite>().FirstOrDefault();
                     var nuevo = AssetDatabase.LoadAllAssetsAtPath($"{UI}/{spriteNuevo}.png").OfType<Sprite>().FirstOrDefault();
                     foreach (var img in raiz.GetComponentsInChildren<UnityEngine.UI.Image>(true))
-                        if (img.sprite == viejo && nuevo != null) { img.sprite = nuevo; img.SetNativeSize(); }
+                        if (img.sprite == viejo && nuevo != null)
+                        {
+                            // Tamaño en píxeles del arte (SetNativeSize lo encogería: el sprite va a 80/3 px/u y la UI a 16) y centrado.
+                            img.sprite = nuevo;
+                            var rt = img.rectTransform;
+                            rt.sizeDelta = nuevo.rect.size;
+                            rt.anchoredPosition = new Vector2(Mathf.Round((480f - nuevo.rect.width) / 2f), rt.anchoredPosition.y);
+                        }
                     foreach (var t in raiz.GetComponentsInChildren<TMPro.TMP_Text>(true)) t.text = texto;
                     raiz.name = destino;
                     PrefabUtility.SaveAsPrefabAsset(raiz, ruta);

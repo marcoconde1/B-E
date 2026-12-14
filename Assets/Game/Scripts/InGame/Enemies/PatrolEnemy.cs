@@ -1,3 +1,4 @@
+using Game.Audio;
 using UnityEngine;
 
 /// <summary>
@@ -39,18 +40,22 @@ public class PatrolEnemy : MonoBehaviour
     [SerializeField] private Estado estado = Estado.Patrulla;
 
     private Rigidbody2D rb;
+    private EnemyJump salto;
     private EnemyMeleeAttack attack;
     private Transform currentTargetPoint;
     private Transform playerTransform;
     private float loseTimer;
     private Vector3 initialScale;
     private EnemyPatrulla patrulla;
+    /// <summary>Se recrea si falta: al recompilar en Play Unity no conserva esta clase y Awake no vuelve a ejecutarse.</summary>
+    private EnemyPatrulla Patrulla => patrulla ??= new EnemyPatrulla(rb);
 
     public Estado EstadoActual => estado;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        salto = GetComponent<EnemyJump>();
         attack = GetComponent<EnemyMeleeAttack>();
         if (animator == null) animator = GetComponentInChildren<Animator>();
         initialScale = transform.localScale;
@@ -72,6 +77,7 @@ public class PatrolEnemy : MonoBehaviour
     private void CambiarEstado(Estado nuevo)
     {
         if (nuevo == estado) return;
+        if (estado == Estado.Patrulla) Sonido.Alerta(gameObject); // te acaba de detectar
         estado = nuevo;
         switch (nuevo)
         {
@@ -159,13 +165,14 @@ public class PatrolEnemy : MonoBehaviour
         FlipSprite(targetDirection.x);
 
         if (Mathf.Abs(currentTargetPoint.position.x - transform.position.x) < 0.5f
-            || patrulla.DebeGirar(Mathf.Sign(targetDirection.x)))
+            || Patrulla.DebeGirar(Mathf.Sign(targetDirection.x)))
             currentTargetPoint = currentTargetPoint == pointA ? pointB : pointA;
     }
 
     private void ChasePlayer()
     {
         if (playerTransform == null) { Parar(); return; }
+        if (salto != null) salto.Perseguir(playerTransform);
         Vector2 targetDirection = (playerTransform.position - transform.position).normalized;
         // Jugador justo encima o debajo: quieto, sin girarse a cada frame.
         if (Mathf.Abs(playerTransform.position.x - transform.position.x) < EnemyVision.ZonaMuerta) { Parar(); return; }

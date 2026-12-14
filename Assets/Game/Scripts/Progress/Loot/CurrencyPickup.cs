@@ -19,8 +19,8 @@ namespace Game.Loot
     /// - Cristal: sale disparado, cae hasta el suelo (capa Ground) y alterna objeto_cristal_sangre_1/2 cada 0,3 s.
     /// - Esencia: flota ±1 px y alterna objeto_esencia_1/2 cada 0,3 s (guía de UI).
     ///
-    /// Con "Recoger con E" (los Cristales) hay que acercarse y pulsar E, como en las tiendas y los cofres:
-    /// el indicador "E" sale sobre la pieza más cercana y una pulsación recoge todas las que están a tu alcance.
+    /// Al acercarte (Radio imán) la pieza va sola hacia el jugador y se suma al tocarlo. "Recoger con E" sigue
+    /// disponible pero ya no se usa: los Cristales también se recogen solos.
     ///
     /// No necesita Rigidbody ni capas propias: mide la distancia al collider del jugador (etiqueta "Player").
     /// Para soltar monedas desde código: CurrencyPickup.Spawn(prefab, posición, total, porPieza).
@@ -129,13 +129,15 @@ namespace Game.Loot
         {
             if (currency == Currency.Cristales) RunState.AddCrystals(amount);
             else PlayerProgress.AddEssences(amount);
-            Sonido.Efecto(currency == Currency.Cristales ? Sonido.Sfx.Cristal : Sonido.Sfx.Esencia);
+            if (currency == Currency.Cristales) Sonido.Cristal();
+            else Sonido.Efecto(Sonido.Sfx.Esencia);
         }
 
         // ------------------------------------------------------------------ ciclo
 
         private void Awake()
         {
+            IndicadorE.Igualar(_indicator);
             _renderer = GetComponent<SpriteRenderer>();
             if (_groundMask.value == 0) _groundMask = LayerMask.GetMask("Ground");
             _landed = !_falls;
@@ -290,6 +292,8 @@ namespace Game.Loot
 
             Give(_currency, _amount);
             Collected?.Invoke(_currency, _amount, transform.position);
+            Pantallas.Numero(transform.position, _amount,
+                _currency == Currency.Cristales ? Pantallas.TipoNumero.Cristales : Pantallas.TipoNumero.Esencias);
             Destroy(gameObject);
         }
     }
