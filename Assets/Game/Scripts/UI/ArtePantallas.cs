@@ -57,7 +57,7 @@ namespace Game.UI
             new SeccionCreditos
             {
                 titulo = "DESARROLLADO POR",
-                nombres = new[] { "CARLOS DANIEL GUTIERREZ MIRANDA", "MARCO ANTONIO CCONDE VALDEZ", "ANGEL" },
+                nombres = new[] { "CARLOS DANIEL GUTIERREZ MIRANDA", "MARCO ANTONIO CONDE VALDEZ", "LUIS ANGEL SOLIZ TINDAL" },
             },
             new SeccionCreditos { titulo = "AGRADECIMIENTOS", nombres = new[] { "TODOS LOS QUE PROBARON EL JUEGO" } },
         };
