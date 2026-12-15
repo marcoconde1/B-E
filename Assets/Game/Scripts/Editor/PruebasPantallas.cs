@@ -195,6 +195,14 @@ namespace Game.EditorTools
             Debug.Log("[Controles] Opciones abiertas.");
         }
 
+        [MenuItem("Blood and Essence/Pantallas/Probar: cambiar teclado o mando (en Play)")]
+        private static void CambiarMando()
+        {
+            if (!Application.isPlaying) { Debug.LogWarning("[Pantallas] Dale a Play primero."); return; }
+            Controles.ForzarMando(!Controles.UsandoMando);
+            Debug.Log("[Pantallas] La UI enseña " + (Controles.UsandoMando ? "el mando." : "el teclado."));
+        }
+
         [MenuItem("Blood and Essence/Pantallas/Probar: pantalla de controles (en Play)")]
         public static void ProbarControles()
         {

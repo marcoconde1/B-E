@@ -87,6 +87,7 @@ namespace Game.UI
                     t.rectTransform.sizeDelta = new Vector2(6 * "Controles".Length, t.rectTransform.sizeDelta.y);
                 }
             }
+            TeclaSegunMando.CambiarLetra(go, "C");
             Button b = go.GetComponent<Button>();
             b.onClick = new Button.ButtonClickedEvent();
             b.onClick.AddListener(AbrirControles);

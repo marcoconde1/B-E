@@ -302,7 +302,86 @@ public static class Controles
         return b.ToString().ToUpperInvariant();
     }
 
-    /// <summary>Lo que se enseña en guías y avisos: la tecla y, si hay mando, también el botón.</summary>
-    public static string Texto(Accion a) =>
-        HayMando ? $"{TextoTecla(Tecla(a))} / {TextoBoton(Boton(a))}" : TextoTecla(Tecla(a));
+    /// <summary>Lo que se enseña en guías y avisos: la tecla o el botón, según lo último que se usó.</summary>
+    public static string Texto(Accion a) => UsandoMando ? TextoBoton(Boton(a)) : TextoTecla(Tecla(a));
+
+    // ------------------------------------------------------------------ teclado o mando
+
+    /// <summary>
+    /// El último dispositivo que se tocó fue el mando (botón o stick). Al tocar el teclado o mover el ratón vuelve a
+    /// false. La UI enseña las teclas o los botones según esto.
+    /// </summary>
+    public static bool UsandoMando { get; private set; }
+
+    /// <summary>Al pasar del teclado al mando o al revés.</summary>
+    public static event Action DispositivoCambiado;
+
+    /// <summary>Para probar sin mando: hace como si se hubiera tocado el mando (true) o el teclado (false).</summary>
+    public static void ForzarMando(bool mando) => PonerMando(mando);
+
+    private static void PonerMando(bool mando)
+    {
+        if (UsandoMando == mando) return;
+        UsandoMando = mando;
+        DispositivoCambiado?.Invoke();
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void Reiniciar()
+    {
+        UsandoMando = false;
+        DispositivoCambiado = null;
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void CrearVigia()
+    {
+        var go = new GameObject("[Controles] Vigía del mando");
+        go.hideFlags = HideFlags.HideInHierarchy;
+        UnityEngine.Object.DontDestroyOnLoad(go);
+        go.AddComponent<VigiaDispositivo>();
+    }
+
+    /// <summary>Mira cada frame si se ha tocado el mando o el teclado / ratón.</summary>
+    public static void VigilarDispositivo()
+    {
+#if ENABLE_INPUT_SYSTEM
+        Gamepad g = Gamepad.current;
+        if (g != null)
+        {
+            bool tocado = g.leftStick.ReadValue().sqrMagnitude > 0.25f || g.rightStick.ReadValue().sqrMagnitude > 0.25f;
+            if (!tocado)
+                foreach (BotonMando b in Enum.GetValues(typeof(BotonMando)))
+                {
+                    ButtonControl c = Control(b);
+                    if (c != null && c.wasPressedThisFrame) { tocado = true; break; }
+                }
+            if (tocado) { PonerMando(true); return; }
+        }
+        if (!UsandoMando) return;
+        Keyboard k = Keyboard.current;
+        if (k != null && k.anyKey.wasPressedThisFrame) { PonerMando(false); return; }
+        Mouse m = Mouse.current;
+        if (m != null && (m.delta.ReadValue().sqrMagnitude > 9f || m.leftButton.wasPressedThisFrame ||
+                          m.rightButton.wasPressedThisFrame))
+            PonerMando(false);
+#endif
+    }
+
+    /// <summary>Nombre corto del botón para las teclas pequeñas del HUD y del mundo (^ v &lt; &gt; = cruceta).</summary>
+    public static string BotonCorto(BotonMando b)
+    {
+        switch (b)
+        {
+            case BotonMando.Ninguno: return "";
+            case BotonMando.CrucetaArriba: return "^";
+            case BotonMando.CrucetaAbajo: return "v";
+            case BotonMando.CrucetaIzquierda: return "<";
+            case BotonMando.CrucetaDerecha: return ">";
+            case BotonMando.Start: return "ST";
+            case BotonMando.Select: return "SE";
+        }
+        return b.ToString().ToUpperInvariant();
+    }
 }
+

@@ -65,8 +65,8 @@ namespace Game.UI
             _restaurar = Texto(p, "Restaurar", "RESTAURAR LOS CONTROLES POR DEFECTO", ColAccion,
                                FilaY0 + FilaPaso * Controles.Todas.Length + 4, 300, TextAlignmentOptions.TopLeft, UiColors.Metal);
 
-            Texto(p, "Ayuda", "W / S  ELEGIR    A / D  TECLADO O MANDO    E  CAMBIAR    Q  VOLVER",
-                  0, H - 30, W, TextAlignmentOptions.Top, Hueso2);
+            TextoDoble(p, "Ayuda", "W / S  ELEGIR    A / D  TECLADO O MANDO    E  CAMBIAR    Q  VOLVER",
+                       "CRUZ  ELEGIR    IZQ. / DER.  TECLADO O MANDO    A  CAMBIAR    B  VOLVER", H - 30, Hueso2);
 
             _filaControl = 0;
             _columnaControl = 1;

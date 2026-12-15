@@ -97,15 +97,18 @@ namespace Game.UI
             _activo = this;
             if (_soloInventario) OcultarNoInventario();
             Controles.Cambiado += ActualizarTeclas;
+            Controles.DispositivoCambiado += ActualizarTeclas;
+            ActualizarTeclas();
         }
 
         private void OnDisable()
         {
             if (_activo == this) _activo = null;
             Controles.Cambiado -= ActualizarTeclas;
+            Controles.DispositivoCambiado -= ActualizarTeclas;
         }
 
-        /// <summary>Las teclas que se ven en el HUD siguen a Opciones → Controles.</summary>
+        /// <summary>Las teclas que se ven en el HUD siguen a Opciones → Controles (y al mando si se juega con él).</summary>
         private void ActualizarTeclas()
         {
             LetraDe("Tecla_Habilidad1", Controles.Accion.Habilidad1);
@@ -114,8 +117,8 @@ namespace Game.UI
             TMP_Text pociones = Find<TMP_Text>(transform, "Teclas_Pociones");
             if (pociones != null)
             {
-                string txt = $"{Controles.TextoTecla(Controles.Tecla(Controles.Accion.ElegirPocion))} CAMBIA  " +
-                             $"{Controles.TextoTecla(Controles.Tecla(Controles.Accion.UsarPocion))} USA";
+                string txt = $"{Controles.Texto(Controles.Accion.ElegirPocion)} CAMBIA  " +
+                             $"{Controles.Texto(Controles.Accion.UsarPocion)} USA";
                 pociones.text = txt;
                 pociones.rectTransform.sizeDelta = new Vector2(Mathf.Ceil(pociones.GetPreferredValues(txt).x) + 2,
                                                                pociones.rectTransform.sizeDelta.y);
@@ -129,6 +132,19 @@ namespace Game.UI
             TMP_Text letra = Find<TMP_Text>(t, "Letra");
             Image cara = t.GetComponent<Image>();
             if (letra == null || cara == null || cara.sprite == null) return;
+
+            // Con el mando: la tecla dibujada del botón (LB, RB, flecha...), que crece hacia la izquierda.
+            ArtePantallas arte = Resources.Load<ArtePantallas>("ArtePantallas");
+            var r = (RectTransform)t;
+            float derecha = r.anchoredPosition.x + r.sizeDelta.x;
+            Sprite sprite = Controles.UsandoMando ? TeclasMando.Sprite(Controles.BotonCorto(Controles.Boton(accion)))
+                                                  : arte != null && arte.tecla != null ? arte.tecla : cara.sprite;
+            cara.sprite = sprite;
+            r.sizeDelta = new Vector2(sprite.rect.width, r.sizeDelta.y);
+            r.anchoredPosition = new Vector2(derecha - sprite.rect.width, r.anchoredPosition.y);
+            letra.enabled = !Controles.UsandoMando;
+            if (Controles.UsandoMando) return;
+
             string txt = LetraCorta(Controles.Tecla(accion));
             letra.text = txt;
             float ancho = Mathf.Ceil(letra.GetPreferredValues(txt).x);

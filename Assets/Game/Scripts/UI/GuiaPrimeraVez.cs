@@ -75,19 +75,21 @@ namespace Game.UI
         {
             var t = Textos[id];
             if (Textos.TryGetValue(id + " controles", out var c))
-                Pantallas.Guia(c.titulo, c.lineas ?? LineasControles(), () => Pantallas.Guia(t.titulo, t.lineas));
+                Pantallas.Guia(c.titulo, c.lineas ?? LineasControles(false), c.lineas != null ? null : LineasControles(true),
+                               () => Pantallas.Guia(t.titulo, t.lineas));
             else
                 Pantallas.Guia(t.titulo, t.lineas);
         }
 
-        /// <summary>Los controles que tiene puestos el jugador (teclado y, si hay mando, también el botón).</summary>
-        public static string[] LineasControles()
+        /// <summary>Los controles que tiene puestos el jugador: las teclas o, con <paramref name="mando"/>, los botones.</summary>
+        public static string[] LineasControles(bool mando)
         {
-            string T(Controles.Accion a) => Controles.Texto(a);
+            string T(Controles.Accion a) =>
+                mando ? Controles.TextoBoton(Controles.Boton(a)) : Controles.TextoTecla(Controles.Tecla(a));
             return new[]
             {
                 $"MOVERSE: {T(Controles.Accion.Izquierda)} Y {T(Controles.Accion.Derecha)}" +
-                    (Controles.HayMando ? "   (O EL STICK)" : "   (O LAS FLECHAS)"),
+                    (mando ? "   (O EL STICK)" : "   (O LAS FLECHAS)"),
                 $"SALTAR: {T(Controles.Accion.Saltar)}        DASH: {T(Controles.Accion.Dash)}",
                 $"ATACAR: {T(Controles.Accion.Atacar)}   (MANTÉN Y SUELTA PARA UN ATAQUE CARGADO)",
                 $"CAMBIAR DE ARMA: {T(Controles.Accion.CambiarArma)}",

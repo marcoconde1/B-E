@@ -116,7 +116,11 @@ namespace Game.UI
         /// Cuadro de guía: título y unas líneas de texto, con el juego en pausa. Se cierra con E (o Esc / clic).
         /// </summary>
         public static void Guia(string titulo, string[] lineas, Action alCerrar = null) =>
-            I.MontarGuia(titulo, lineas, alCerrar);
+            I.MontarGuia(titulo, lineas, null, alCerrar);
+
+        /// <summary>Guía con las líneas del teclado y las del mando (cambian solas al pasar de uno a otro).</summary>
+        public static void Guia(string titulo, string[] lineas, string[] lineasMando, Action alCerrar) =>
+            I.MontarGuia(titulo, lineas, lineasMando, alCerrar);
 
         /// <summary>Diálogo Sí / No (empieza marcado el No). Esc o Q = No.</summary>
         public static void Confirmar(string titulo, string texto, Action alSi, Action alNo) =>
@@ -299,7 +303,7 @@ namespace Game.UI
             Imagen(p, "IconoEsencia", _arte.iconoEsencia, 281, 140);
             Texto(p, "NumEsencias", esencias.ToString(), 291, 142, 40, TextAlignmentOptions.TopLeft, UiColors.Bone);
 
-            Texto(p, "Pulsa", "PULSA E PARA VOLVER AL SANTUARIO", 0, 176, W, TextAlignmentOptions.Top, Hueso2);
+            TextoDoble(p, "Pulsa", "PULSA E PARA VOLVER AL SANTUARIO", "PULSA A PARA VOLVER AL SANTUARIO", 176, Hueso2);
             _alPulsar = alPulsar;
             PonerTramado(0);
         }
@@ -323,7 +327,7 @@ namespace Game.UI
                 Bloque(p, "Tilde2", tilde, 287, 70, 2, 2);
             }
             Texto(p, "Subtitulo", "EL CICLO HA TERMINADO", 0, 122, W, TextAlignmentOptions.Top, Hueso2);
-            Texto(p, "Pulsa", "PULSA E PARA CONTINUAR", 0, 240, W, TextAlignmentOptions.Top, UiColors.Metal);
+            TextoDoble(p, "Pulsa", "PULSA E PARA CONTINUAR", "PULSA A PARA CONTINUAR", 240, UiColors.Metal);
             _alPulsar = () => StartCoroutine(CreditosRutina(() =>
             {
                 Game.Progress.RunState.ResetRun();
@@ -376,7 +380,7 @@ namespace Game.UI
 
         // ------------------------------------------------------------------ confirmación
 
-        private void MontarGuia(string titulo, string[] lineas, Action alCerrar)
+        private void MontarGuia(string titulo, string[] lineas, string[] lineasMando, Action alCerrar)
         {
             RectTransform p = NuevaPantalla("Guia");
             if (_arte.oscurecer != null)
@@ -399,9 +403,13 @@ namespace Game.UI
 
             Texto(p, "Titulo", titulo, 0, y0 + 9, W, TextAlignmentOptions.Top, UiColors.Bone, titulo: true);
             for (int i = 0; i < n; i++)
-                Texto(p, "Linea" + i, lineas[i], 0, y0 + 26 + 10 * i, W, TextAlignmentOptions.Top, UiColors.Metal);
-            Texto(p, "Continuar", Controles.HayMando ? "E / A  CONTINUAR" : "E  CONTINUAR", 0, y0 + alto - 13, W,
-                  TextAlignmentOptions.Top, Hueso2);
+            {
+                if (lineasMando != null && i < lineasMando.Length)
+                    TextoDoble(p, "Linea" + i, lineas[i], lineasMando[i], y0 + 26 + 10 * i, UiColors.Metal);
+                else
+                    Texto(p, "Linea" + i, lineas[i], 0, y0 + 26 + 10 * i, W, TextAlignmentOptions.Top, UiColors.Metal);
+            }
+            TextoDoble(p, "Continuar", "E  CONTINUAR", "A  CONTINUAR", y0 + alto - 13, Hueso2);
 
             float escala = Time.timeScale;
             Time.timeScale = 0f; // el juego espera mientras lees
@@ -540,8 +548,8 @@ namespace Game.UI
                       x + 12, y + 28, w - 24, TextAlignmentOptions.TopLeft, UiColors.Metal);
             }
 
-            Texto(p, "Ayuda", "E JUGAR     N NUEVA     X BORRAR     ESC VOLVER", 0, 226, W,
-                  TextAlignmentOptions.Top, UiColors.Metal);
+            TextoDoble(p, "Ayuda", "E JUGAR     N NUEVA     X BORRAR     ESC VOLVER",
+                       "A JUGAR     Y NUEVA     X BORRAR     B VOLVER", 226, UiColors.Metal);
 
             _alJugar = alJugar;
             _alVolverPartidas = alVolver;
@@ -959,15 +967,28 @@ namespace Game.UI
 
             // Centrado en píxel entero: si el texto mide un número impar de píxeles, TMP lo deja a medio píxel
             // y la fuente coge píxeles de la letra de al lado. Cada línea se centra a mano y se redondea.
-            if (alineacion == TextAlignmentOptions.Top && !texto.Contains("\n"))
-            {
-                float ancho = Mathf.Ceil(tmp.GetPreferredValues(texto).x);
-                float izq = Mathf.Round(x + (w - ancho) * 0.5f);
-                tmp.alignment = TextAlignmentOptions.TopLeft;
-                r.anchoredPosition = new Vector2(izq, r.anchoredPosition.y);
-                r.sizeDelta = new Vector2(ancho + 2f, r.sizeDelta.y);
-            }
+            if (alineacion == TextAlignmentOptions.Top && !texto.Contains("\n")) Centrar(tmp, texto, x, w);
             return tmp;
+        }
+
+        private static void Centrar(TMP_Text tmp, string texto, float x, float w)
+        {
+            RectTransform r = tmp.rectTransform;
+            float ancho = Mathf.Ceil(tmp.GetPreferredValues(texto).x);
+            float izq = Mathf.Round(x + (w - ancho) * 0.5f);
+            tmp.alignment = TextAlignmentOptions.TopLeft;
+            r.anchoredPosition = new Vector2(izq, r.anchoredPosition.y);
+            r.sizeDelta = new Vector2(ancho + 2f, r.sizeDelta.y);
+        }
+
+        /// <summary>
+        /// Texto centrado con una versión para el teclado y otra para el mando: cambia solo al pasar de uno a otro.
+        /// </summary>
+        private TMP_Text TextoDoble(RectTransform p, string nombre, string teclado, string mando, float y, Color color)
+        {
+            TMP_Text t = Texto(p, nombre, Controles.UsandoMando ? mando : teclado, 0, y, W, TextAlignmentOptions.Top, color);
+            TextoSegunMando.Poner(t, teclado, mando, (tmp, txt) => Centrar(tmp, txt, 0, W));
+            return t;
         }
     }
 }
