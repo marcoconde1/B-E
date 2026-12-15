@@ -185,6 +185,25 @@ namespace Game.EditorTools
             Debug.Log("[Altares] Armería abierta con el arco.");
         }
 
+        [MenuItem("Blood and Essence/Pantallas/Probar: abrir Opciones (en Play)")]
+        public static void ProbarOpciones()
+        {
+            if (!EnPlay()) return;
+            var o = Object.FindAnyObjectByType<OptionsMenu>(FindObjectsInactive.Include);
+            if (o == null) { Debug.LogWarning("[Controles] No hay menú de opciones en esta escena."); return; }
+            o.Open();
+            Debug.Log("[Controles] Opciones abiertas.");
+        }
+
+        [MenuItem("Blood and Essence/Pantallas/Probar: pantalla de controles (en Play)")]
+        public static void ProbarControles()
+        {
+            if (!EnPlay()) return;
+            Pantallas.PantallaControles(() => Debug.Log("[Controles] Cerrada."));
+            Debug.Log("[Controles] " + string.Join(", ", System.Array.ConvertAll(Controles.Todas,
+                a => $"{Controles.Nombre(a)}={Controles.TextoTecla(Controles.Tecla(a))}/{Controles.TextoBoton(Controles.Boton(a))}")));
+        }
+
         [MenuItem("Blood and Essence/Pantallas/Diagnóstico del HUD (en Play)")]
         public static void DiagnosticoHud()
         {

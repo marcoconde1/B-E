@@ -21,8 +21,6 @@ namespace Game.Combat
     /// </summary>
     public class PlayerPotions : MonoBehaviour
     {
-        [SerializeField] private KeyCode _selectKey = KeyCode.Q;
-        [SerializeField] private KeyCode _useKey = KeyCode.R;
 
         public const int FireOilBonusDamage = 5;
         public const int BurnDamagePerSecond = 2;
@@ -40,8 +38,8 @@ namespace Game.Combat
         /// <summary>Se lanza al cambiar de hueco elegido o al tomar una poción (id de la poción tomada o null).</summary>
         public event Action<string> Changed;
 
-        public KeyCode SelectKey => _selectKey;
-        public KeyCode UseKey => _useKey;
+        public KeyCode SelectKey => Controles.Tecla(Controles.Accion.ElegirPocion);
+        public KeyCode UseKey => Controles.Tecla(Controles.Accion.UsarPocion);
 
         /// <summary>Hueco elegido (0, 1 o 2).</summary>
         public int Selected { get; private set; }
@@ -72,13 +70,13 @@ namespace Game.Combat
             int count = Slots.Count;
             if (Selected >= Mathf.Max(1, count)) Selected = Mathf.Max(0, count - 1);
 
-            if (Input.GetKeyDown(_selectKey) && count > 1)
+            if (Controles.Pulsado(Controles.Accion.ElegirPocion) && count > 1)
             {
                 Selected = (Selected + 1) % count;
                 Changed?.Invoke(null);
             }
 
-            if (Input.GetKeyDown(_useKey)) UseSelected();
+            if (Controles.Pulsado(Controles.Accion.UsarPocion)) UseSelected();
 
             // 1, 2 y 3 (como los números del HUD): toma directamente la poción de ese hueco.
             for (int i = 0; i < RunState.MaxPotions && i < count; i++)

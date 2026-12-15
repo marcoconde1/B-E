@@ -61,7 +61,7 @@ namespace Game.MainMenu
                 return;
             }
 
-            if (Input.GetButtonDown("Cancel") || Input.GetKeyDown(KeyCode.Backspace) || Input.GetMouseButtonDown(1))
+            if (Input.GetButtonDown("Cancel") || Input.GetKeyDown(KeyCode.Backspace) || Input.GetMouseButtonDown(1) || Controles.MenuVolver)
             {
                 Close();
                 return;

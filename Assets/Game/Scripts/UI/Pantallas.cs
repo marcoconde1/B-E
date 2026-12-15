@@ -20,7 +20,7 @@ namespace Game.UI
     /// Se crea sola la primera vez (no hay que ponerla en ninguna escena) y sobrevive a los cambios de escena.
     /// Mientras hay una pantalla abierta, UiModal bloquea la pausa y los controles del jugador.
     /// </summary>
-    public class Pantallas : MonoBehaviour
+    public partial class Pantallas : MonoBehaviour
     {
         private const float W = 480f, H = 270f;
         private const float PasoTramado = 0.02f;   // LEEME: unos 0,02 s por paso
@@ -229,7 +229,9 @@ namespace Game.UI
             _alSi = _alNo = null;
             _aceptaVolver = false;
             _marcos = null;
+            _filasControles = null;
             if (_modal) { UiModal.Pop(); _modal = false; }
+            CerradaEnFrame = Time.frameCount;
         }
 
         // ------------------------------------------------------------------ carga
@@ -398,7 +400,8 @@ namespace Game.UI
             Texto(p, "Titulo", titulo, 0, y0 + 9, W, TextAlignmentOptions.Top, UiColors.Bone, titulo: true);
             for (int i = 0; i < n; i++)
                 Texto(p, "Linea" + i, lineas[i], 0, y0 + 26 + 10 * i, W, TextAlignmentOptions.Top, UiColors.Metal);
-            Texto(p, "Continuar", "E  CONTINUAR", 0, y0 + alto - 13, W, TextAlignmentOptions.Top, Hueso2);
+            Texto(p, "Continuar", Controles.HayMando ? "E / A  CONTINUAR" : "E  CONTINUAR", 0, y0 + alto - 13, W,
+                  TextAlignmentOptions.Top, Hueso2);
 
             float escala = Time.timeScale;
             Time.timeScale = 0f; // el juego espera mientras lees
@@ -580,8 +583,8 @@ namespace Game.UI
 
         private void EntradaPartidas(bool aceptar, bool volver)
         {
-            if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) ElegirPartida(_ranura - 1);
-            else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) ElegirPartida(_ranura + 1);
+            if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow) || Controles.MenuArriba) ElegirPartida(_ranura - 1);
+            else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow) || Controles.MenuAbajo) ElegirPartida(_ranura + 1);
 
             int ranura = _ranura;
             Action<int, bool> alJugar = _alJugar;
@@ -589,14 +592,14 @@ namespace Game.UI
             bool existe = Game.Progress.PlayerProgress.Existe(ranura);
             string nombre = "PARTIDA " + Romanos[ranura];
 
-            if (Input.GetKeyDown(KeyCode.X) || Input.GetKeyDown(KeyCode.Delete) || Input.GetKeyDown(KeyCode.JoystickButton2))
+            if (Input.GetKeyDown(KeyCode.X) || Input.GetKeyDown(KeyCode.Delete) || Controles.MenuBorrar)
             {
                 if (!existe) return;
                 Confirmar($"¿BORRAR LA {nombre}?", "SE PERDERÁN SUS ESENCIAS\nY TODO LO COMPRADO.",
                     () => { Game.Progress.PlayerProgress.Borrar(ranura); Partidas(alJugar, alVolver, ranura); },
                     () => Partidas(alJugar, alVolver, ranura));
             }
-            else if (Input.GetKeyDown(KeyCode.N) || Input.GetKeyDown(KeyCode.JoystickButton3))
+            else if (Input.GetKeyDown(KeyCode.N) || Controles.MenuAlt)
             {
                 if (!existe) { JugarPartida(); return; }
                 Confirmar("¿EMPEZAR DE NUEVO?", $"SE BORRARÁ LA {nombre}\nY EMPEZARÁS DESDE CERO.",
@@ -640,17 +643,18 @@ namespace Game.UI
 
             bool aceptar = Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Return) ||
                            Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space) ||
-                           Input.GetKeyDown(KeyCode.JoystickButton0);
+                           Controles.MenuAceptar;
             bool volver = Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Q) ||
-                          Input.GetKeyDown(KeyCode.Backspace) || Input.GetKeyDown(KeyCode.JoystickButton1);
+                          Input.GetKeyDown(KeyCode.Backspace) || Controles.MenuVolver;
 
             if (_marcos != null) { EntradaPartidas(aceptar, volver); return; }
+            if (_filasControles != null) { EntradaControles(aceptar, volver); return; }
 
             if (_si != null || _no != null)
             {
                 float h = Input.GetAxisRaw("Horizontal");
-                if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)) Elegir(0);
-                else if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow)) Elegir(1);
+                if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow) || Controles.MenuIzquierda) Elegir(0);
+                else if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow) || Controles.MenuDerecha) Elegir(1);
                 else if (Mathf.Abs(h) > 0.5f) Elegir(h < 0f ? 0 : 1);
 
                 if (volver) { Elegir(1); StartCoroutine(Aceptar()); }

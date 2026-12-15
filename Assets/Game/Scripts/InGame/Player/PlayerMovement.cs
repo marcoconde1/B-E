@@ -18,7 +18,6 @@ namespace _Scripts.Player
         [SerializeField] private Animator _animator;
 
         [Header("Dash Settings")]
-        [SerializeField] private KeyCode _dashKey = KeyCode.C;
         [SerializeField] private float _dashSpeed = 14f;
         [SerializeField] private float _dashDuration = 0.18f;
         [SerializeField] private float _dashCooldown = 0.6f;
@@ -120,24 +119,24 @@ namespace _Scripts.Player
 
             if (_isDashing) return;
 
-            // A/D, flechas y mando (eje "Horizontal" del Input Manager).
-            _movement.x = Input.GetAxisRaw("Horizontal");
+            // Teclas izquierda / derecha (cambiables en Opciones → Controles), flechas y mando.
+            _movement.x = Controles.Horizontal;
 #if UNITY_EDITOR
             if (PruebaAndar != 0f) _movement.x = PruebaAndar; // menús de prueba del editor
 #endif
-            _isSneaking = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+            _isSneaking = Controles.Mantenido(Controles.Accion.Sigilo);
 
-            if (Input.GetButtonDown("Jump"))
+            if (Controles.Pulsado(Controles.Accion.Saltar))
             {
                 _jumpPressed = true;
             }
 
-            if (Input.GetButtonUp("Jump"))
+            if (Controles.Soltado(Controles.Accion.Saltar))
             {
                 _jumpReleased = true;
             }
 
-            if (Input.GetKeyDown(_dashKey) && _canDash && _dashCooldownTimer <= 0f)
+            if (Controles.Pulsado(Controles.Accion.Dash) && _canDash && _dashCooldownTimer <= 0f)
             {
                 if (_playerHealth == null || !_playerHealth.IsKnockedBack)
                 {

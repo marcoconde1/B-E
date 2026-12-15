@@ -24,17 +24,7 @@ namespace Game.UI
                 "LOS PORTALES TE LLEVAN A LAS ZONAS DE LA CIUDADELA.",
                 "LO QUE CONSIGUES SE QUEDA CONTIGO MIENTRAS NO MUERAS.",
             }),
-            ["Zona 1 controles"] = ("CONTROLES", new[]
-            {
-                "MOVERSE: FLECHAS O A / D",
-                "SALTAR: ESPACIO        DASH: C",
-                "ATACAR: X   (MANTÉN X Y SUELTA PARA UN ATAQUE CARGADO)",
-                "CAMBIAR DE ARMA: F",
-                "HABILIDADES: Z Y V",
-                "POCIONES: 1, 2 Y 3   (O Q PARA ELEGIR Y R PARA USAR)",
-                "AGACHARSE (SIN HACER RUIDO): SHIFT",
-                "INTERACTUAR: E        PAUSA: ESC",
-            }),
+            ["Zona 1 controles"] = ("CONTROLES", null), // las líneas salen de Controles (LineasControles)
             ["Zona 1"] = ("ENEMIGOS DE LA ZONA", new[]
             {
                 "MIRÓN: TE VE DE LEJOS, TE PERSIGUE Y ATACA CON ZARPAZOS.",
@@ -85,9 +75,28 @@ namespace Game.UI
         {
             var t = Textos[id];
             if (Textos.TryGetValue(id + " controles", out var c))
-                Pantallas.Guia(c.titulo, c.lineas, () => Pantallas.Guia(t.titulo, t.lineas));
+                Pantallas.Guia(c.titulo, c.lineas ?? LineasControles(), () => Pantallas.Guia(t.titulo, t.lineas));
             else
                 Pantallas.Guia(t.titulo, t.lineas);
+        }
+
+        /// <summary>Los controles que tiene puestos el jugador (teclado y, si hay mando, también el botón).</summary>
+        public static string[] LineasControles()
+        {
+            string T(Controles.Accion a) => Controles.Texto(a);
+            return new[]
+            {
+                $"MOVERSE: {T(Controles.Accion.Izquierda)} Y {T(Controles.Accion.Derecha)}" +
+                    (Controles.HayMando ? "   (O EL STICK)" : "   (O LAS FLECHAS)"),
+                $"SALTAR: {T(Controles.Accion.Saltar)}        DASH: {T(Controles.Accion.Dash)}",
+                $"ATACAR: {T(Controles.Accion.Atacar)}   (MANTÉN Y SUELTA PARA UN ATAQUE CARGADO)",
+                $"CAMBIAR DE ARMA: {T(Controles.Accion.CambiarArma)}",
+                $"HABILIDADES: {T(Controles.Accion.Habilidad1)} Y {T(Controles.Accion.Habilidad2)}",
+                $"POCIONES: {T(Controles.Accion.ElegirPocion)} PARA ELEGIR Y {T(Controles.Accion.UsarPocion)} PARA USAR",
+                $"AGACHARSE (SIN HACER RUIDO): {T(Controles.Accion.Sigilo)}",
+                $"INTERACTUAR: {T(Controles.Accion.Interactuar)}        PAUSA: {T(Controles.Accion.Pausa)}",
+                "PUEDES CAMBIARLOS EN OPCIONES > CONTROLES.",
+            };
         }
 
         /// <summary>Para probar: vuelve a enseñar la guía de la escena actual.</summary>

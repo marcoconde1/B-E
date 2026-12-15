@@ -48,7 +48,6 @@ namespace _Scripts.Player
         [Header("Inventario de armas (2 huecos)")]
         [Tooltip("Todas las armas que se pueden recoger. Lo rellena Blood and Essence > Armas > Configurar inventario de armas.")]
         [SerializeField] private WeaponConfig[] weaponCatalog = new WeaponConfig[0];
-        [SerializeField] private KeyCode swapKey = KeyCode.F;
 
         [Header("Charge Settings")]
         [SerializeField] private float chargeAnimDelay = 0.15f;
@@ -158,7 +157,7 @@ namespace _Scripts.Player
         public WeaponConfig[] InventorySlots => inventorySlots;
         public int ActiveSlotIndex => activeSlotIndex;
         public WeaponConfig ActiveWeapon => inventorySlots[activeSlotIndex];
-        public KeyCode SwapKey => swapKey;
+        public KeyCode SwapKey => Controles.Tecla(Controles.Accion.CambiarArma);
         /// <summary>Está en un ataque o cargándolo (el Centinela lo usa para cubrirse con el escudo).</summary>
         public bool IsAttacking => attackTimer >= 0f;
         public bool IsCharging => isCharging;
@@ -348,9 +347,9 @@ namespace _Scripts.Player
 
             if (!hasSword) return;
 
-            if (Input.GetKeyDown(swapKey) && !isCharging) SwapWeapon();
+            if (Controles.Pulsado(Controles.Accion.CambiarArma) && !isCharging) SwapWeapon();
 
-            if (Input.GetKeyDown(KeyCode.X) && cooldownTimer <= 0f)
+            if (Controles.Pulsado(Controles.Accion.Atacar) && cooldownTimer <= 0f)
             {
                 isCharging = true;
                 isChargeAnimPlaying = false;
@@ -358,7 +357,7 @@ namespace _Scripts.Player
                 chargeTimer = 0f;
             }
 
-            if (Input.GetKey(KeyCode.X) && isCharging)
+            if (Controles.Mantenido(Controles.Accion.Atacar) && isCharging)
             {
                 chargeTimer += Time.deltaTime;
 
@@ -379,7 +378,7 @@ namespace _Scripts.Player
                 }
             }
 
-            if (Input.GetKeyUp(KeyCode.X) && isCharging)
+            if (Controles.Soltado(Controles.Accion.Atacar) && isCharging)
             {
                 bool executeHeavy = isFullyCharged;
                 ResetCharge();

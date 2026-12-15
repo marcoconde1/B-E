@@ -70,7 +70,7 @@ namespace Game.UI
             if (UiModal.BlocksInput) return;
 
             bool pausePressed = Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.P) ||
-                                Input.GetKeyDown(KeyCode.JoystickButton7);
+                                Controles.Pulsado(Controles.Accion.Pausa);
 
             if (pausePressed)
             {

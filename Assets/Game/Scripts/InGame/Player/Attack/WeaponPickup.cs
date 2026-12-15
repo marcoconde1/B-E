@@ -17,7 +17,6 @@ using _Scripts.Player.Attack;
 public class WeaponPickup : MonoBehaviour
 {
     [SerializeField] private WeaponType weaponToEquip = WeaponType.TwinDaggers;
-    [SerializeField] private KeyCode pickupKey = KeyCode.E;
     [SerializeField] private SpriteRenderer pickupSpriteRenderer;
 
     private PlayerAttack playerInRange;
@@ -124,11 +123,11 @@ public class WeaponPickup : MonoBehaviour
         {
             if (caida >= 0f) return;
             bool cabe = RunState.HasFreeWeaponSlot || RunState.HasWeapon(idCompra) || !playerInRange.HasWeapon;
-            if (cabe || Input.GetKeyDown(pickupKey)) RecogerCompra();
+            if (cabe || Controles.Pulsado(Controles.Accion.Interactuar)) RecogerCompra();
             return;
         }
 
-        if (Input.GetKeyDown(pickupKey))
+        if (Controles.Pulsado(Controles.Accion.Interactuar))
         {
             if (playerInRange.TryPickupWeapon(weaponToEquip, out WeaponConfig droppedWeapon))
             {

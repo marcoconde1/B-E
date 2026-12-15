@@ -59,8 +59,46 @@ namespace Game.UI
                 _backButton.navigation = new Navigation { mode = Navigation.Mode.None };
             }
 
+            CrearBotonControles();
+
             if (_panel != null)
                 _panel.SetActive(false);
+        }
+
+        /// <summary>
+        /// "C CONTROLES" entre "E Cambiar" y "Q Volver" (copia del atajo de volver): abre la pantalla para cambiar
+        /// las teclas y los botones del mando. Con el mando se abre con Y.
+        /// </summary>
+        private void CrearBotonControles()
+        {
+            if (_backButton == null || _backButton.transform.parent.Find("Btn_Controles") != null) return;
+            GameObject go = Instantiate(_backButton.gameObject, _backButton.transform.parent);
+            go.name = "Btn_Controles";
+            var r = (RectTransform)go.transform;
+            var atras = (RectTransform)_backButton.transform;
+            r.anchoredPosition = atras.anchoredPosition - new Vector2(100f, 0f);
+            r.sizeDelta = new Vector2(12 + 6 * "Controles".Length, r.sizeDelta.y);
+            foreach (TMP_Text t in go.GetComponentsInChildren<TMP_Text>(true))
+            {
+                if (t.name == "Letra") t.text = "C";
+                else if (t.name == "Texto")
+                {
+                    t.text = "Controles";
+                    t.rectTransform.sizeDelta = new Vector2(6 * "Controles".Length, t.rectTransform.sizeDelta.y);
+                }
+            }
+            Button b = go.GetComponent<Button>();
+            b.onClick = new Button.ButtonClickedEvent();
+            b.onClick.AddListener(AbrirControles);
+        }
+
+        private void AbrirControles()
+        {
+            if (!IsOpen || Pantallas.Abierta) return;
+            Game.Audio.Sonido.MenuAceptar();
+            GameObject seleccion = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+            Pantallas.PantallaControles(() => Select(seleccion != null ? seleccion : (_masterSlider != null ? _masterSlider.gameObject : null)));
         }
 
         /// <param name="returnSelection">Lo que se vuelve a seleccionar al cerrar (por ejemplo el botón Opciones).</param>
@@ -97,6 +135,14 @@ namespace Game.UI
         private void Update()
         {
             if (!IsOpen || Time.frameCount == _openedOnFrame) return;
+            // La pantalla de controles está encima (o se acaba de cerrar con la misma tecla): no leer nada.
+            if (Pantallas.Abierta || Time.frameCount == Pantallas.CerradaEnFrame) return;
+
+            if (Input.GetKeyDown(KeyCode.C) || Controles.MenuAlt)
+            {
+                AbrirControles();
+                return;
+            }
 
             if (UiInput.Back)
             {

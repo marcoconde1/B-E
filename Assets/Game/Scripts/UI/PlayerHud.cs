@@ -96,11 +96,52 @@ namespace Game.UI
         {
             _activo = this;
             if (_soloInventario) OcultarNoInventario();
+            Controles.Cambiado += ActualizarTeclas;
         }
 
         private void OnDisable()
         {
             if (_activo == this) _activo = null;
+            Controles.Cambiado -= ActualizarTeclas;
+        }
+
+        /// <summary>Las teclas que se ven en el HUD siguen a Opciones → Controles.</summary>
+        private void ActualizarTeclas()
+        {
+            LetraDe("Tecla_Habilidad1", Controles.Accion.Habilidad1);
+            LetraDe("Tecla_Habilidad2", Controles.Accion.Habilidad2);
+            LetraDe("Tecla_CambiarArma", Controles.Accion.CambiarArma);
+            TMP_Text pociones = Find<TMP_Text>(transform, "Teclas_Pociones");
+            if (pociones != null)
+            {
+                string txt = $"{Controles.TextoTecla(Controles.Tecla(Controles.Accion.ElegirPocion))} CAMBIA  " +
+                             $"{Controles.TextoTecla(Controles.Tecla(Controles.Accion.UsarPocion))} USA";
+                pociones.text = txt;
+                pociones.rectTransform.sizeDelta = new Vector2(Mathf.Ceil(pociones.GetPreferredValues(txt).x) + 2,
+                                                               pociones.rectTransform.sizeDelta.y);
+            }
+        }
+
+        private void LetraDe(string tecla, Controles.Accion accion)
+        {
+            Transform t = transform.Find(tecla) ?? Find<RectTransform>(transform, tecla);
+            if (t == null) return;
+            TMP_Text letra = Find<TMP_Text>(t, "Letra");
+            Image cara = t.GetComponent<Image>();
+            if (letra == null || cara == null || cara.sprite == null) return;
+            string txt = LetraCorta(Controles.Tecla(accion));
+            letra.text = txt;
+            float ancho = Mathf.Ceil(letra.GetPreferredValues(txt).x);
+            letra.rectTransform.sizeDelta = new Vector2(ancho + 2, letra.rectTransform.sizeDelta.y);
+            letra.rectTransform.anchoredPosition = new Vector2(Mathf.Round((cara.sprite.rect.width - ancho) * 0.5f),
+                                                               letra.rectTransform.anchoredPosition.y);
+        }
+
+        // Una letra cabe en la tecla del HUD: la de la tecla, o la inicial de su nombre (ESPACIO → E).
+        private static string LetraCorta(KeyCode k)
+        {
+            string txt = Controles.TextoTecla(k);
+            return txt.Length > 1 ? txt.Substring(0, 1) : txt;
         }
 
         private void Update()
@@ -371,6 +412,7 @@ namespace Game.UI
             Tecla(pantalla, modelo, "Tecla_Habilidad1", habilidades != null ? habilidades.SlotOneKey : KeyCode.Z, 443, 237);
             Tecla(pantalla, modelo, "Tecla_Habilidad2", habilidades != null ? habilidades.SlotTwoKey : KeyCode.V, 465, 237);
             Tecla(pantalla, modelo, "Tecla_CambiarArma", ataque != null ? ataque.SwapKey : KeyCode.F, 397, 233);
+            ActualizarTeclas();
 
             CrearVineta(pantalla);
             CrearBarraJefe(pantalla);
@@ -582,9 +624,7 @@ namespace Game.UI
             img.sprite = sprite;
             img.raycastTarget = false;
 
-            string letra = tecla.ToString();
-            if (letra.StartsWith("Alpha")) letra = letra.Substring(5);
-            if (letra.Length > 1) letra = letra.Substring(0, 1);
+            string letra = LetraCorta(tecla);
             TMP_Text t = Texto(r, modelo, "Letra", letra, 0, 1, new Color32(0x04, 0x02, 0x03, 0xff));
             if (t != null)
             {

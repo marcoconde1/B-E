@@ -78,7 +78,7 @@ namespace Game.Story
 
         private void Update()
         {
-            if (!_skipping && (Input.GetKeyDown(KeyCode.Escape) || SafeButton("Cancel")))
+            if (!_skipping && (Input.GetKeyDown(KeyCode.Escape) || SafeButton("Cancel") || Controles.MenuVolver))
             {
                 _skipping = true;
                 StopAllCoroutines();
@@ -288,7 +288,7 @@ namespace Game.Story
 
         private static bool AdvancePressed() =>
             Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) ||
-            Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0) || SafeButton("Submit");
+            Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0) || SafeButton("Submit") || Controles.MenuAceptar;
 
         /// <summary>Botón del Input Manager sin error si no existe.</summary>
         private static bool SafeButton(string name)

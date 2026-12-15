@@ -5,7 +5,6 @@ namespace _Scripts.Player
     public class PlayerSpellCaster : MonoBehaviour
     {
         [Header("Spell Settings")]
-        [SerializeField] private KeyCode castKey = KeyCode.Z;
         [SerializeField] private GameObject projectilePrefab;
         [SerializeField] private Transform castPoint;
         [SerializeField] private float castCooldown = 0.5f;
@@ -40,7 +39,7 @@ namespace _Scripts.Player
                 cooldownTimer -= Time.deltaTime;
             }
 
-            if (Input.GetKeyDown(castKey) && CanCast())
+            if (Controles.Pulsado(Controles.Accion.Habilidad1) && CanCast())
             {
                 CastVengefulSpirit();
             }

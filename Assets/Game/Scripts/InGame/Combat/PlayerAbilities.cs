@@ -45,10 +45,6 @@ namespace Game.Combat
             { "lluvia_cristales", new AbilityInfo(35, 10f) },
         };
 
-        [Header("Teclas")]
-        [SerializeField] private KeyCode _slotOneKey = KeyCode.Z;
-        [SerializeField] private KeyCode _slotTwoKey = KeyCode.V;
-
         [Header("Disparo de corrupción")]
         [SerializeField] private int _shotDamage = 15;
         [SerializeField] private float _shotSpeed = 9f;
@@ -87,8 +83,8 @@ namespace Game.Combat
         /// <summary>Se lanza al usar una habilidad (id).</summary>
         public event Action<string> Used;
 
-        public KeyCode SlotOneKey => _slotOneKey;
-        public KeyCode SlotTwoKey => _slotTwoKey;
+        public KeyCode SlotOneKey => Controles.Tecla(Controles.Accion.Habilidad1);
+        public KeyCode SlotTwoKey => Controles.Tecla(Controles.Accion.Habilidad2);
 
         /// <summary>Drenar está preparado: el siguiente golpe de espada cura.</summary>
         public bool DrainReady { get; private set; }
@@ -194,8 +190,8 @@ namespace Game.Combat
             if (PauseMenu.IsPaused || UiModal.BlocksInput || Time.timeScale <= 0f) return;
             if (_health != null && (_health.IsDead || _health.IsKnockedBack)) return;
 
-            if (Input.GetKeyDown(_slotOneKey)) TryUse(Equipped(0));
-            if (Input.GetKeyDown(_slotTwoKey)) TryUse(Equipped(1));
+            if (Controles.Pulsado(Controles.Accion.Habilidad1)) TryUse(Equipped(0));
+            if (Controles.Pulsado(Controles.Accion.Habilidad2)) TryUse(Equipped(1));
         }
 
         public bool TryUse(string id)

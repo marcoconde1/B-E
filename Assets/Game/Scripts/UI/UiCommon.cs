@@ -6,20 +6,24 @@ namespace Game.UI
     /// Teclas de los menús, las mismas que muestran las maquetas:
     /// E = acción (comprar, mejorar, usar), Q = salir / volver, A / D = pestaña, R = equipar.
     /// En el mando: A (submit) = acción, B = salir, LB / RB = pestaña, Y = equipar.
+    /// E (o la tecla de Interactuar de Opciones → Controles) también interactúa en el mundo; con el mando, el botón de
+    /// Interactuar solo cuenta fuera de los menús (dentro, Y es "equipar").
     /// </summary>
     public static class UiInput
     {
-        public static bool Action => Input.GetKeyDown(KeyCode.E);
+        public static bool Action =>
+            Input.GetKeyDown(KeyCode.E) || Controles.PulsadoTecla(Controles.Accion.Interactuar) ||
+            (!UiModal.IsOpen && !Pantallas.Abierta && Controles.PulsadoMando(Controles.Accion.Interactuar));
 
         public static bool Back =>
             Input.GetKeyDown(KeyCode.Q) || Input.GetKeyDown(KeyCode.Escape) ||
-            Input.GetKeyDown(KeyCode.Backspace) || Input.GetKeyDown(KeyCode.JoystickButton1);
+            Input.GetKeyDown(KeyCode.Backspace) || Controles.MenuVolver;
 
-        public static bool TabPrev => Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.JoystickButton4);
+        public static bool TabPrev => Input.GetKeyDown(KeyCode.A) || Controles.MenuPestanaIzq;
 
-        public static bool TabNext => Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.JoystickButton5);
+        public static bool TabNext => Input.GetKeyDown(KeyCode.D) || Controles.MenuPestanaDer;
 
-        public static bool Alt => Input.GetKeyDown(KeyCode.R) || Input.GetKeyDown(KeyCode.JoystickButton3);
+        public static bool Alt => Input.GetKeyDown(KeyCode.R) || Controles.MenuAlt;
     }
 
     /// <summary>
